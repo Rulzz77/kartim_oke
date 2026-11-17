@@ -51,7 +51,7 @@
             </div>
 
             <div class="service-total">
-                <strong>{{ count(config('kelurahan.services')) }}</strong>
+                <strong>{{ count((array) config('kelurahan.services', [])) }}</strong>
                 <span>Jenis Layanan</span>
             </div>
 
@@ -73,7 +73,7 @@
 
         <div class="service-grid service-grid-full" id="serviceGrid">
 
-            @foreach(config('kelurahan.services') as $slug => $service)
+            @foreach((array) config('kelurahan.services', []) as $slug => $service)
 
                 <a href="{{ route('layanan.detail', $slug) }}"
                    class="service-card"
