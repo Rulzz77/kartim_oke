@@ -88,7 +88,7 @@
                 </a>
 
                 <a href="{{ route('kontak') }}"
-                   class="nav-contact">
+                   class="nav-contact {{ request()->routeIs('kontak') ? 'active' : '' }}">
                     Kontak <i class="bi bi-arrow-up-right"></i>
                 </a>
 
