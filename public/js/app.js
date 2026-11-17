@@ -1,3 +1,6 @@
+// Aktifkan efek berbasis JavaScript hanya ketika file ini benar-benar berjalan.
+document.documentElement.classList.add('js');
+
 document.addEventListener('DOMContentLoaded', function () {
 
     // =====================================
