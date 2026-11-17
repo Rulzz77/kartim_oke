@@ -1,0 +1,195 @@
+
+<?php
+
+return [
+
+    'nama' => 'Kelurahan Karang Timur',
+
+    'slogan' => 'Melayani dengan Sepenuh Hati',
+
+    'deskripsi' => 'Portal informasi resmi Kelurahan Karang Timur sebagai media informasi profil, pelayanan administrasi, dan kegiatan masyarakat.',
+
+    'alamat' => '[Isi alamat kantor kelurahan]',
+
+    'telepon' => '[Isi nomor telepon kelurahan]',
+
+    'email' => '[Isi email kelurahan]',
+
+    'jam_pelayanan' => 'Senin - Jumat, 08.00 - 16.00 WIB',
+
+    'sejarah' => 'Silakan masukkan sejarah resmi Kelurahan Karang Timur di bagian ini.',
+
+    'visi' => 'Silakan masukkan visi resmi Kelurahan Karang Timur.',
+
+    'misi' => [
+        'Silakan masukkan misi pertama.',
+        'Silakan masukkan misi kedua.',
+        'Silakan masukkan misi ketiga.',
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | DATA PEJABAT KELURAHAN
+    |--------------------------------------------------------------------------
+    */
+
+    'pejabat' => [
+
+        [
+            'jabatan' => 'Lurah',
+            'nama' => 'RAFA RAMADHAN ILHAM, S.KOM, S TEH',
+            'foto' => 'images/pejabat/lurah.jpg',
+        ],
+
+        [
+            'jabatan' => 'Sekretaris Kelurahan',
+            'nama' => 'Nama Sekretaris',
+            'foto' => 'images/pejabat/sekretaris.jpg',
+        ],
+
+        [
+            'jabatan' => 'Kasi Pemerintahan',
+            'nama' => 'Nama Pejabat',
+            'foto' => 'images/pejabat/kasi-pemerintahan.jpg',
+        ],
+
+        [
+            'jabatan' => 'Kasi Pelayanan',
+            'nama' => 'Nama Pejabat',
+            'foto' => 'images/pejabat/kasi-pelayanan.jpg',
+        ],
+
+        [
+            'jabatan' => 'Kasi Pemberdayaan',
+            'nama' => 'Nama Pejabat',
+            'foto' => 'images/pejabat/kasi-pemberdayaan.jpg',
+        ],
+
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | DATA LAYANAN KELURAHAN
+    |--------------------------------------------------------------------------
+    */
+
+    'services' => [
+
+        'pengantar-pindah-pergi' => [
+            'judul' => 'Pengantar Pindah Pergi',
+            'kategori' => 'Administrasi Kependudukan',
+            'icon' => 'bi-truck',
+            'deskripsi' => 'Persyaratan administrasi pengantar pindah pergi penduduk.',
+            'persyaratan' => [
+                'Pengantar RT/RW',
+                'KTP',
+                'KK',
+                'Akte lahir anak usia belum 17 tahun',
+            ],
+        ],
+
+        'pengantar-datang' => [
+            'judul' => 'Pengantar Datang',
+            'kategori' => 'Administrasi Kependudukan',
+            'icon' => 'bi-house-add',
+            'deskripsi' => 'Persyaratan administrasi penduduk yang datang dari tempat asal.',
+            'persyaratan' => [
+                'Pengantar RT/RW',
+                'KK lama',
+                'KTP lama',
+                'Surat datang dari tempat asal',
+            ],
+        ],
+
+        'pengantar-nikah' => [
+            'judul' => 'Pengantar Nikah',
+            'kategori' => 'Administrasi Pernikahan',
+            'icon' => 'bi-heart',
+            'deskripsi' => 'Persyaratan administrasi untuk pengantar nikah.',
+            'persyaratan' => [
+                'Pengantar RT/RW',
+                'Surat pernyataan belum menikah bermaterai Rp10.000',
+                'KK dan KTP orang tua',
+                'KTP dan KK calon mempelai laki-laki dan perempuan',
+            ],
+        ],
+
+        'pengantar-keterangan-umum' => [
+            'judul' => 'Pengantar Keterangan Umum',
+            'kategori' => 'Surat Keterangan',
+            'icon' => 'bi-file-earmark-text',
+            'deskripsi' => 'Persyaratan pengantar pembuatan surat keterangan umum.',
+            'persyaratan' => [
+                'Pengantar RT/RW',
+                'KK dan KTP',
+                'Surat pernyataan bermaterai Rp10.000',
+            ],
+        ],
+
+        'pembuatan-kk' => [
+            'judul' => 'Pembuatan KK',
+            'kategori' => 'Administrasi Kependudukan',
+            'icon' => 'bi-people',
+            'deskripsi' => 'Persyaratan untuk pembuatan Kartu Keluarga.',
+            'persyaratan' => [
+                'KK asli',
+                'Foto kopi KTP suami dan istri',
+                'Foto kopi buku nikah',
+                'Foto kopi akte lahir anak usia belum 17 tahun',
+            ],
+        ],
+
+        'pembuatan-ktp' => [
+            'judul' => 'Pembuatan KTP Baru / Usia 17 Tahun',
+            'kategori' => 'Administrasi Kependudukan',
+            'icon' => 'bi-person-vcard',
+            'deskripsi' => 'Persyaratan pembuatan KTP baru atau penduduk yang telah berusia 17 tahun.',
+            'persyaratan' => [
+                'Foto kopi KTP dan KK orang tua',
+                'Foto kopi akte lahir',
+                'Pengantar RT/RW',
+            ],
+        ],
+
+        'pemekaran' => [
+            'judul' => 'Pemekaran',
+            'kategori' => 'Administrasi Wilayah',
+            'icon' => 'bi-diagram-3',
+            'deskripsi' => 'Persyaratan administrasi pemekaran.',
+            'persyaratan' => [
+                'Pengantar RT/RW',
+                'KK dan KTP',
+                'PBB',
+                'Foto kopi sertipikat',
+            ],
+        ],
+
+        'pengantar-kelahiran' => [
+            'judul' => 'Pengantar Kelahiran',
+            'kategori' => 'Administrasi Kelahiran',
+            'icon' => 'bi-balloon-heart',
+            'deskripsi' => 'Persyaratan administrasi pengantar kelahiran.',
+            'persyaratan' => [
+                'KK dan KTP asli',
+                'Buku nikah asli',
+                'KTP saksi asli',
+                'Surat keterangan lahir dari rumah sakit (asli)',
+            ],
+        ],
+
+        'pengantar-kematian' => [
+            'judul' => 'Pengantar Kematian',
+            'kategori' => 'Administrasi Kematian',
+            'icon' => 'bi-file-earmark-medical',
+            'deskripsi' => 'Persyaratan administrasi pengantar kematian.',
+            'persyaratan' => [
+                'KTP dan KK asli',
+                'Surat keterangan kematian dari rumah sakit asli',
+                'KTP pemohon/pelapor asli',
+                'KTP saksi asli',
+            ],
+        ],
+
+    ],
+
+];

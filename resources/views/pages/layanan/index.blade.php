@@ -1,0 +1,126 @@
+@extends('layouts.app')
+
+@section('title', 'Layanan | Kelurahan Karang Timur')
+
+@section('content')
+
+<section class="page-hero">
+
+    <div class="container" data-reveal>
+
+        <span class="section-kicker">PELAYANAN MASYARAKAT</span>
+
+        <h1>
+            Informasi <span>Layanan</span>
+        </h1>
+
+        <p>
+            Temukan informasi dan persyaratan administrasi
+            Kelurahan Karang Timur.
+        </p>
+
+        <div class="breadcrumb">
+            <a href="{{ route('home') }}">Beranda</a>
+            <i class="bi bi-chevron-right"></i>
+            <span>Layanan</span>
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="section services-page">
+
+    <div class="container">
+
+        <div class="service-intro" data-reveal>
+
+            <div>
+                <span class="section-kicker">DAFTAR PELAYANAN</span>
+
+                <h2>
+                    Pilih Layanan yang
+                    <span>Anda Butuhkan</span>
+                </h2>
+
+                <p>
+                    Klik salah satu layanan untuk melihat
+                    daftar dokumen persyaratan yang diperlukan.
+                </p>
+            </div>
+
+            <div class="service-total">
+                <strong>{{ count(config('kelurahan.services')) }}</strong>
+                <span>Jenis Layanan</span>
+            </div>
+
+        </div>
+
+
+        <div class="service-search" data-reveal>
+
+            <i class="bi bi-search"></i>
+
+            <input
+                type="text"
+                id="serviceSearch"
+                placeholder="Cari layanan yang Anda butuhkan..."
+            >
+
+        </div>
+
+
+        <div class="service-grid service-grid-full" id="serviceGrid">
+
+            @foreach(config('kelurahan.services') as $slug => $service)
+
+                <a href="{{ route('layanan.detail', $slug) }}"
+                   class="service-card"
+                   data-service-name="{{ strtolower($service['judul'] . ' ' . $service['kategori']) }}"
+                   data-reveal>
+
+                    <div class="service-card-top">
+
+                        <div class="service-icon">
+                            <i class="bi {{ $service['icon'] }}"></i>
+                        </div>
+
+                        <span class="service-arrow">
+                            <i class="bi bi-arrow-up-right"></i>
+                        </span>
+
+                    </div>
+
+                    <span class="service-category">
+                        {{ $service['kategori'] }}
+                    </span>
+
+                    <h3>{{ $service['judul'] }}</h3>
+
+                    <p>
+                        {{ $service['deskripsi'] }}
+                    </p>
+
+                    <div class="service-card-bottom">
+                        Lihat Persyaratan
+                        <i class="bi bi-arrow-right"></i>
+                    </div>
+
+                </a>
+
+            @endforeach
+
+        </div>
+
+        <div id="emptySearch" class="empty-search" hidden>
+            <i class="bi bi-search"></i>
+            <h3>Layanan tidak ditemukan</h3>
+            <p>Coba gunakan kata kunci lainnya.</p>
+        </div>
+
+    </div>
+
+</section>
+
+@endsection
