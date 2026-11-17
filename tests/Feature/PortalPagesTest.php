@@ -22,11 +22,17 @@ class PortalPagesTest extends TestCase
         }
     }
 
-    public function test_existing_service_detail_page_is_displayed(): void
+    public function test_every_configured_service_has_a_working_detail_page(): void
     {
-        $this->get('/layanan/pengantar-nikah')
-            ->assertOk()
-            ->assertSee('Pengantar Nikah');
+        $services = (array) config('kelurahan.services', []);
+
+        $this->assertNotEmpty($services);
+
+        foreach ($services as $slug => $service) {
+            $this->get('/layanan/' . $slug)
+                ->assertOk()
+                ->assertSee($service['judul']);
+        }
     }
 
     public function test_unknown_service_slug_returns_not_found(): void
