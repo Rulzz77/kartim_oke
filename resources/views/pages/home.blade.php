@@ -116,7 +116,7 @@
                 </div>
 
                 <div>
-                    <strong>9 Layanan</strong>
+                    <strong>{{ count((array) config('kelurahan.services', [])) }} Layanan</strong>
                     <span>Informasi Administrasi</span>
                 </div>
             </div>
@@ -186,7 +186,7 @@
             </div>
 
             <div>
-                <h3>9 Kategori Layanan</h3>
+                <h3>{{ count((array) config('kelurahan.services', [])) }} Kategori Layanan</h3>
                 <p>Informasi persyaratan administrasi.</p>
             </div>
         </div>
