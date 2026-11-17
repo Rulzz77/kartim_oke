@@ -56,7 +56,7 @@
 
         <div class="organization-photo">
 
-            @if(!empty($pejabat['foto']))
+            @if(!empty($pejabat['foto']) && is_file(public_path($pejabat['foto'])) && filesize(public_path($pejabat['foto'])) > 0)
                 <img
                     src="{{ asset($pejabat['foto']) }}"
                     alt="{{ $pejabat['nama'] ?? 'Pejabat Kelurahan' }}"
