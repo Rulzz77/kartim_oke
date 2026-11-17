@@ -2005,11 +2005,11 @@ html.js [data-reveal].revealed {
         min-height: 72px;
     }
 
-    .menu-toggle {
+    html.js .menu-toggle {
         display: block;
     }
 
-    .nav-menu {
+    html.js .nav-menu {
         position: absolute;
         top: 100%;
         left: 0;
@@ -2028,10 +2028,33 @@ html.js [data-reveal].revealed {
         box-shadow: 0 15px 30px rgba(0,0,0,.06);
     }
 
-    .nav-menu.open {
+    html.js .nav-menu.open {
         opacity: 1;
         visibility: visible;
         transform: translateY(0);
+    }
+
+    html:not(.js) .nav-content {
+        flex-wrap: wrap;
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+
+    html:not(.js) .menu-toggle {
+        display: none;
+    }
+
+    html:not(.js) .nav-menu {
+        position: static;
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 8px 18px;
+        padding: 12px 0;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        box-shadow: none;
+        border: 0;
     }
 
     .nav-menu > a {
