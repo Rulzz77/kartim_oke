@@ -89,10 +89,6 @@
         </div>
     </footer>
 
-    <button class="back-to-top" id="backToTop" type="button" aria-label="Kembali ke atas" title="Kembali ke atas">
-        <i class="bi bi-arrow-up" aria-hidden="true"></i>
-    </button>
-
     <script src="{{ asset('js/app.js') }}"></script>
     @stack('scripts')
 </body>
