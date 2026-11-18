@@ -35,7 +35,7 @@ class PortalPagesTest extends TestCase
                 ->assertSee('Dokumen yang Perlu Dibawa')
                 ->assertDontSee('requirement-check', false)
                 ->assertDontSee('progressText', false)
-                ->assertDontSee('type=\"checkbox\"', false);
+                ->assertDontSee('type="checkbox"', false);
         }
     }
 
