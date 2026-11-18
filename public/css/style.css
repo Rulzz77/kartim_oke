@@ -3715,3 +3715,24 @@ html.js [data-reveal].revealed {
         font-size: 36px;
     }
 }
+
+
+/* Keep the page flush with the viewport and prevent a bottom horizontal scrollbar. */
+html {
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+body > main {
+    flex: 1 0 auto;
+}
+
+body > .footer {
+    flex-shrink: 0;
+}
