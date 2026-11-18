@@ -16,8 +16,6 @@
     @stack('styles')
 </head>
 <body>
-    <a class="skip-link" href="#main-content">Langsung ke konten utama</a>
-
     <div class="top-bar" role="region" aria-label="Informasi kantor kelurahan">
         <div class="container top-bar-content">
             <span><i class="bi bi-geo-alt" aria-hidden="true"></i>{{ config('kelurahan.nama') }}</span>
