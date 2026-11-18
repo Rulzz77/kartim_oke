@@ -66,6 +66,7 @@
                 type="text"
                 id="serviceSearch"
                 placeholder="Cari layanan yang Anda butuhkan..."
+                aria-label="Cari layanan kelurahan"
             >
 
         </div>
@@ -113,7 +114,7 @@
 
         </div>
 
-        <div id="emptySearch" class="empty-search" hidden>
+        <div id="emptySearch" class="empty-search" role="status" aria-live="polite" hidden>
             <i class="bi bi-search"></i>
             <h3>Layanan tidak ditemukan</h3>
             <p>Coba gunakan kata kunci lainnya.</p>

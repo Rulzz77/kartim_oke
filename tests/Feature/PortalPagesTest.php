@@ -31,7 +31,9 @@ class PortalPagesTest extends TestCase
         foreach ($services as $slug => $service) {
             $this->get('/layanan/' . $slug)
                 ->assertOk()
-                ->assertSee($service['judul']);
+                ->assertSee($service['judul'])
+                ->assertSee('requirement-check', false)
+                ->assertSee('progressText', false);
         }
     }
 
@@ -40,4 +42,26 @@ class PortalPagesTest extends TestCase
         $this->get('/layanan/slug-tidak-ada')
             ->assertStatus(404);
     }
+    public function test_service_slug_with_unsupported_characters_returns_not_found(): void
+    {
+        $this->get('/layanan/nama.layanan')
+            ->assertNotFound();
+    }
+
+    public function test_official_population_statistics_are_consistent(): void
+    {
+        $statistics = (array) config('kelurahan.statistik', []);
+
+        $this->assertSame(2026, $statistics['tahun_data']);
+        $this->assertSame(17817, $statistics['jumlah_penduduk']);
+        $this->assertSame(8807, $statistics['laki_laki']);
+        $this->assertSame(9010, $statistics['perempuan']);
+        $this->assertSame(
+            $statistics['jumlah_penduduk'],
+            $statistics['laki_laki'] + $statistics['perempuan']
+        );
+        $this->assertSame(44, $statistics['jumlah_rt']);
+        $this->assertSame(14, $statistics['jumlah_rw']);
+    }
+
 }
