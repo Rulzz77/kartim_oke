@@ -16,7 +16,7 @@ return [
 
     'jam_pelayanan' => 'Senin - Jumat, 08.00 - 16.00 WIB',
 
-    'sejarah' => 'Silakan masukkan sejarah resmi Kelurahan Karang Timur di bagian ini.',
+    'sejarah' => 'Informasi sejarah Kelurahan Karang Timur sedang disiapkan dan akan diperbarui setelah memperoleh keterangan yang terverifikasi dari pihak kelurahan.',
 
     // Rumusan visi dan misi sementara; masih menunggu konfirmasi resmi dari pihak kelurahan.
     'visi' => 'Terwujudnya Kelurahan Karang Timur yang Maju, Mandiri, dan Sejahtera.',

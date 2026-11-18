@@ -54,7 +54,7 @@
 
             <div class="profile-note">
                 <i class="bi bi-info-circle"></i>
-                Lengkapi informasi sejarah dengan data resmi kelurahan.
+                Informasi ini akan dilengkapi setelah data sejarah resmi tersedia.
             </div>
 
         </div>
