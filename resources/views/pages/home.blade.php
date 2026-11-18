@@ -341,54 +341,42 @@
         <div class="section-heading" data-reveal>
             <div>
                 <span class="section-kicker">DATA DAN INFORMASI</span>
-                <h2>Statistik <span>Kelurahan</span></h2>
+                <h2>Infografis <span>Kelurahan</span></h2>
                 <p>
-                    Ringkasan data penduduk dan wilayah Karang Timur
-                    berdasarkan publikasi resmi dan tahun data masing-masing.
+                    Data kependudukan, demografi, dan wilayah Karang Timur.
                 </p>
             </div>
 
             <a href="{{ route('infografis') }}" class="text-link">
-                Lihat Statistik Lengkap
+                Lihat Infografis
                 <i class="bi bi-arrow-up-right"></i>
             </a>
         </div>
 
-        <div class="stats-overview home-stats-overview">
+        <div class="infographic-home-preview">
+            <div class="infographic-home-item" data-reveal>
+                <i class="bi bi-people-fill"></i>
+                <div>
+                    <span>JUMLAH PENDUDUK</span>
+                    <strong>{{ number_format((int) config('kelurahan.statistik.jumlah_penduduk', 17966), 0, ',', '.') }} jiwa</strong>
+                </div>
+            </div>
 
-            <article class="stat-card stat-card-primary" data-reveal>
-                <div class="stat-card-icon"><i class="bi bi-people"></i></div>
-                <span class="stat-card-label">PENDUDUK</span>
-                <strong class="stat-card-value">{{ number_format((int) config('kelurahan.statistik.jumlah_penduduk', 17966), 0, ',', '.') }}</strong>
-                <span class="stat-card-meta">Jiwa · Publikasi BPS 2024</span>
-            </article>
+            <div class="infographic-home-item" data-reveal>
+                <i class="bi bi-gender-ambiguous"></i>
+                <div>
+                    <span>DEMOGRAFI</span>
+                    <strong>Laki-laki & Perempuan</strong>
+                </div>
+            </div>
 
-            <article class="stat-card" data-reveal>
-                <div class="stat-card-icon"><i class="bi bi-bounding-box"></i></div>
-                <span class="stat-card-label">LUAS WILAYAH</span>
-                <strong class="stat-card-value">{{ number_format((float) config('kelurahan.statistik.luas_km2', 1.31), 2, ',', '.') }}</strong>
-                <span class="stat-card-meta">Km² · Data 2025</span>
-            </article>
-
-            <article class="stat-card" data-reveal>
-                <div class="stat-card-icon"><i class="bi bi-diagram-3"></i></div>
-                <span class="stat-card-label">RUKUN WARGA</span>
-                <strong class="stat-card-value">{{ number_format((int) config('kelurahan.statistik.jumlah_rw', 14), 0, ',', '.') }}</strong>
-                <span class="stat-card-meta">RW · Data 2025</span>
-            </article>
-
-            <article class="stat-card" data-reveal>
-                <div class="stat-card-icon"><i class="bi bi-houses"></i></div>
-                <span class="stat-card-label">RUKUN TETANGGA</span>
-                <strong class="stat-card-value">{{ number_format((int) config('kelurahan.statistik.jumlah_rt', 44), 0, ',', '.') }}</strong>
-                <span class="stat-card-meta">RT · Data 2025</span>
-            </article>
-
-        </div>
-
-        <div class="stats-note" data-reveal>
-            Data rumah tangga dan kelompok usia tersedia pada publikasi historis Juni 2020.
-            <a href="{{ route('infografis') }}">Lihat grafik statistik dan sumbernya.</a>
+            <div class="infographic-home-item" data-reveal>
+                <i class="bi bi-houses-fill"></i>
+                <div>
+                    <span>WILAYAH</span>
+                    <strong>{{ number_format((int) config('kelurahan.statistik.jumlah_rt', 44), 0, ',', '.') }} RT · {{ number_format((int) config('kelurahan.statistik.jumlah_rw', 14), 0, ',', '.') }} RW</strong>
+                </div>
+            </div>
         </div>
 
     </div>

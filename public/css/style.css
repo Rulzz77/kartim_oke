@@ -3248,3 +3248,470 @@ html.js [data-reveal].revealed {
         grid-template-columns: 1fr;
     }
 }
+
+
+/* =========================================
+   28. INFOGRAFIS TIGA KATEGORI UTAMA
+========================================= */
+
+.infographic-hero h1 {
+    margin-bottom: 4px;
+}
+
+.infographic-statistics-section {
+    padding-top: 42px;
+}
+
+.infographic-three-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    align-items: stretch;
+}
+
+.infographic-stat-card {
+    min-width: 0;
+    min-height: 400px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 19px;
+    box-shadow: 0 8px 25px rgba(20, 55, 35, .035);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.infographic-stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+}
+
+.population-card {
+    background: linear-gradient(155deg, #edf6ef 0%, #ffffff 72%);
+}
+
+.infographic-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 21px;
+}
+
+.infographic-icon {
+    width: 43px;
+    height: 43px;
+    flex: 0 0 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #deefe2;
+    color: var(--primary);
+    font-size: 20px;
+}
+
+.infographic-kicker {
+    color: #57906a;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.infographic-stat-card h2 {
+    color: var(--primary-dark);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 19px;
+    line-height: 1.35;
+    margin-bottom: 7px;
+}
+
+.infographic-description {
+    min-height: 38px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.population-visual {
+    position: relative;
+    min-height: 195px;
+    margin: 17px 0 12px;
+    padding: 20px 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 15px;
+    background: rgba(255,255,255,.75);
+}
+
+.population-number {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.population-number strong {
+    color: var(--primary-dark);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(34px, 3.5vw, 43px);
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+}
+
+.population-number span {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.population-illustration {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    align-items: end;
+    gap: 5px;
+    margin-top: 22px;
+    color: #80aa8c;
+    opacity: .8;
+}
+
+.population-illustration i {
+    font-size: 22px;
+    text-align: center;
+}
+
+.infographic-card-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 15px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.infographic-source {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.infographic-source summary {
+    cursor: pointer;
+    color: var(--primary);
+    font-weight: 700;
+    list-style-position: inside;
+}
+
+.infographic-source p {
+    margin-top: 9px;
+    max-width: 280px;
+    line-height: 1.5;
+}
+
+.infographic-source a {
+    display: inline-block;
+    margin-top: 5px;
+    color: var(--primary);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.demographic-visual {
+    min-height: 195px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    margin: 17px 0 12px;
+    padding: 10px 0;
+}
+
+.demographic-donut {
+    width: 150px;
+    height: 150px;
+    flex: 0 0 150px;
+    display: grid;
+    place-items: center;
+    position: relative;
+    border-radius: 50%;
+    background: conic-gradient(
+        #24764e 0 var(--male-share),
+        #9ac5a5 var(--male-share) 100%
+    );
+}
+
+.demographic-donut::before {
+    content: "";
+    position: absolute;
+    inset: 21px;
+    border-radius: 50%;
+    background: white;
+}
+
+.demographic-donut-center {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+}
+
+.demographic-donut-center strong {
+    color: var(--primary-dark);
+    font-size: 19px;
+    line-height: 1.2;
+}
+
+.demographic-donut-center span {
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.demographic-legend {
+    min-width: 115px;
+    display: grid;
+    gap: 18px;
+}
+
+.demographic-legend-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 4px 9px;
+}
+
+.demographic-legend-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.demographic-dot {
+    width: 9px;
+    height: 9px;
+    flex: 0 0 9px;
+    display: inline-block;
+    border-radius: 50%;
+}
+
+.male-dot {
+    background: #24764e;
+}
+
+.female-dot {
+    background: #9ac5a5;
+}
+
+.demographic-legend-item strong {
+    color: var(--primary-dark);
+    font-size: 12px;
+}
+
+.demographic-legend-item small {
+    grid-column: 2;
+    color: var(--muted);
+    font-size: 10px;
+    text-align: right;
+}
+
+.region-chart {
+    display: grid;
+    gap: 24px;
+    margin: 29px 0 24px;
+}
+
+.region-chart-row {
+    display: grid;
+    gap: 9px;
+}
+
+.region-chart-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    color: var(--primary-dark);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.region-chart-label strong {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 24px;
+}
+
+.region-chart-track {
+    height: 13px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #edf2ee;
+}
+
+.region-chart-track span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    transition: width .5s ease;
+}
+
+.rt-bar {
+    background: linear-gradient(90deg, #24764e, #6fae80);
+}
+
+.rw-bar {
+    background: linear-gradient(90deg, #93b99b, #c3d9c5);
+}
+
+.region-total {
+    margin-top: auto;
+    margin-bottom: 13px;
+    padding: 13px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 13px;
+    background: #f1f7f2;
+}
+
+.region-total div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.region-total strong {
+    color: var(--primary-dark);
+    font-size: 22px;
+}
+
+.region-total span {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.region-total > i {
+    color: #75a985;
+    font-size: 27px;
+}
+
+.infographic-home-preview {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.infographic-home-item {
+    min-width: 0;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: white;
+}
+
+.infographic-home-item > i {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    color: var(--primary);
+    background: #e5f1e7;
+    font-size: 19px;
+}
+
+.infographic-home-item div {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.infographic-home-item span {
+    color: #57906a;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.infographic-home-item strong {
+    color: var(--primary-dark);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 1050px) {
+    .infographic-three-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .infographic-stat-card:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .infographic-stat-card:last-child .region-chart {
+        max-width: 620px;
+    }
+}
+
+@media (max-width: 768px) {
+    .infographic-three-grid,
+    .infographic-home-preview {
+        grid-template-columns: 1fr;
+    }
+
+    .infographic-stat-card:last-child {
+        grid-column: auto;
+    }
+
+    .infographic-stat-card {
+        min-height: auto;
+    }
+
+    .demographic-visual {
+        justify-content: flex-start;
+    }
+
+    .population-visual {
+        min-height: 170px;
+    }
+}
+
+@media (max-width: 420px) {
+    .infographic-stat-card {
+        padding: 21px;
+    }
+
+    .demographic-visual {
+        gap: 15px;
+    }
+
+    .demographic-donut {
+        width: 128px;
+        height: 128px;
+        flex-basis: 128px;
+    }
+
+    .demographic-donut::before {
+        inset: 18px;
+    }
+
+    .demographic-legend {
+        min-width: 0;
+    }
+
+    .population-number strong {
+        font-size: 36px;
+    }
+}
