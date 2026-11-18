@@ -343,7 +343,7 @@
                 <span class="section-kicker">DATA DAN INFORMASI</span>
                 <h2>Infografis <span>Kelurahan</span></h2>
                 <p>
-                    Data kependudukan, demografi, dan wilayah Karang Timur.
+                    Ringkasan kegiatan pelayanan pengangkutan sampah Saber Bentor Oktober 2026.
                 </p>
             </div>
 
@@ -355,26 +355,26 @@
 
         <div class="infographic-home-preview">
             <div class="infographic-home-item" data-reveal>
-                <i class="bi bi-people-fill"></i>
+                <i class="bi bi-calendar-check"></i>
                 <div>
-                    <span>JUMLAH PENDUDUK</span>
-                    <strong>{{ number_format((int) config('kelurahan.statistik.jumlah_penduduk', 17966), 0, ',', '.') }} jiwa</strong>
+                    <span>HARI KEGIATAN</span>
+                    <strong>4 Hari</strong>
                 </div>
             </div>
 
             <div class="infographic-home-item" data-reveal>
-                <i class="bi bi-gender-ambiguous"></i>
+                <i class="bi bi-bar-chart-line"></i>
                 <div>
-                    <span>DEMOGRAFI</span>
-                    <strong>Laki-laki & Perempuan</strong>
+                    <span>DOKUMENTASI</span>
+                    <strong>8 Kegiatan</strong>
                 </div>
             </div>
 
             <div class="infographic-home-item" data-reveal>
-                <i class="bi bi-houses-fill"></i>
+                <i class="bi bi-geo-alt"></i>
                 <div>
-                    <span>WILAYAH</span>
-                    <strong>{{ number_format((int) config('kelurahan.statistik.jumlah_rt', 44), 0, ',', '.') }} RT · {{ number_format((int) config('kelurahan.statistik.jumlah_rw', 14), 0, ',', '.') }} RW</strong>
+                    <span>LOKASI TERCATAT</span>
+                    <strong>6 Lokasi</strong>
                 </div>
             </div>
         </div>
