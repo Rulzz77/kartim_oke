@@ -32,8 +32,10 @@ class PortalPagesTest extends TestCase
             $this->get('/layanan/' . $slug)
                 ->assertOk()
                 ->assertSee($service['judul'])
-                ->assertSee('requirement-check', false)
-                ->assertSee('progressText', false);
+                ->assertSee('Dokumen yang Perlu Dibawa')
+                ->assertDontSee('requirement-check', false)
+                ->assertDontSee('progressText', false)
+                ->assertDontSee('type=\"checkbox\"', false);
         }
     }
 

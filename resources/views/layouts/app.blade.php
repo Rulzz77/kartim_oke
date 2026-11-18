@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#174b39">
     <meta name="description" content="@yield('meta_description', config('kelurahan.deskripsi'))">
     <meta name="robots" content="index, follow">
-    <link rel="icon" type="image/jpeg" href="{{ asset('images/logo-karang-timur.jpg') }}">
+    <link rel="icon" type="image/png" href="{{ asset('images/logo-karang-timur.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -26,7 +26,7 @@
     <header class="navbar">
         <div class="container nav-content">
             <a href="{{ route('home') }}" class="brand" aria-label="Beranda Kelurahan Karang Timur">
-                <img class="brand-logo brand-emblem" src="{{ asset('images/logo-karang-timur.jpg') }}" alt="Logo Kelurahan Karang Timur">
+                <img class="brand-logo brand-emblem" src="{{ asset('images/logo-karang-timur.png') }}" alt="Logo Kelurahan Karang Timur">
                 <span class="brand-text">
                     <strong>KARANG TIMUR</strong>
                     <span>PORTAL INFORMASI KELURAHAN</span>
@@ -56,7 +56,7 @@
         <div class="container footer-grid">
             <div class="footer-brand">
                 <a href="{{ route('home') }}" class="brand footer-logo">
-                    <img class="brand-logo brand-emblem" src="{{ asset('images/logo-karang-timur.jpg') }}" alt="Logo Kelurahan Karang Timur">
+                    <img class="brand-logo brand-emblem" src="{{ asset('images/logo-karang-timur.png') }}" alt="Logo Kelurahan Karang Timur">
                     <span class="brand-text">
                         <strong>KARANG TIMUR</strong>
                         <span>PORTAL INFORMASI KELURAHAN</span>

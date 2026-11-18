@@ -121,33 +121,6 @@
         });
     }
 
-    function initRequirementChecklist() {
-        const checkboxes = Array.from(document.querySelectorAll('.requirement-check'));
-        const progressText = document.getElementById('progressText');
-        const progressBar = document.getElementById('progressBar');
-        const progressTrack = progressBar ? progressBar.closest('[role="progressbar"]') : null;
-
-        if (checkboxes.length === 0 || !progressText || !progressBar || !progressTrack) return;
-
-        function updateProgress() {
-            const completed = checkboxes.filter(function (checkbox) {
-                return checkbox.checked;
-            }).length;
-            const total = checkboxes.length;
-            const percentage = total > 0 ? (completed / total) * 100 : 0;
-
-            progressText.textContent = completed + '/' + total;
-            progressBar.style.width = percentage + '%';
-            progressTrack.setAttribute('aria-valuenow', String(completed));
-        }
-
-        checkboxes.forEach(function (checkbox) {
-            checkbox.addEventListener('change', updateProgress);
-        });
-
-        updateProgress();
-    }
-
     function initBackToTop() {
         const button = document.getElementById('backToTop');
         if (!button) return;
@@ -180,7 +153,6 @@
         initNavigation();
         initRevealAnimations();
         initServiceSearch();
-        initRequirementChecklist();
         initBackToTop();
     }
 

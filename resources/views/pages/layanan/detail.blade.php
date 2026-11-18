@@ -84,12 +84,11 @@
                     <div>
 
                         <h3>
-                            Persyaratan Dokumen
+                            Dokumen yang Perlu Dibawa
                         </h3>
 
                         <p>
-                            Berikut daftar dokumen yang diperlukan
-                            untuk mengikuti proses pelayanan.
+                            Siapkan dokumen berikut saat mengajukan layanan ini.
                         </p>
 
                     </div>
@@ -103,55 +102,15 @@
                 </div>
 
 
-                <!-- DAFTAR PERSYARATAN -->
-                <div class="requirement-list">
-
+                <!-- DAFTAR INFORMASI DOKUMEN -->
+                <ol class="requirement-list">
                     @foreach($service['persyaratan'] as $index => $requirement)
-
-                        <label class="requirement-item" for="requirement-{{ $index + 1 }}">
-                            <input
-                                type="checkbox"
-                                class="requirement-check"
-                                id="requirement-{{ $index + 1 }}"
-                                value="{{ $index + 1 }}"
-                                aria-label="Tandai dokumen: {{ $requirement }}"
-                            >
-
-                            <span class="custom-checkbox" aria-hidden="true">
-                                <i class="bi bi-check2"></i>
-                            </span>
-
-                            <span class="requirement-number">
-                                {{ sprintf('%02d', $index + 1) }}
-                            </span>
-
-                            <span class="requirement-text">
-                                {{ $requirement }}
-                            </span>
-                        </label>
-
+                        <li class="requirement-item">
+                            <span class="requirement-number" aria-hidden="true">{{ sprintf('%02d', $index + 1) }}</span>
+                            <span class="requirement-text">{{ $requirement }}</span>
+                        </li>
                     @endforeach
-
-                </div>
-
-                <div class="requirement-progress" aria-live="polite">
-                    <div class="progress-information">
-                        <span>Dokumen yang sudah disiapkan</span>
-                        <strong id="progressText">0/{{ count($service['persyaratan']) }}</strong>
-                    </div>
-
-                    <div
-                        class="progress-track"
-                        role="progressbar"
-                        aria-label="Progres persiapan dokumen"
-                        aria-valuemin="0"
-                        aria-valuemax="{{ count($service['persyaratan']) }}"
-                        aria-valuenow="0"
-                    >
-                        <div class="progress-bar" id="progressBar"></div>
-                    </div>
-                </div>
-
+                </ol>
             </div>
 
 
@@ -188,8 +147,7 @@
                 </h3>
 
                 <p>
-                    Pastikan seluruh dokumen telah disiapkan
-                    sesuai daftar persyaratan yang ditampilkan.
+                    Daftar ini berisi dokumen yang perlu dibawa untuk mengajukan layanan. Siapkan dokumen sesuai keterangan sebelum datang ke kantor kelurahan.
                 </p>
 
             </div>
