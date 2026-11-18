@@ -58,7 +58,7 @@
 
             @if(!empty($pejabat['foto']) && is_file(public_path($pejabat['foto'])) && filesize(public_path($pejabat['foto'])) > 0)
                 <img
-                    src="{{ asset($pejabat['foto']) . '?v=20261118-framefix' }}"
+                    src="{{ asset($pejabat['foto']) . '?v=20261118-centerframe' }}"
                     alt="{{ $pejabat['nama'] ?? 'Pejabat Kelurahan' }}"
                 >
             @else
