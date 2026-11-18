@@ -9,11 +9,11 @@ return [
 
     'deskripsi' => 'Portal informasi resmi Kelurahan Karang Timur sebagai media informasi profil, pelayanan administrasi, dan kegiatan masyarakat.',
 
-    'alamat' => '[Isi alamat kantor kelurahan]',
+    'alamat' => 'RT.002/RW.014, Karang Timur, Kec. Karang Tengah, Kota Tangerang, Banten 15157',
 
-    'telepon' => '[Isi nomor telepon kelurahan]',
+    'telepon' => '089525831945',
 
-    'email' => '[Isi email kelurahan]',
+    'email' => 'Karangtimur.oke@gmail.com',
 
     'jam_pelayanan' => 'Senin - Jumat, 08.00 - 16.00 WIB',
 
