@@ -2895,3 +2895,356 @@ html.js [data-reveal].revealed {
         align-items: flex-start;
     }
 }
+
+
+/* =========================================
+   28. INFOGRAFIS RINGKAS BERBASIS GRAFIK
+========================================= */
+
+.stats-hero .page-hero p {
+    display: none;
+}
+
+.stats-dashboard-section {
+    padding-top: 38px;
+}
+
+.stats-dashboard-overview {
+    margin-top: 0;
+    margin-bottom: 22px;
+}
+
+.stats-dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.chart-panel {
+    padding: 24px;
+}
+
+.chart-panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 19px;
+}
+
+.chart-panel-heading h3 {
+    margin: 5px 0 0;
+}
+
+.gender-chart-layout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 27px;
+    min-height: 190px;
+}
+
+.gender-donut {
+    width: 166px;
+    height: 166px;
+    flex: 0 0 166px;
+    border-radius: 50%;
+    background: conic-gradient(
+        #287d58 0 var(--male-share),
+        #91bca0 var(--male-share) 100%
+    );
+    display: grid;
+    place-items: center;
+    position: relative;
+}
+
+.gender-donut::before {
+    content: "";
+    position: absolute;
+    inset: 23px;
+    border-radius: 50%;
+    background: white;
+}
+
+.gender-donut-center {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+.gender-donut-center strong {
+    color: var(--primary-dark);
+    font-size: 22px;
+    line-height: 1.2;
+}
+
+.gender-donut-center span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.gender-chart-legend {
+    display: grid;
+    gap: 15px;
+    min-width: 130px;
+}
+
+.gender-chart-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 3px 10px;
+}
+
+.gender-chart-name {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.gender-chart-item strong {
+    color: var(--primary-dark);
+    font-size: 14px;
+}
+
+.gender-chart-item small {
+    grid-column: 2;
+    color: var(--muted);
+    font-size: 10px;
+    text-align: right;
+}
+
+.stats-source-details {
+    border-top: 1px solid var(--border);
+    margin-top: 17px;
+    padding-top: 11px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.stats-source-details summary {
+    cursor: pointer;
+    color: var(--primary);
+    font-weight: 700;
+    list-style-position: inside;
+}
+
+.stats-source-details p {
+    margin: 8px 0 5px;
+    line-height: 1.5;
+}
+
+.stats-source-details a {
+    color: var(--primary);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.age-summary-compact {
+    margin-top: 6px;
+    gap: 18px;
+}
+
+.age-summary-compact .age-summary-item {
+    gap: 7px;
+}
+
+.age-summary-compact .age-summary-label {
+    font-size: 11px;
+}
+
+.age-summary-compact .age-summary-track {
+    height: 9px;
+}
+
+.household-visual {
+    min-height: 190px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 15px;
+}
+
+.household-visual > div:first-child {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.household-visual > div:first-child strong {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--primary-dark);
+    font-size: 42px;
+    line-height: 1.1;
+}
+
+.household-visual > div:first-child span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.household-average-badge {
+    width: 105px;
+    height: 105px;
+    border-radius: 50%;
+    background: #edf6ef;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    text-align: center;
+}
+
+.household-average-badge strong {
+    color: var(--primary);
+    font-size: 27px;
+}
+
+.household-average-badge span {
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.territory-visual {
+    min-height: 125px;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    gap: 15px;
+}
+
+.territory-count {
+    width: 112px;
+    height: 112px;
+    border-radius: 17px;
+    background: #edf6ef;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+}
+
+.territory-count strong {
+    color: var(--primary-dark);
+    font-size: 36px;
+    line-height: 1.1;
+}
+
+.territory-count span {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.territory-area {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.territory-area strong {
+    color: var(--primary);
+    font-size: 16px;
+}
+
+.age-detail-panel {
+    margin-top: 18px;
+    padding: 24px;
+}
+
+.age-chart-compact {
+    margin-top: 6px;
+    row-gap: 13px;
+}
+
+.age-chart-compact .age-row-label {
+    font-size: 10px;
+    margin-bottom: 5px;
+}
+
+.age-chart-compact .age-row-label strong {
+    font-size: 10px;
+}
+
+.age-chart-compact .age-track {
+    height: 7px;
+}
+
+.stats-footnote {
+    margin-top: 13px;
+    color: var(--muted);
+    font-size: 10px;
+    text-align: right;
+}
+
+@media (max-width: 768px) {
+    .stats-dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gender-chart-layout {
+        justify-content: flex-start;
+    }
+
+    .stats-dashboard-section {
+        padding-top: 24px;
+    }
+}
+
+@media (max-width: 440px) {
+    .chart-panel {
+        padding: 19px;
+    }
+
+    .gender-chart-layout {
+        gap: 17px;
+    }
+
+    .gender-donut {
+        width: 135px;
+        height: 135px;
+        flex-basis: 135px;
+    }
+
+    .gender-donut::before {
+        inset: 19px;
+    }
+
+    .gender-donut-center strong {
+        font-size: 18px;
+    }
+
+    .gender-chart-legend {
+        min-width: 110px;
+    }
+
+    .household-visual > div:first-child strong {
+        font-size: 34px;
+    }
+
+    .household-average-badge {
+        width: 90px;
+        height: 90px;
+    }
+
+    .territory-count {
+        width: 98px;
+        height: 98px;
+    }
+
+    .age-chart-compact {
+        grid-template-columns: 1fr;
+    }
+}
