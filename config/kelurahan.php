@@ -59,7 +59,7 @@ return [
 
         [
             'jabatan' => 'Lurah',
-            'nama' => 'RAFA RAMADHAN ILHAM, S.KOM, S TEH',
+            'nama' => 'BOBY ERTANTO, SE.',
             'foto' => 'images/pejabat/lurah.jpg',
         ],
 
