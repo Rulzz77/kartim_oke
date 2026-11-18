@@ -343,8 +343,8 @@
                 <span class="section-kicker">DATA DAN INFORMASI</span>
                 <h2>Statistik <span>Kelurahan</span></h2>
                 <p>
-                    Ringkasan statistik penduduk dan wilayah Karang Timur
-                    berdasarkan tahun rujukan sumber data.
+                    Ringkasan data penduduk dan wilayah Karang Timur
+                    berdasarkan publikasi resmi dan tahun data masing-masing.
                 </p>
             </div>
 
@@ -360,14 +360,14 @@
                 <div class="stat-card-icon"><i class="bi bi-people"></i></div>
                 <span class="stat-card-label">PENDUDUK</span>
                 <strong class="stat-card-value">{{ number_format((int) config('kelurahan.statistik.jumlah_penduduk', 17966), 0, ',', '.') }}</strong>
-                <span class="stat-card-meta">Jiwa · Rujukan 2022</span>
+                <span class="stat-card-meta">Jiwa · Publikasi BPS 2024</span>
             </article>
 
             <article class="stat-card" data-reveal>
                 <div class="stat-card-icon"><i class="bi bi-bounding-box"></i></div>
                 <span class="stat-card-label">LUAS WILAYAH</span>
-                <strong class="stat-card-value">{{ number_format((float) config('kelurahan.statistik.luas_km2', 1.305), 3, ',', '.') }}</strong>
-                <span class="stat-card-meta">Km² · Data 2024</span>
+                <strong class="stat-card-value">{{ number_format((float) config('kelurahan.statistik.luas_km2', 1.31), 2, ',', '.') }}</strong>
+                <span class="stat-card-meta">Km² · Data 2025</span>
             </article>
 
             <article class="stat-card" data-reveal>
@@ -387,8 +387,8 @@
         </div>
 
         <div class="stats-note" data-reveal>
-            Data penduduk merupakan rujukan tahun 2022, bukan jumlah terkini 2026.
-            <a href="{{ route('infografis') }}">Lihat tahun data dan sumber statistik.</a>
+            Data rumah tangga dan kelompok usia tersedia pada publikasi historis Juni 2020.
+            <a href="{{ route('infografis') }}">Lihat grafik statistik dan sumbernya.</a>
         </div>
 
     </div>

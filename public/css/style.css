@@ -2701,3 +2701,197 @@ html.js [data-reveal].revealed {
         grid-template-columns: 1fr;
     }
 }
+
+
+/* =========================================
+   27. RINCIAN STATISTIK KEPENDUDUKAN
+========================================= */
+
+.stats-history-heading {
+    margin: 62px 0 22px;
+}
+
+.stats-history-heading h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--primary-dark);
+    font-size: clamp(25px, 3vw, 32px);
+    margin: 7px 0;
+}
+
+.stats-history-heading h2 span {
+    color: #55986f;
+}
+
+.stats-history-heading p {
+    color: var(--muted);
+    font-size: 12px;
+    max-width: 700px;
+}
+
+.household-highlight {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin: 22px 0 12px;
+}
+
+.household-highlight strong {
+    color: var(--primary-dark);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 42px;
+    line-height: 1.1;
+}
+
+.household-highlight span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.household-average {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 15px 0;
+    margin-bottom: 14px;
+}
+
+.household-average strong {
+    color: var(--primary);
+    font-size: 25px;
+}
+
+.household-average span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.age-summary-list {
+    display: grid;
+    gap: 17px;
+    margin-top: 23px;
+}
+
+.age-summary-item {
+    display: grid;
+    gap: 8px;
+}
+
+.age-summary-label {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--text);
+    font-size: 11px;
+}
+
+.age-summary-label strong {
+    color: var(--primary);
+    text-align: right;
+    white-space: nowrap;
+}
+
+.age-summary-track,
+.age-track {
+    height: 10px;
+    background: #edf2ee;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.age-summary-track span,
+.age-track span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+}
+
+.age-summary-child {
+    background: #8bb99a;
+}
+
+.age-summary-working {
+    background: #287d58;
+}
+
+.age-summary-senior {
+    background: #b6c9a7;
+}
+
+.age-detail-panel {
+    margin-top: 20px;
+}
+
+.age-detail-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.age-detail-heading h3 {
+    margin-bottom: 8px;
+}
+
+.age-chart-total {
+    display: inline-block;
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.age-chart {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 28px;
+    row-gap: 16px;
+}
+
+.age-row {
+    min-width: 0;
+}
+
+.age-row-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    color: var(--text);
+    font-size: 11px;
+    margin-bottom: 7px;
+}
+
+.age-row-label strong {
+    color: var(--primary-dark);
+    font-size: 11px;
+}
+
+.age-track {
+    height: 8px;
+}
+
+.age-track span {
+    background: linear-gradient(90deg, #287d58, #8bb99a);
+}
+
+@media (max-width: 600px) {
+    .age-chart {
+        grid-template-columns: 1fr;
+        row-gap: 13px;
+    }
+
+    .age-detail-heading {
+        flex-direction: column;
+    }
+
+    .age-summary-label {
+        align-items: flex-start;
+    }
+}
