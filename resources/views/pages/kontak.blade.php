@@ -71,7 +71,7 @@
 
                 <div>
                     <span>Nomor Telepon</span>
-                    <strong>{{ config('kelurahan.telepon') }}</strong>
+                    <strong><a href="tel:{{ preg_replace('/\\D+/', '', config('kelurahan.telepon')) }}">{{ config('kelurahan.telepon') }}</a></strong>
                 </div>
 
             </div>
@@ -85,7 +85,7 @@
 
                 <div>
                     <span>Email</span>
-                    <strong>{{ config('kelurahan.email') }}</strong>
+                    <strong><a href="mailto:{{ config('kelurahan.email') }}">{{ config('kelurahan.email') }}</a></strong>
                 </div>
 
             </div>
