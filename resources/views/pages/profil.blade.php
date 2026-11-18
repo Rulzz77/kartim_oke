@@ -113,6 +113,13 @@
 
     </div>
 
+    <div class="container" data-reveal>
+        <div class="profile-note">
+            <i class="bi bi-info-circle"></i>
+            Rumusan visi dan misi ini masih bersifat sementara berdasarkan referensi awal dan akan diperbarui setelah mendapat konfirmasi resmi dari pihak Kelurahan Karang Timur.
+        </div>
+    </div>
+
 </section>
 
 
