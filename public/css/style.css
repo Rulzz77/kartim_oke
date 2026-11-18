@@ -2444,3 +2444,260 @@ html.js [data-reveal].revealed {
     height: 135px;
     border-color: #b8dfc1;
 }
+
+/* =========================================
+   26. STATISTIK INFOGRAFIS
+========================================= */
+
+.stats-overview {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 34px;
+}
+
+.stat-card {
+    min-width: 0;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 23px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.stat-card-primary {
+    background: linear-gradient(140deg, #edf6ef, white);
+}
+
+.stat-card-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #deefe2;
+    color: var(--primary);
+    display: grid;
+    place-items: center;
+    font-size: 21px;
+}
+
+.stat-card-label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #57906a;
+}
+
+.stat-card-value {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(25px, 3vw, 34px);
+    font-weight: 800;
+    color: var(--primary-dark);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.stat-card-meta {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.stats-analysis-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 22px;
+}
+
+.stats-panel {
+    min-width: 0;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 28px;
+}
+
+.stats-panel h3 {
+    color: var(--primary-dark);
+    font-size: 19px;
+    margin: 8px 0 18px;
+}
+
+.stats-panel-kicker {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    color: #57906a;
+}
+
+.gender-bar {
+    display: flex;
+    overflow: hidden;
+    height: 14px;
+    border-radius: 999px;
+    background: #eef2ee;
+    margin: 18px 0;
+}
+
+.gender-bar-male {
+    display: block;
+    background: #287d58;
+}
+
+.gender-bar-female {
+    display: block;
+    background: #91bca0;
+}
+
+.gender-legend {
+    display: grid;
+    gap: 12px;
+}
+
+.gender-legend-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    color: var(--text);
+    font-size: 12px;
+}
+
+.gender-legend-label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.gender-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex: none;
+}
+
+.gender-dot-male {
+    background: #287d58;
+}
+
+.gender-dot-female {
+    background: #91bca0;
+}
+
+.gender-note,
+.stats-source,
+.stats-note {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.stats-source {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+}
+
+.stats-source a,
+.stats-note a {
+    color: var(--primary);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.stat-admin-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.admin-stat {
+    background: #f5f8f5;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.admin-stat strong {
+    display: block;
+    color: var(--primary-dark);
+    font-size: 27px;
+}
+
+.admin-stat span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.stat-area-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 0;
+    margin-top: 10px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.stat-area-row strong {
+    color: var(--primary);
+    font-size: 18px;
+}
+
+.stats-note {
+    background: #f1f7f2;
+    border: 1px solid #d7e6d9;
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-top: 22px;
+}
+
+.home-stats-overview {
+    margin-top: 0;
+}
+
+@media (max-width: 1000px) {
+    .stats-overview {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .stats-analysis-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-panel {
+        padding: 22px;
+    }
+}
+
+@media (max-width: 480px) {
+    .stats-overview {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 17px;
+    }
+
+    .stats-panel {
+        padding: 18px;
+    }
+
+    .gender-legend-row {
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 350px) {
+    .stats-overview {
+        grid-template-columns: 1fr;
+    }
+}

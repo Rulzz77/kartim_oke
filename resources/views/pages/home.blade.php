@@ -339,85 +339,59 @@
     <div class="container">
 
         <div class="section-heading" data-reveal>
-
             <div>
                 <span class="section-kicker">DATA DAN INFORMASI</span>
-
-                <h2>
-                    Infografis <span>Kelurahan</span>
-                </h2>
-
+                <h2>Statistik <span>Kelurahan</span></h2>
                 <p>
-                    Informasi statistik dan dokumentasi
-                    mengenai Kelurahan Karang Timur.
+                    Ringkasan statistik penduduk dan wilayah Karang Timur
+                    berdasarkan tahun rujukan sumber data.
                 </p>
             </div>
 
             <a href="{{ route('infografis') }}" class="text-link">
-                Lihat Infografis
+                Lihat Statistik Lengkap
                 <i class="bi bi-arrow-up-right"></i>
             </a>
+        </div>
+
+        <div class="stats-overview home-stats-overview">
+
+            <article class="stat-card stat-card-primary" data-reveal>
+                <div class="stat-card-icon"><i class="bi bi-people"></i></div>
+                <span class="stat-card-label">PENDUDUK</span>
+                <strong class="stat-card-value">{{ number_format((int) config('kelurahan.statistik.jumlah_penduduk', 17966), 0, ',', '.') }}</strong>
+                <span class="stat-card-meta">Jiwa · Rujukan 2022</span>
+            </article>
+
+            <article class="stat-card" data-reveal>
+                <div class="stat-card-icon"><i class="bi bi-bounding-box"></i></div>
+                <span class="stat-card-label">LUAS WILAYAH</span>
+                <strong class="stat-card-value">{{ number_format((float) config('kelurahan.statistik.luas_km2', 1.305), 3, ',', '.') }}</strong>
+                <span class="stat-card-meta">Km² · Data 2024</span>
+            </article>
+
+            <article class="stat-card" data-reveal>
+                <div class="stat-card-icon"><i class="bi bi-diagram-3"></i></div>
+                <span class="stat-card-label">RUKUN WARGA</span>
+                <strong class="stat-card-value">{{ number_format((int) config('kelurahan.statistik.jumlah_rw', 14), 0, ',', '.') }}</strong>
+                <span class="stat-card-meta">RW · Data 2025</span>
+            </article>
+
+            <article class="stat-card" data-reveal>
+                <div class="stat-card-icon"><i class="bi bi-houses"></i></div>
+                <span class="stat-card-label">RUKUN TETANGGA</span>
+                <strong class="stat-card-value">{{ number_format((int) config('kelurahan.statistik.jumlah_rt', 44), 0, ',', '.') }}</strong>
+                <span class="stat-card-meta">RT · Data 2025</span>
+            </article>
 
         </div>
 
-
-        <div class="info-grid">
-
-            <div class="info-card info-card-large" data-reveal>
-
-                <div class="info-card-icon">
-                    <i class="bi bi-people"></i>
-                </div>
-
-                <span>DATA KEPENDUDUKAN</span>
-
-                <h3>Jumlah Penduduk</h3>
-
-                <p>
-                    Informasi jumlah penduduk akan ditampilkan
-                    berdasarkan data resmi kelurahan.
-                </p>
-
-                <div class="info-placeholder">Data belum diisi</div>
-
-            </div>
-
-            <div class="info-card" data-reveal>
-
-                <div class="info-card-icon">
-                    <i class="bi bi-house"></i>
-                </div>
-
-                <span>WILAYAH</span>
-
-                <h3>Data Wilayah RT/RW</h3>
-
-                <p>Informasi pembagian wilayah kelurahan.</p>
-
-                <div class="info-placeholder">Data belum diisi</div>
-
-            </div>
-
-            <div class="info-card" data-reveal>
-
-                <div class="info-card-icon">
-                    <i class="bi bi-briefcase"></i>
-                </div>
-
-                <span>DEMOGRAFI</span>
-
-                <h3>Data Pekerjaan</h3>
-
-                <p>Informasi data pekerjaan penduduk.</p>
-
-                <div class="info-placeholder">Data belum diisi</div>
-
-            </div>
-
+        <div class="stats-note" data-reveal>
+            Data penduduk merupakan rujukan tahun 2022, bukan jumlah terkini 2026.
+            <a href="{{ route('infografis') }}">Lihat tahun data dan sumber statistik.</a>
         </div>
 
     </div>
-
 </section>
 
 

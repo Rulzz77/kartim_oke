@@ -30,6 +30,25 @@ return [
         'Melestarikan nilai-nilai budaya dan kearifan lokal.',
     ],
 
+    // Statistik dengan tahun rujukan dan sumber yang dicantumkan secara terbuka.
+    'statistik' => [
+        'jumlah_penduduk' => 17966,
+        'laki_laki' => 8995,
+        'perempuan' => 8971,
+        'tahun_penduduk' => 2022,
+        'luas_km2' => 1.305,
+        'jumlah_rw' => 14,
+        'jumlah_rt' => 44,
+        'tahun_wilayah' => 2025,
+        'sumber_penduduk' => 'BPS Kota Tangerang, Kecamatan Karang Tengah Dalam Angka 2023 (data rujukan 2022)',
+        'tautan_penduduk' => 'https://tangerangkota.bps.go.id/id/publication/2023/09/26/38d825864e79aed2746c2ac9/kecamatan-karang-tengah-dalam-angka-2023.html',
+        'tautan_tabel_penduduk' => 'https://satudata.tangerangkota.go.id/public/user-content/93b685da677c78c7e51c5ab10d905472.pdf',
+        'sumber_wilayah' => 'Tangerang Satu Data, Profil Daerah Kota Tangerang 2025 (data wilayah 2024)',
+        'tautan_luas' => 'https://satudata.tangerangkota.go.id/public/user-content/eddc3b02c03bcd7cd1b8b522362282a8.pdf',
+        'tautan_rw' => 'https://satudata.tangerangkota.go.id/dataset/WHhZYUl5b0xBdGdXdDhLRnllay96dz09/jumlah-rukun-warga-rw',
+        'tautan_rt' => 'https://satudata.tangerangkota.go.id/dataset/UjJCWjdhK3JhUURUdncwdGQzTHFZdz09/jumlah-rukun-tetangga-rt',
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | DATA PEJABAT KELURAHAN
