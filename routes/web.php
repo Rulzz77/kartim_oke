@@ -12,6 +12,7 @@ Route::view('/struktur-organisasi', 'pages.organisasi')->name('organisasi');
 Route::view('/layanan', 'pages.layanan.index')->name('layanan');
 
 Route::get('/layanan/{slug}', [PortalPageController::class, 'serviceDetail'])
+    ->where('slug', '[a-z0-9-]+')
     ->name('layanan.detail');
 
 Route::view('/infografis', 'pages.infografis')->name('infografis');

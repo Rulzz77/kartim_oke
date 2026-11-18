@@ -108,7 +108,18 @@
 
                     @foreach($service['persyaratan'] as $index => $requirement)
 
-                        <div class="requirement-item">
+                        <label class="requirement-item" for="requirement-{{ $index + 1 }}">
+                            <input
+                                type="checkbox"
+                                class="requirement-check"
+                                id="requirement-{{ $index + 1 }}"
+                                value="{{ $index + 1 }}"
+                                aria-label="Tandai dokumen: {{ $requirement }}"
+                            >
+
+                            <span class="custom-checkbox" aria-hidden="true">
+                                <i class="bi bi-check2"></i>
+                            </span>
 
                             <span class="requirement-number">
                                 {{ sprintf('%02d', $index + 1) }}
@@ -117,11 +128,28 @@
                             <span class="requirement-text">
                                 {{ $requirement }}
                             </span>
-
-                        </div>
+                        </label>
 
                     @endforeach
 
+                </div>
+
+                <div class="requirement-progress" aria-live="polite">
+                    <div class="progress-information">
+                        <span>Dokumen yang sudah disiapkan</span>
+                        <strong id="progressText">0/{{ count($service['persyaratan']) }}</strong>
+                    </div>
+
+                    <div
+                        class="progress-track"
+                        role="progressbar"
+                        aria-label="Progres persiapan dokumen"
+                        aria-valuemin="0"
+                        aria-valuemax="{{ count($service['persyaratan']) }}"
+                        aria-valuenow="0"
+                    >
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
                 </div>
 
             </div>

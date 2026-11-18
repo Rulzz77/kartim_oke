@@ -12,9 +12,10 @@ class PortalPageController extends Controller
      */
     public function serviceDetail(string $slug): View
     {
-        $service = config("kelurahan.services.{$slug}");
+        $services = (array) config('kelurahan.services', []);
+        $service = $services[$slug] ?? null;
 
-        abort_if(!$service, 404);
+        abort_unless(is_array($service), 404);
 
         return view('pages.layanan.detail', compact('service'));
     }
