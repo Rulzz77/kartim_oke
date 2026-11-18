@@ -31,7 +31,7 @@
 
     <div class="container">
 
-        <div class="section-heading center-heading" data-reveal>
+        <div class="section-heading center-heading organization-heading" data-reveal>
             <span class="section-kicker">STRUKTUR PEMERINTAHAN</span>
 
             <h2>
