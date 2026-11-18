@@ -1,4 +1,3 @@
-
 <?php
 
 return [
@@ -19,12 +18,16 @@ return [
 
     'sejarah' => 'Silakan masukkan sejarah resmi Kelurahan Karang Timur di bagian ini.',
 
-    'visi' => 'Silakan masukkan visi resmi Kelurahan Karang Timur.',
+    // Rumusan visi dan misi sementara; masih menunggu konfirmasi resmi dari pihak kelurahan.
+    'visi' => 'Terwujudnya Kelurahan Karang Timur yang Maju, Mandiri, dan Sejahtera.',
 
     'misi' => [
-        'Silakan masukkan misi pertama.',
-        'Silakan masukkan misi kedua.',
-        'Silakan masukkan misi ketiga.',
+        'Meningkatkan kualitas pelayanan publik kepada masyarakat.',
+        'Mengembangkan potensi ekonomi lokal untuk meningkatkan kesejahteraan masyarakat.',
+        'Membangun infrastruktur dasar yang memadai.',
+        'Meningkatkan partisipasi masyarakat dalam pembangunan.',
+        'Mewujudkan tata kelola pemerintahan yang baik (good governance).',
+        'Melestarikan nilai-nilai budaya dan kearifan lokal.',
     ],
 
     /*
