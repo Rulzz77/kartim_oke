@@ -3734,34 +3734,7 @@ body { color:var(--text); background:#fff; font-family:'DM Sans',sans-serif; lin
 .container { width:min(var(--container-width),calc(100% - 56px)); }
 a,button,input { -webkit-tap-highlight-color:transparent; }
 a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,main:focus-visible { outline:3px solid rgba(239,121,0,.62); outline-offset:4px; }
-.skip-link {
-    position: fixed;
-    z-index: 2000;
-    top: 12px;
-    left: 12px;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-    color: #fff;
-    background: var(--primary-dark);
-    border-radius: 12px;
-    transform: translateY(calc(-100% - 16px));
-    transition: transform .2s ease;
-}
-.skip-link:focus-visible {
-    width: auto;
-    height: auto;
-    padding: 12px 18px;
-    overflow: visible;
-    clip-path: none;
-    transform: translateY(0);
-}
-#main-content {
-    scroll-margin-top: 100px;
-}
+
 
 /* Header and navigation */
 .top-bar { color:rgba(255,255,255,.88); background:linear-gradient(100deg,#082442,#123f6a); font-size:11px; letter-spacing:.15px; }
