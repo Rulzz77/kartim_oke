@@ -3685,75 +3685,62 @@ body > .footer {
 }
 
 
-/* Display the complete official emblem prominently, preserving its original proportions. */
+/* Keep the complete emblem inside a compact, balanced brand tile. */
 .nav-content {
-    min-height: 108px;
+    min-height: 82px;
 }
 
 .brand-logo.brand-emblem {
     display: block;
-    width: 96px;
-    height: 98px;
-    flex: 0 0 96px;
+    width: 60px;
+    height: 60px;
+    flex: 0 0 60px;
     object-fit: contain;
     object-position: center;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
+    padding: 2px;
+    background: #ffffff;
+    border: 1px solid rgba(23, 75, 57, .12);
+    border-radius: 14px;
+    box-shadow: 0 6px 16px rgba(23, 75, 57, .12);
 }
 
 .footer .brand-logo.brand-emblem {
-    width: 108px;
-    height: 110px;
-    flex-basis: 108px;
+    width: 60px;
+    height: 60px;
+    flex-basis: 60px;
 }
 
 @media (max-width: 768px) {
     .nav-content {
-        min-height: 92px;
+        min-height: 72px;
     }
 
-    .brand-logo.brand-emblem {
-        width: 80px;
-        height: 82px;
-        flex-basis: 80px;
-    }
-
+    .brand-logo.brand-emblem,
     .footer .brand-logo.brand-emblem {
-        width: 90px;
-        height: 92px;
-        flex-basis: 90px;
+        width: 54px;
+        height: 54px;
+        flex-basis: 54px;
     }
 }
 
 @media (max-width: 480px) {
-    .nav-content {
-        min-height: 84px;
-    }
-
     .brand {
-        gap: 8px;
+        gap: 9px;
     }
 
-    .brand-logo.brand-emblem {
-        width: 72px;
-        height: 74px;
-        flex-basis: 72px;
-    }
-
+    .brand-logo.brand-emblem,
     .footer .brand-logo.brand-emblem {
-        width: 84px;
-        height: 86px;
-        flex-basis: 84px;
+        width: 50px;
+        height: 50px;
+        flex-basis: 50px;
     }
 
     .brand-text strong {
-        font-size: 12px;
+        font-size: 13px;
     }
 
     .brand-text span {
-        font-size: 7px;
-        letter-spacing: .6px;
+        font-size: 8px;
+        letter-spacing: .7px;
     }
 }
