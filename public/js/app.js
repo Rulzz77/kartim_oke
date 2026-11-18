@@ -51,9 +51,16 @@
             }
         });
 
-        mobileQuery.addEventListener('change', function (event) {
+        const handleViewportChange = function (event) {
             if (!event.matches) setMenuState(false, false);
-        });
+        };
+
+        if (typeof mobileQuery.addEventListener === 'function') {
+            mobileQuery.addEventListener('change', handleViewportChange);
+        } else if (typeof mobileQuery.addListener === 'function') {
+            // Safari versions before MediaQueryList.addEventListener.
+            mobileQuery.addListener(handleViewportChange);
+        }
     }
 
     function initRevealAnimations() {
