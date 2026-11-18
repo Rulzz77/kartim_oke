@@ -3736,3 +3736,24 @@ body > main {
 body > .footer {
     flex-shrink: 0;
 }
+
+
+/* Official Kelurahan Karang Timur emblem in the header and footer. */
+.brand-logo.brand-emblem {
+    display: block;
+    width: 56px;
+    height: 56px;
+    flex: 0 0 56px;
+    object-fit: cover;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 5px 14px rgba(0, 0, 0, .14);
+}
+
+@media (max-width: 480px) {
+    .brand-logo.brand-emblem {
+        width: 46px;
+        height: 46px;
+        flex-basis: 46px;
+    }
+}
