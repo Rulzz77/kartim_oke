@@ -32,15 +32,21 @@ return [
 
     // Statistik publik dengan sumber dan periode data yang dicantumkan secara terbuka.
     'statistik' => [
-        // Data resmi BPS Kota Tangerang Tahun Anggaran 2024.
-        'jumlah_penduduk' => 17966,
-        'laki_laki' => 8995,
-        'perempuan' => 8971,
+        // Data tahun 2026 sesuai materi infografis resmi dari Kelurahan Karang Timur.
+        'jumlah_penduduk' => 17817,
+        'laki_laki' => 8807,
+        'perempuan' => 9010,
+        'jumlah_keluarga' => 4941,
+        'luas_wilayah' => '152.620',
         'jumlah_rw' => 14,
         'jumlah_rt' => 44,
-        'tahun_data' => 2024,
-        'sumber' => 'BPS Kota Tangerang, Analisis Data Statistik Sektoral Kota Tangerang Tahun Anggaran 2024, Tabel 7.11 dan Tabel 7.12',
-        'tautan_sumber' => 'https://satudata.tangerangkota.go.id/public/user-content/93b685da677c78c7e51c5ab10d905472.pdf',
+        'tahun_data' => 2026,
+        'jarak_kecamatan' => '2,1 Km',
+        'jarak_pusat_kota' => '21 Km',
+        'jarak_kota_kabupaten' => '21 Km',
+        'jarak_ibukota_provinsi' => '70 Km',
+        'sumber' => 'Infografis resmi Kelurahan Karang Timur Tahun 2026 (materi dari kantor kelurahan)',
+        'catatan' => 'Jumlah RT dan RW pada materi tahun 2026 adalah 44 RT dan 14 RW.',
     ],
 
     /*

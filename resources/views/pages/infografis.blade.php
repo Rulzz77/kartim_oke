@@ -6,8 +6,9 @@
 
 <section class="page-hero infographic-hero">
     <div class="container" data-reveal>
-        <span class="section-kicker">DATA DAN INFORMASI</span>
+        <span class="section-kicker">DATA DAN INFORMASI • TAHUN 2026</span>
         <h1>Infografis <span>Kelurahan</span></h1>
+        <p>Data kependudukan, demografi, dan wilayah Kelurahan Karang Timur berdasarkan materi resmi tahun 2026.</p>
         <div class="breadcrumb">
             <a href="{{ route('home') }}">Beranda</a>
             <i class="bi bi-chevron-right"></i>
@@ -16,7 +17,7 @@
     </div>
 </section>
 
-<section class="section infographic-statistics-section" style="padding-top: 64px;">
+<section class="section infographic-statistics-section" style="padding-top: 48px;">
     <div class="container">
         <picture>
             <source
@@ -25,12 +26,15 @@
             >
             <img
                 src="{{ asset('images/infografis-dashboard.svg') }}"
-                alt="Dashboard statistik Kelurahan Karang Timur: jumlah penduduk 17.966 jiwa, laki-laki 8.995, perempuan 8.971, serta 44 RT dan 14 RW. Sumber BPS Kota Tangerang tahun 2024."
-                loading="lazy"
+                alt="Infografis resmi Kelurahan Karang Timur tahun 2026: 17.817 penduduk, 8.807 laki-laki, 9.010 perempuan, 4.941 kepala keluarga, luas 152.620 Ha, 44 RT, 14 RW, serta jarak ke pusat pemerintahan."
+                loading="eager"
                 decoding="async"
-                style="display:block;width:100%;height:auto;border-radius:24px;box-shadow:0 18px 48px rgba(23,75,57,.10);"
+                style="display:block;width:100%;height:auto;border-radius:24px;box-shadow:0 18px 48px rgba(11,45,82,.10);"
             >
         </picture>
+        <p style="margin:18px 4px 0;color:#63778d;font-size:.9rem;">
+            Sumber: Infografis resmi Kelurahan Karang Timur Tahun 2026.
+        </p>
     </div>
 </section>
 

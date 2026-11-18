@@ -343,7 +343,7 @@
                 <span class="section-kicker">DATA DAN INFORMASI</span>
                 <h2>Infografis <span>Kelurahan</span></h2>
                 <p>
-                    Ringkasan kegiatan pelayanan pengangkutan sampah Saber Bentor Oktober 2026.
+                    Data kependudukan, demografi, dan wilayah Kelurahan Karang Timur Tahun 2026.
                 </p>
             </div>
 
@@ -355,26 +355,26 @@
 
         <div class="infographic-home-preview">
             <div class="infographic-home-item" data-reveal>
-                <i class="bi bi-calendar-check"></i>
+                <i class="bi bi-people-fill"></i>
                 <div>
-                    <span>HARI KEGIATAN</span>
-                    <strong>4 Hari</strong>
+                    <span>JUMLAH PENDUDUK</span>
+                    <strong>{{ number_format((int) config('kelurahan.statistik.jumlah_penduduk'), 0, ',', '.') }} orang</strong>
                 </div>
             </div>
 
             <div class="infographic-home-item" data-reveal>
-                <i class="bi bi-bar-chart-line"></i>
+                <i class="bi bi-gender-ambiguous"></i>
                 <div>
-                    <span>DOKUMENTASI</span>
-                    <strong>8 Kegiatan</strong>
+                    <span>DEMOGRAFI</span>
+                    <strong>{{ number_format((int) config('kelurahan.statistik.laki_laki'), 0, ',', '.') }} laki-laki · {{ number_format((int) config('kelurahan.statistik.perempuan'), 0, ',', '.') }} perempuan</strong>
                 </div>
             </div>
 
             <div class="infographic-home-item" data-reveal>
-                <i class="bi bi-geo-alt"></i>
+                <i class="bi bi-houses-fill"></i>
                 <div>
-                    <span>LOKASI TERCATAT</span>
-                    <strong>6 Lokasi</strong>
+                    <span>WILAYAH</span>
+                    <strong>{{ number_format((int) config('kelurahan.statistik.jumlah_rt'), 0, ',', '.') }} RT · {{ number_format((int) config('kelurahan.statistik.jumlah_rw'), 0, ',', '.') }} RW</strong>
                 </div>
             </div>
         </div>
