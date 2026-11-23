@@ -1941,11 +1941,22 @@ html.js [data-reveal].revealed {
     }
 
     .top-bar-content {
+        flex-direction: column;
+        align-items: center;
         justify-content: center;
+        gap: 3px;
+        padding: 8px 0;
+    }
+
+    .top-bar-content span {
+        justify-content: center;
+        text-align: center;
+        font-size: 10px;
+        line-height: 1.45;
     }
 
     .top-bar-content span:last-child {
-        display: none;
+        display: flex;
     }
 
     .nav-content {
