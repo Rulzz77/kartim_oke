@@ -67,12 +67,24 @@
                                 <span class="org-card-index"><i class="bi bi-diagram-2"></i></span>
                                 <h3>{{ $sekretariat['jabatan'] ?? 'PLT Sekretaris' }}</h3>
                             </div>
-                            <div class="org-card-body">
-                                <span class="org-person-label">Pelaksana Tugas Sekretaris</span>
-                                <h4>{{ $sekretariat['nama'] ?? 'Nama belum diisi' }}</h4>
-                                @if(!empty($sekretariat['nip']))
-                                    <span class="org-nip">NIP {{ $sekretariat['nip'] }}</span>
+                            <div class="org-card-body org-card-body-with-photo">
+                                @if(!empty($sekretariat['foto']) && is_file(public_path($sekretariat['foto'])) && filesize(public_path($sekretariat['foto'])) > 0)
+                                    <div class="org-person-photo">
+                                        <img
+                                            src="{{ asset($sekretariat['foto']) . '?v=20261123-staff-photos' }}"
+                                            alt="Foto {{ $sekretariat['nama'] ?? 'PLT Sekretaris' }}"
+                                            loading="lazy"
+                                            decoding="async"
+                                        >
+                                    </div>
                                 @endif
+                                <div class="org-person-copy">
+                                    <span class="org-person-label">Pelaksana Tugas Sekretaris</span>
+                                    <h4>{{ $sekretariat['nama'] ?? 'Nama belum diisi' }}</h4>
+                                    @if(!empty($sekretariat['nip']))
+                                        <span class="org-nip">NIP {{ $sekretariat['nip'] }}</span>
+                                    @endif
+                                </div>
                             </div>
                         </article>
 
@@ -110,12 +122,24 @@
                             <div class="org-card-header">
                                 <h3>{{ $unit['jabatan'] ?? 'Jabatan' }}</h3>
                             </div>
-                            <div class="org-card-body">
-                                <span class="org-person-label">Pejabat / Pelaksana Tugas</span>
-                                <h4>{{ $unit['nama'] ?? 'Nama belum diisi' }}</h4>
-                                @if(!empty($unit['nip']))
-                                    <span class="org-nip">NIP {{ $unit['nip'] }}</span>
+                            <div class="org-card-body org-card-body-with-photo">
+                                @if(!empty($unit['foto']) && is_file(public_path($unit['foto'])) && filesize(public_path($unit['foto'])) > 0)
+                                    <div class="org-person-photo">
+                                        <img
+                                            src="{{ asset($unit['foto']) . '?v=20261123-staff-photos' }}"
+                                            alt="Foto {{ $unit['nama'] ?? 'Pejabat Kelurahan' }}"
+                                            loading="lazy"
+                                            decoding="async"
+                                        >
+                                    </div>
                                 @endif
+                                <div class="org-person-copy">
+                                    <span class="org-person-label">Pejabat / Pelaksana Tugas</span>
+                                    <h4>{{ $unit['nama'] ?? 'Nama belum diisi' }}</h4>
+                                    @if(!empty($unit['nip']))
+                                        <span class="org-nip">NIP {{ $unit['nip'] }}</span>
+                                    @endif
+                                </div>
                             </div>
 
                             @if(!empty($unit['staf']) && is_array($unit['staf']))

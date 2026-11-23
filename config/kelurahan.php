@@ -96,6 +96,7 @@ return [
             'jabatan' => 'PLT Sekretaris',
             'nama' => 'H. MUCHLIS LAHUDIN, S.IP., M.IP.',
             'nip' => '197803152003121002',
+            'foto' => 'images/pejabat/muchlis-lahudin.webp',
             'staf' => [
                 ['nama' => 'Tuti', 'nip' => '197304062007012016'],
                 ['nama' => 'Maswiyah', 'nip' => '197112252025212003'],
@@ -109,6 +110,7 @@ return [
                 'jabatan' => 'Kasi Tata',
                 'nama' => 'RIRIN WAHYU, S.ST.',
                 'nip' => '198307022009012002',
+                'foto' => 'images/pejabat/ririn-wahyu.webp',
                 'staf' => [
                     ['nama' => 'Marsan', 'nip' => '197504052009011005'],
                 ],
@@ -117,11 +119,13 @@ return [
                 'jabatan' => 'Kasi Kesejahteraan Masyarakat',
                 'nama' => 'H. MUCHLIS LAHUDIN, S.IP., M.IP.',
                 'nip' => '197803152003121002',
+                'foto' => 'images/pejabat/muchlis-lahudin.webp',
             ],
             [
                 'jabatan' => 'PLT Kasi Ekonomi dan Pembangunan',
                 'nama' => 'RIRIN WAHYU, S.ST.',
                 'nip' => '198307022009012002',
+                'foto' => 'images/pejabat/ririn-wahyu.webp',
             ],
         ],
     ],

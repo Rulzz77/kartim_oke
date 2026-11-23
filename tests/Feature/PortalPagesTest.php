@@ -81,6 +81,8 @@ class PortalPagesTest extends TestCase
             ->assertSee('Rizky Mubarak')
             ->assertSee('Echa Firmansyah')
             ->assertSee('Kasi Tata')
+            ->assertSee('ririn-wahyu.webp')
+            ->assertSee('muchlis-lahudin.webp')
             ->assertSee('Marsan')
             ->assertSee('Kasi Kesejahteraan Masyarakat')
             ->assertSee('PLT Kasi Ekonomi dan Pembangunan')
