@@ -34,7 +34,7 @@
 
         <div class="org-chart" aria-label="Bagan struktur organisasi Kelurahan Karang Timur">
             <div class="org-layout">
-                <main class="org-main-branch">
+                <div class="org-main-branch">
                     <article class="org-leader-card" data-reveal>
                         <div class="org-leader-photo">
                             @if(!empty($lurah['foto']) && is_file(public_path($lurah['foto'])) && filesize(public_path($lurah['foto'])) > 0)
@@ -92,7 +92,7 @@
                             </article>
                         @endforeach
                     </div>
-                </main>
+                </div>
 
                 <aside class="org-secretariat-branch" data-reveal>
                     <div class="org-side-label">

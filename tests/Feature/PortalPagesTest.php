@@ -66,4 +66,25 @@ class PortalPagesTest extends TestCase
         $this->assertSame(14, $statistics['jumlah_rw']);
     }
 
+
+    public function test_organization_chart_renders_current_official_structure_and_staff(): void
+    {
+        $this->get('/struktur-organisasi')
+            ->assertOk()
+            ->assertSee('BOBY HERTANTO, S.E.')
+            ->assertSee('197704122008011008')
+            ->assertSee('H. MUCHLIS LAHUDIN, S.IP., M.IP.')
+            ->assertSee('Staf Sekretariat')
+            ->assertSee('Tuti')
+            ->assertSee('Maswiyah')
+            ->assertSee('Bhayu Setiaji, S.E.')
+            ->assertSee('Rizky Mubarak')
+            ->assertSee('Echa Firmansyah')
+            ->assertSee('Kasi Tata')
+            ->assertSee('Marsan')
+            ->assertSee('Kasi Kesejahteraan Masyarakat')
+            ->assertSee('PLT Kasi Ekonomi dan Pembangunan')
+            ->assertDontSee('Nama Pejabat');
+    }
+
 }
