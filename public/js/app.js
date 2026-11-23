@@ -121,6 +121,27 @@
         });
     }
 
+    function initNavbarScrollState() {
+        const navbar = document.querySelector('.navbar');
+        if (!navbar) return;
+
+        let ticking = false;
+
+        function updateState() {
+            navbar.classList.toggle('is-scrolled', window.scrollY > 12);
+            ticking = false;
+        }
+
+        function handleScroll() {
+            if (ticking) return;
+            ticking = true;
+            window.requestAnimationFrame(updateState);
+        }
+
+        updateState();
+        window.addEventListener('scroll', handleScroll, { passive: true });
+    }
+
     function initBackToTop() {
         const button = document.getElementById('backToTop');
         if (!button) return;
@@ -151,6 +172,7 @@
 
     function init() {
         initNavigation();
+        initNavbarScrollState();
         initRevealAnimations();
         initServiceSearch();
         initBackToTop();
