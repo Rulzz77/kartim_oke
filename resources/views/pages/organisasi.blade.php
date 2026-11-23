@@ -89,7 +89,6 @@
                             <div class="org-secretariat-list">
                                 @foreach((array) ($sekretariat['staf'] ?? []) as $index => $staf)
                                     <div class="org-secretariat-person" style="transition-delay: {{ $index * 75 }}ms;">
-                                        <span class="org-staff-number">{{ sprintf('%02d', $index + 1) }}</span>
                                         <div class="org-staff-details">
                                             <strong>{{ $staf['nama'] ?? 'Staf' }}</strong>
                                             @if(!empty($staf['nip']))

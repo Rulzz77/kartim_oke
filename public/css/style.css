@@ -5018,3 +5018,18 @@ body > .footer {
         transition: none !important;
     }
 }
+
+
+/* ORGANIZATION CHART — REMOVE ALL DECORATIVE NUMBER BADGES */
+.org-flowchart .org-department-card .org-card-index,
+.org-flowchart .org-department-card .org-staff-number {
+    display: none !important;
+}
+
+.org-flowchart .org-secretariat-person .org-staff-number {
+    display: none !important;
+}
+
+.org-flowchart .org-department-card .org-card-header {
+    justify-content: center;
+}
