@@ -4814,3 +4814,207 @@ body > .footer {
         transition: none !important;
     }
 }
+
+
+/* ORGANIZATION CHART — SECRETARIAT SIDE BRANCH FROM LURAH SPINE */
+.org-layout.org-flowchart {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    position: relative;
+}
+
+.org-flowchart > .org-leader-card {
+    order: 1;
+    width: min(100%, 500px);
+    min-height: 190px;
+    height: auto;
+    margin: 0 auto;
+}
+
+.org-leader-stem {
+    order: 2;
+    width: 2px;
+    height: 36px;
+    flex: 0 0 36px;
+    align-self: center;
+    background: var(--org-line);
+}
+
+.org-chart-middle {
+    order: 3;
+    --org-secretary-card-width: 360px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--org-secretary-card-width);
+    position: relative;
+    min-height: 565px;
+    align-items: start;
+}
+
+.org-chart-middle::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--org-line);
+    transform: translateX(-50%);
+}
+
+.org-chart-middle::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    left: 50%;
+    top: 100px;
+    width: calc(50% - (var(--org-secretary-card-width) / 2));
+    height: 2px;
+    background: var(--org-line);
+}
+
+.org-chart-middle > .org-secretariat-branch {
+    grid-column: 2;
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    margin: 130px 0 0;
+    padding: 0;
+}
+
+.org-chart-middle > .org-secretariat-branch::before {
+    content: "";
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: -30px;
+    width: 2px;
+    height: 30px;
+    background: var(--org-line);
+    transform: translateX(-50%);
+}
+
+.org-chart-middle .org-secretariat-card {
+    width: 100%;
+    margin: 0;
+}
+
+.org-chart-middle .org-secretariat-connector {
+    height: 28px;
+}
+
+.org-chart-middle .org-secretariat-staff {
+    width: 100%;
+}
+
+.org-department-connector {
+    order: 4;
+    position: relative;
+    flex: 0 0 38px;
+    width: 100%;
+    height: 38px;
+}
+
+.org-department-connector::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--org-line);
+    transform: translateX(-50%);
+}
+
+.org-flowchart > .org-department-caption {
+    order: 5;
+    width: 100%;
+    margin: 0 0 12px;
+    padding: 0;
+    text-align: center;
+}
+
+.org-department-caption::before {
+    display: none;
+}
+
+.org-flowchart > .org-department-grid {
+    order: 6;
+    position: relative;
+    width: 100%;
+    margin: 0;
+    padding-top: 36px;
+}
+
+.org-flowchart > .org-department-grid::before {
+    content: "";
+    display: block;
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    top: 0;
+    height: 2px;
+    background: var(--org-line);
+}
+
+.org-flowchart > .org-department-grid > .org-department-card::before {
+    content: "";
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: -36px;
+    width: 2px;
+    height: 36px;
+    background: var(--org-line);
+    transform: translateX(-50%);
+}
+
+@media (max-width: 880px) {
+    .org-chart-middle {
+        display: block;
+        min-height: 0;
+        padding-top: 0;
+    }
+
+    .org-chart-middle::before,
+    .org-chart-middle::after {
+        display: none;
+    }
+
+    .org-chart-middle > .org-secretariat-branch {
+        width: min(100%, 560px);
+        margin: 0 auto;
+    }
+
+    .org-chart-middle > .org-secretariat-branch::before {
+        top: -36px;
+        height: 36px;
+    }
+
+    .org-department-connector {
+        flex-basis: 30px;
+        height: 30px;
+    }
+
+    .org-flowchart > .org-department-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 17px;
+        padding-top: 0;
+    }
+
+    .org-flowchart > .org-department-grid::before,
+    .org-flowchart > .org-department-grid > .org-department-card::before {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .org-flowchart *,
+    .org-flowchart *::before,
+    .org-flowchart *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
