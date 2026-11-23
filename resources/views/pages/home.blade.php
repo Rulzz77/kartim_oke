@@ -103,9 +103,6 @@
                         <span>Pelayanan dan Informasi</span>
                     </div>
 
-                    <div class="visual-arrow">
-                        <i class="bi bi-arrow-up-right"></i>
-                    </div>
                 </div>
 
             </div>
