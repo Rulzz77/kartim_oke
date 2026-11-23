@@ -3875,8 +3875,9 @@ body > .footer {
 .org-layout {
     display: grid;
     grid-template-columns: minmax(0, 1.72fr) minmax(290px, .88fr);
-    gap: clamp(26px, 3.2vw, 48px);
+    gap: 48px;
     align-items: start;
+    position: relative;
 }
 
 .org-main-branch {
@@ -3889,10 +3890,12 @@ body > .footer {
     z-index: 2;
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 22px;
-    width: min(100%, 500px);
-    min-height: 190px;
-    margin: 0 auto;
+    width: 100%;
+    max-width: none;
+    min-height: 198px;
+    margin: 0;
     padding: 22px 26px;
     border: 1px solid #c8dfd0;
     border-radius: 22px;
@@ -4156,35 +4159,45 @@ body > .footer {
 .org-secretariat-branch {
     position: relative;
     min-width: 0;
-    padding-top: 2px;
+    padding-top: 0;
 }
 
 .org-secretariat-branch::before {
     content: "";
     position: absolute;
-    top: 103px;
-    left: calc(-1 * clamp(26px, 3.2vw, 48px));
-    width: clamp(26px, 3.2vw, 48px);
-    border-top: 2px dashed #a8c4b2;
+    z-index: 0;
+    top: 99px;
+    left: -48px;
+    width: 48px;
+    height: 2px;
+    border: 0;
+    background: var(--org-line);
 }
 
-.org-side-label {
+.org-secretariat-card {
+    position: relative;
+    z-index: 1;
+}
+
+.org-department-caption {
     display: flex;
     align-items: center;
-    gap: 9px;
-    margin: 3px 0 15px;
+    justify-content: center;
+    gap: 10px;
+    margin: 0 0 12px;
     color: var(--org-green);
     font-size: 10px;
     font-weight: 900;
-    letter-spacing: .13em;
+    letter-spacing: .12em;
+    text-align: center;
+    text-transform: uppercase;
 }
 
-.org-side-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
+.org-department-caption-line {
+    width: 24px;
+    height: 2px;
+    border-radius: 2px;
     background: var(--org-gold);
-    box-shadow: 0 0 0 5px rgba(213, 167, 74, .14);
 }
 
 .org-secretariat-card {
@@ -4324,21 +4337,50 @@ body > .footer {
 @media (max-width: 1050px) {
     .org-layout {
         grid-template-columns: minmax(0, 1fr);
-        gap: 34px;
+        gap: 0;
+    }
+
+    .org-main-branch {
+        display: contents;
+    }
+
+    .org-leader-card {
+        grid-column: 1;
+        grid-row: 1;
+        width: min(100%, 560px);
+        margin: 0 auto;
     }
 
     .org-secretariat-branch {
+        grid-column: 1;
+        grid-row: 2;
         width: min(100%, 560px);
-        margin: 0 auto;
+        margin: 24px auto 0;
         padding-top: 0;
     }
 
     .org-secretariat-branch::before {
+        top: -24px;
+        left: 50%;
+        width: 2px;
+        height: 24px;
+        transform: translateX(-50%);
+        background: var(--org-line);
+    }
+
+    .org-main-connector {
         display: none;
     }
 
-    .org-side-label {
-        justify-content: center;
+    .org-department-caption {
+        grid-column: 1;
+        grid-row: 3;
+        margin-top: 32px;
+    }
+
+    .org-department-grid {
+        grid-column: 1;
+        grid-row: 4;
     }
 
     .org-secretariat-card .org-card-body {
@@ -4358,7 +4400,7 @@ body > .footer {
     }
 
     .org-leader-card {
-        width: 100%;
+        width: min(100%, 560px);
         min-height: 0;
         gap: 14px;
         padding: 15px;
