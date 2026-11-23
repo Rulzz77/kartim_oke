@@ -104,11 +104,6 @@
 
                 <div class="org-department-connector" aria-hidden="true"></div>
 
-                <div class="org-department-caption">
-                    <span class="org-department-caption-line"></span>
-                    <span>Bagian yang berada langsung di bawah Lurah</span>
-                </div>
-
                 <div class="org-department-grid">
                     @foreach($bidang as $index => $unit)
                         <article class="org-department-card" data-reveal style="transition-delay: {{ $index * 110 }}ms;">
