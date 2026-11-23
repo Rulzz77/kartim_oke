@@ -25,15 +25,22 @@
             if (returnFocus) toggle.focus();
         }
 
-        toggle.addEventListener('click', function () {
-            setMenuState(!menu.classList.contains('open'), false);
+        toggle.addEventListener('click', function (event) {
+            event.preventDefault();
+            const shouldOpen = !menu.classList.contains('open');
+            setMenuState(shouldOpen, false);
         });
 
-        menu.querySelectorAll('a').forEach(function (link) {
-            link.addEventListener('click', function () {
+        menu.addEventListener('click', function (event) {
+            const link = event.target.closest('a');
+            if (link && menu.contains(link)) {
                 setMenuState(false, false);
-            });
+            }
         });
+
+        /* Use a single state function for reliable mobile menu toggling. */
+        toggle.setAttribute('aria-controls', menu.id);
+        menu.setAttribute('aria-label', 'Navigasi utama');
 
         document.addEventListener('keydown', function (event) {
             if (event.key === 'Escape' && menu.classList.contains('open')) {

@@ -5170,3 +5170,69 @@ body > .footer {
 #emptySearch[hidden] {
     display: none !important;
 }
+
+
+/* MOBILE NAVIGATION — RELIABLE TAP TARGET AND DROPDOWN LAYER */
+@media (max-width: 768px) {
+    .navbar {
+        position: sticky;
+        z-index: 1100;
+        isolation: isolate;
+    }
+
+    .nav-content {
+        position: relative;
+    }
+
+    html.js .menu-toggle {
+        position: relative;
+        z-index: 1102;
+        display: grid;
+        place-items: center;
+        flex: 0 0 48px;
+        width: 48px;
+        min-width: 48px;
+        height: 48px;
+        min-height: 48px;
+        margin-left: auto;
+        padding: 0;
+        line-height: 1;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+        -webkit-appearance: none;
+        appearance: none;
+    }
+
+    .menu-toggle i {
+        display: block;
+        line-height: 1;
+        pointer-events: none;
+    }
+
+    html.js .nav-menu {
+        z-index: 1101;
+        top: 100%;
+        left: 0;
+        right: 0;
+        max-height: min(72vh, 560px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+        touch-action: pan-y;
+    }
+
+    html.js .nav-menu:not(.open) {
+        pointer-events: none;
+    }
+
+    html.js .nav-menu.open {
+        pointer-events: auto;
+    }
+
+    .nav-menu > a {
+        min-height: 48px;
+        display: flex;
+        align-items: center;
+        touch-action: manipulation;
+    }
+}
