@@ -5421,3 +5421,20 @@ html.js [data-reveal].revealed {
         transition: none;
     }
 }
+
+
+/* Keep card hover lift working after a reveal animation has completed. */
+@media (hover: hover) and (pointer: fine) {
+    html.js [data-reveal].revealed.quick-card:hover,
+    html.js [data-reveal].revealed.infographic-home-item:hover,
+    html.js [data-reveal].revealed.info-card:hover,
+    html.js [data-reveal].revealed.area-card:hover,
+    html.js [data-reveal].revealed.vision-card:hover,
+    html.js [data-reveal].revealed.mission-card:hover {
+        transform: translateY(-5px) scale(1);
+    }
+
+    html.js [data-reveal].revealed.service-card:hover {
+        transform: translateY(-8px) scale(1);
+    }
+}
