@@ -114,7 +114,6 @@
                     @foreach($bidang as $index => $unit)
                         <article class="org-department-card" data-reveal style="transition-delay: {{ $index * 110 }}ms;">
                             <div class="org-card-header">
-                                <span class="org-card-index">0{{ $index + 1 }}</span>
                                 <h3>{{ $unit['jabatan'] ?? 'Jabatan' }}</h3>
                             </div>
                             <div class="org-card-body">
