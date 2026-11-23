@@ -38,7 +38,7 @@
                     <div class="org-leader-photo">
                         @if(!empty($lurah['foto']) && is_file(public_path($lurah['foto'])) && filesize(public_path($lurah['foto'])) > 0)
                             <img
-                                src="{{ asset($lurah['foto']) . '?v=20261123-structure' }}"
+                                src="{{ asset($lurah['foto']) . '?v=20261123-lurah-transparent' }}"
                                 alt="Foto {{ $lurah['nama'] ?? 'Lurah Karang Timur' }}"
                                 loading="lazy"
                             >

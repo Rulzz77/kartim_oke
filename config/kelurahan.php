@@ -60,7 +60,7 @@ return [
             'jabatan' => 'Lurah',
             'nama' => 'BOBY HERTANTO, S.E.',
             'nip' => '197704122008011008',
-            'foto' => 'images/pejabat/lurah.jpg',
+            'foto' => 'images/pejabat/lurah-boby.webp',
         ],
         [
             'jabatan' => 'PLT Sekretaris',
@@ -90,7 +90,7 @@ return [
             'jabatan' => 'Lurah',
             'nama' => 'BOBY HERTANTO, S.E.',
             'nip' => '197704122008011008',
-            'foto' => 'images/pejabat/lurah.jpg',
+            'foto' => 'images/pejabat/lurah-boby.webp',
         ],
         'sekretariat' => [
             'jabatan' => 'PLT Sekretaris',
