@@ -4503,3 +4503,151 @@ body > .footer {
         transition: none !important;
     }
 }
+
+
+/* ORGANIZATION CHART — LURAH SPINE WITH SECRETARIAT SIDE BRANCH */
+.org-layout {
+    --org-layout-gap: 48px;
+    --org-secretariat-width: 360px;
+    --org-leader-height: 198px;
+    display: grid;
+    position: relative;
+    grid-template-columns: minmax(0, 1fr) var(--org-secretariat-width);
+    grid-template-rows: var(--org-leader-height) minmax(360px, auto) auto;
+    column-gap: var(--org-layout-gap);
+    row-gap: 0;
+    align-items: stretch;
+}
+
+.org-main-branch {
+    display: contents;
+}
+
+.org-leader-card {
+    grid-column: 1;
+    grid-row: 1;
+    width: min(100%, 500px);
+    height: var(--org-leader-height);
+    min-height: var(--org-leader-height);
+    margin: 0 auto;
+}
+
+.org-main-connector {
+    grid-column: 1;
+    grid-row: 2;
+    position: relative;
+    align-self: stretch;
+    width: 100%;
+    height: 100%;
+    min-height: 360px;
+    margin: 0;
+    background: transparent;
+}
+
+.org-main-connector::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    background: var(--org-line);
+    transform: translateX(-50%);
+}
+
+.org-main-connector::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: 20px;
+    left: 50%;
+    width: calc(50% + var(--org-layout-gap) + 126px);
+    height: 2px;
+    background: var(--org-line);
+}
+
+.org-secretariat-branch {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: stretch;
+    position: relative;
+    width: 100%;
+    margin: 0;
+    padding: calc(var(--org-leader-height) + 50px) 0 0;
+}
+
+.org-secretariat-branch::before {
+    content: "";
+    position: absolute;
+    top: calc(var(--org-leader-height) + 20px);
+    left: 35%;
+    width: 2px;
+    height: 30px;
+    background: var(--org-line);
+}
+
+.org-secretariat-card {
+    position: relative;
+    z-index: 2;
+}
+
+.org-department-grid {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    width: 100%;
+    margin: 0;
+}
+
+.org-department-grid::before {
+    left: 8%;
+    right: 8%;
+}
+
+@media (max-width: 880px) {
+    .org-layout {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto auto;
+        column-gap: 0;
+        row-gap: 0;
+    }
+
+    .org-leader-card {
+        grid-column: 1;
+        grid-row: 1;
+        width: min(100%, 560px);
+        height: auto;
+        min-height: 0;
+        margin: 0 auto;
+    }
+
+    .org-main-connector {
+        display: none;
+    }
+
+    .org-secretariat-branch {
+        grid-column: 1;
+        grid-row: 2;
+        width: min(100%, 560px);
+        margin: 30px auto 0;
+        padding: 30px 0 0;
+    }
+
+    .org-secretariat-branch::before {
+        top: 0;
+        left: 50%;
+        width: 2px;
+        height: 30px;
+        transform: translateX(-50%);
+    }
+
+    .org-department-grid {
+        grid-column: 1;
+        grid-row: 3;
+        margin-top: 34px;
+    }
+
+    .org-department-grid::before,
+    .org-department-card::before {
+        display: none;
+    }
+}
