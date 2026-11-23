@@ -56,37 +56,74 @@ return [
     */
 
     'pejabat' => [
-
         [
             'jabatan' => 'Lurah',
-            'nama' => 'BOBY ERTANTO, SE',
+            'nama' => 'BOBY HERTANTO, S.E.',
+            'nip' => '197704122008011008',
             'foto' => 'images/pejabat/lurah.jpg',
         ],
-
         [
-            'jabatan' => 'Sekretaris Kelurahan',
-            'nama' => 'Nama Sekretaris',
-            'foto' => 'images/pejabat/sekretaris.jpg',
+            'jabatan' => 'PLT Sekretaris',
+            'nama' => 'H. MUCHLIS LAHUDIN, S.IP., M.IP.',
+            'nip' => '197803152003121002',
         ],
-
         [
-            'jabatan' => 'Kasi Pemerintahan',
-            'nama' => 'Nama Pejabat',
-            'foto' => 'images/pejabat/kasi-pemerintahan.jpg',
+            'jabatan' => 'Kasi Tata',
+            'nama' => 'RIRIN WAHYU, S.ST.',
+            'nip' => '198307022009012002',
         ],
-
         [
-            'jabatan' => 'Kasi Pelayanan',
-            'nama' => 'Nama Pejabat',
-            'foto' => 'images/pejabat/kasi-pelayanan.jpg',
+            'jabatan' => 'Kasi Kesejahteraan Masyarakat',
+            'nama' => 'H. MUCHLIS LAHUDIN, S.IP., M.IP.',
+            'nip' => '197803152003121002',
         ],
-
         [
-            'jabatan' => 'Kasi Pemberdayaan',
-            'nama' => 'Nama Pejabat',
-            'foto' => 'images/pejabat/kasi-pemberdayaan.jpg',
+            'jabatan' => 'PLT Kasi Ekonomi dan Pembangunan',
+            'nama' => 'RIRIN WAHYU, S.ST.',
+            'nip' => '198307022009012002',
         ],
+    ],
 
+    // Susunan bagan organisasi mengikuti struktur yang diberikan pihak kelurahan.
+    'struktur_organisasi' => [
+        'lurah' => [
+            'jabatan' => 'Lurah',
+            'nama' => 'BOBY HERTANTO, S.E.',
+            'nip' => '197704122008011008',
+            'foto' => 'images/pejabat/lurah.jpg',
+        ],
+        'sekretariat' => [
+            'jabatan' => 'PLT Sekretaris',
+            'nama' => 'H. MUCHLIS LAHUDIN, S.IP., M.IP.',
+            'nip' => '197803152003121002',
+            'staf' => [
+                ['nama' => 'Tuti', 'nip' => '197304062007012016'],
+                ['nama' => 'Maswiyah', 'nip' => '197112252025212003'],
+                ['nama' => 'Bhayu Setiaji, S.E.', 'nip' => '199311242025211059'],
+                ['nama' => 'Rizky Mubarak'],
+                ['nama' => 'Echa Firmansyah'],
+            ],
+        ],
+        'bidang' => [
+            [
+                'jabatan' => 'Kasi Tata',
+                'nama' => 'RIRIN WAHYU, S.ST.',
+                'nip' => '198307022009012002',
+                'staf' => [
+                    ['nama' => 'Marsan', 'nip' => '197504052009011005'],
+                ],
+            ],
+            [
+                'jabatan' => 'Kasi Kesejahteraan Masyarakat',
+                'nama' => 'H. MUCHLIS LAHUDIN, S.IP., M.IP.',
+                'nip' => '197803152003121002',
+            ],
+            [
+                'jabatan' => 'PLT Kasi Ekonomi dan Pembangunan',
+                'nama' => 'RIRIN WAHYU, S.ST.',
+                'nip' => '198307022009012002',
+            ],
+        ],
     ],
 
     /*

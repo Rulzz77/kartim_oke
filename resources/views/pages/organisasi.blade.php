@@ -6,97 +6,146 @@
 
 <section class="page-hero">
     <div class="container" data-reveal>
-
         <span class="section-kicker">PEMERINTAHAN KELURAHAN</span>
-
-        <h1>
-            Struktur <span>Organisasi</span>
-        </h1>
-
-        <p>
-            Susunan organisasi dan pejabat Kelurahan Karang Timur.
-        </p>
-
+        <h1>Struktur <span>Organisasi</span></h1>
+        <p>Susunan organisasi dan pejabat Kelurahan Karang Timur.</p>
         <div class="breadcrumb">
             <a href="{{ route('home') }}">Beranda</a>
             <i class="bi bi-chevron-right"></i>
             <span>Struktur Organisasi</span>
         </div>
-
     </div>
 </section>
 
+@php
+    $struktur = (array) config('kelurahan.struktur_organisasi', []);
+    $lurah = (array) ($struktur['lurah'] ?? []);
+    $sekretariat = (array) ($struktur['sekretariat'] ?? []);
+    $bidang = (array) ($struktur['bidang'] ?? []);
+@endphp
 
-<section class="section organization-section">
-
+<section class="section organization-section organization-page">
     <div class="container">
-
         <div class="section-heading center-heading organization-heading" data-reveal>
             <span class="section-kicker">STRUKTUR PEMERINTAHAN</span>
-
-            <h2>
-                Bagan Organisasi
-                <span>Kelurahan</span>
-            </h2>
-
-            <p>
-                Berikut susunan jabatan Kelurahan Karang Timur.
-            </p>
+            <h2>Bagan Organisasi <span>Kelurahan Karang Timur</span></h2>
+            <p>Susunan jabatan, pelaksana tugas, dan staf Kelurahan Karang Timur.</p>
         </div>
 
+        <div class="org-chart" aria-label="Bagan struktur organisasi Kelurahan Karang Timur">
+            <div class="org-layout">
+                <main class="org-main-branch">
+                    <article class="org-leader-card" data-reveal>
+                        <div class="org-leader-photo">
+                            @if(!empty($lurah['foto']) && is_file(public_path($lurah['foto'])) && filesize(public_path($lurah['foto'])) > 0)
+                                <img
+                                    src="{{ asset($lurah['foto']) . '?v=20261123-structure' }}"
+                                    alt="Foto {{ $lurah['nama'] ?? 'Lurah Karang Timur' }}"
+                                    loading="lazy"
+                                >
+                            @else
+                                <div class="org-leader-photo-placeholder" aria-hidden="true">
+                                    <i class="bi bi-person-badge"></i>
+                                </div>
+                            @endif
+                        </div>
+                        <div class="org-leader-copy">
+                            <span class="org-node-kicker">PIMPINAN KELURAHAN</span>
+                            <span class="org-node-role">{{ $lurah['jabatan'] ?? 'Lurah' }}</span>
+                            <h3>{{ $lurah['nama'] ?? 'Nama belum diisi' }}</h3>
+                            @if(!empty($lurah['nip']))
+                                <span class="org-nip">NIP {{ $lurah['nip'] }}</span>
+                            @endif
+                        </div>
+                    </article>
 
-        <div class="organization-chart">
+                    <div class="org-main-connector" aria-hidden="true"></div>
 
-            <div class="organization-level" data-reveal>
+                    <div class="org-department-grid">
+                        @foreach($bidang as $index => $unit)
+                            <article class="org-department-card" data-reveal style="transition-delay: {{ $index * 110 }}ms;">
+                                <div class="org-card-header">
+                                    <span class="org-card-index">0{{ $index + 1 }}</span>
+                                    <h3>{{ $unit['jabatan'] ?? 'Jabatan' }}</h3>
+                                </div>
+                                <div class="org-card-body">
+                                    <span class="org-person-label">Pejabat / Pelaksana Tugas</span>
+                                    <h4>{{ $unit['nama'] ?? 'Nama belum diisi' }}</h4>
+                                    @if(!empty($unit['nip']))
+                                        <span class="org-nip">NIP {{ $unit['nip'] }}</span>
+                                    @endif
+                                </div>
 
-               
-@foreach((array) config('kelurahan.pejabat', []) as $index => $pejabat)
+                                @if(!empty($unit['staf']) && is_array($unit['staf']))
+                                    <div class="org-staff-subtree">
+                                        <div class="org-staff-subtree-title">Staf</div>
+                                        @foreach($unit['staf'] as $staf)
+                                            <div class="org-staff-person">
+                                                <span class="org-staff-name">{{ $staf['nama'] ?? 'Staf' }}</span>
+                                                @if(!empty($staf['nip']))
+                                                    <span class="org-nip">NIP {{ $staf['nip'] }}</span>
+                                                @endif
+                                            </div>
+                                        @endforeach
+                                    </div>
+                                @endif
+                            </article>
+                        @endforeach
+                    </div>
+                </main>
 
-    <div class="organization-card {{ $index === 0 ? 'leader-card' : '' }}">
+                <aside class="org-secretariat-branch" data-reveal>
+                    <div class="org-side-label">
+                        <span class="org-side-dot"></span>
+                        JALUR SEKRETARIAT
+                    </div>
+                    <article class="org-secretariat-card">
+                        <div class="org-card-header org-secretariat-header">
+                            <span class="org-card-index"><i class="bi bi-diagram-2"></i></span>
+                            <h3>{{ $sekretariat['jabatan'] ?? 'PLT Sekretaris' }}</h3>
+                        </div>
+                        <div class="org-card-body">
+                            <span class="org-person-label">Pelaksana Tugas Sekretaris</span>
+                            <h4>{{ $sekretariat['nama'] ?? 'Nama belum diisi' }}</h4>
+                            @if(!empty($sekretariat['nip']))
+                                <span class="org-nip">NIP {{ $sekretariat['nip'] }}</span>
+                            @endif
+                        </div>
+                    </article>
 
-        <div class="organization-photo">
+                    <div class="org-secretariat-connector" aria-hidden="true"></div>
 
-            @if(!empty($pejabat['foto']) && is_file(public_path($pejabat['foto'])) && filesize(public_path($pejabat['foto'])) > 0)
-                <img
-                    src="{{ asset($pejabat['foto']) . '?v=20261118-centerframe' }}"
-                    alt="{{ $pejabat['nama'] ?? 'Pejabat Kelurahan' }}"
-                >
-            @else
-                <div class="organization-photo-placeholder">
-                    <i class="bi bi-person-badge"></i>
-                </div>
-            @endif
-
-        </div>
-
-        <span class="organization-role">
-            {{ $pejabat['jabatan'] ?? 'Jabatan belum diisi' }}
-        </span>
-
-        <h3>
-            {{ $pejabat['nama'] ?? 'Nama belum diisi' }}
-        </h3>
-
-    </div>
-
-@endforeach
-
-
+                    <section class="org-secretariat-staff" aria-label="Staf sekretariat">
+                        <div class="org-staff-panel-heading">
+                            <span class="org-staff-panel-icon"><i class="bi bi-people"></i></span>
+                            <div>
+                                <h3>Staf Sekretariat</h3>
+                                <p>{{ count((array) ($sekretariat['staf'] ?? [])) }} orang</p>
+                            </div>
+                        </div>
+                        <div class="org-secretariat-list">
+                            @foreach((array) ($sekretariat['staf'] ?? []) as $index => $staf)
+                                <div class="org-secretariat-person" style="transition-delay: {{ $index * 75 }}ms;">
+                                    <span class="org-staff-number">{{ sprintf('%02d', $index + 1) }}</span>
+                                    <div class="org-staff-details">
+                                        <strong>{{ $staf['nama'] ?? 'Staf' }}</strong>
+                                        @if(!empty($staf['nip']))
+                                            <span class="org-nip">NIP {{ $staf['nip'] }}</span>
+                                        @endif
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+                    </section>
+                </aside>
             </div>
 
+            <div class="org-chart-caption">
+                <i class="bi bi-info-circle"></i>
+                <span>Bagan disusun berdasarkan susunan jabatan dan nama yang diberikan untuk Kelurahan Karang Timur.</span>
+            </div>
         </div>
-
-
-        <div class="profile-note organization-note">
-            <i class="bi bi-info-circle"></i>
-
-            Susunan jabatan di atas merupakan template.
-            Silakan sesuaikan urutan, nama, dan jabatan dengan
-            struktur organisasi resmi Kelurahan Karang Timur.
-        </div>
-
     </div>
-
 </section>
 
 @endsection
