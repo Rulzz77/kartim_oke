@@ -6698,3 +6698,149 @@ body > .footer {
         transform: translateX(-50%) !important;
     }
 }
+
+
+/* MOBILE ORG CONNECTORS — OVERLAP EVERY JOINT SO THE TREE READS AS ONE CONTINUOUS LINE */
+@media (max-width: 880px) {
+    .organization-page .org-chart {
+        --org-line: #6f927c;
+    }
+
+    /* Leader-to-trunk joint: overlap the stem and the central spine. */
+    .organization-page .org-flowchart > .org-leader-stem {
+        position: relative;
+        z-index: 2;
+        flex: 0 0 40px !important;
+        height: 40px !important;
+        min-height: 40px !important;
+        margin-bottom: -4px !important;
+        width: 4px !important;
+        background: var(--org-line) !important;
+    }
+
+    .organization-page .org-chart-middle {
+        position: relative;
+        overflow: visible;
+    }
+
+    .organization-page .org-chart-middle::before {
+        display: block !important;
+        content: "";
+        position: absolute;
+        z-index: 0;
+        left: 50% !important;
+        top: -4px !important;
+        bottom: -4px !important;
+        width: 4px !important;
+        background: var(--org-line) !important;
+        transform: translateX(-50%) !important;
+    }
+
+    /* Right turn from the main Lurah trunk to the secretary branch. */
+    .organization-page .org-chart-middle::after {
+        display: block !important;
+        content: "";
+        position: absolute;
+        z-index: 2;
+        left: 50% !important;
+        top: 98px !important;
+        width: calc(50% - 180px) !important;
+        height: 4px !important;
+        background: var(--org-line) !important;
+    }
+
+    .organization-page .org-chart-middle > .org-secretariat-branch {
+        position: relative;
+        z-index: 1;
+    }
+
+    .organization-page .org-chart-middle > .org-secretariat-branch::before {
+        display: block !important;
+        content: "";
+        position: absolute;
+        z-index: 2;
+        left: 50% !important;
+        top: -32px !important;
+        width: 4px !important;
+        height: 36px !important;
+        background: var(--org-line) !important;
+        transform: translateX(-50%) !important;
+    }
+
+    /* Keep the secretariat staff connector joints overlapping as well. */
+    .organization-page .org-secretariat-connector {
+        width: 4px !important;
+        height: 32px !important;
+        margin: -2px auto !important;
+        background: var(--org-line) !important;
+    }
+
+    .organization-page .org-secretariat-list::before {
+        left: 10px !important;
+        top: 6px !important;
+        bottom: 8px !important;
+        width: 3px !important;
+        background: var(--org-line) !important;
+    }
+
+    .organization-page .org-secretariat-person::before {
+        left: -14px !important;
+        top: 22px !important;
+        width: 14px !important;
+        height: 3px !important;
+        background: var(--org-line) !important;
+    }
+
+    /* Trunk-to-department rail joint: extend each vertical segment past its endpoint. */
+    .organization-page .org-flowchart > .org-department-connector {
+        position: relative;
+        flex: 0 0 38px !important;
+        height: 38px !important;
+        min-height: 38px !important;
+        margin-top: -2px !important;
+        margin-bottom: -2px !important;
+    }
+
+    .organization-page .org-flowchart > .org-department-connector::before {
+        display: block !important;
+        content: "";
+        position: absolute;
+        z-index: 2;
+        left: 50% !important;
+        top: -4px !important;
+        bottom: -4px !important;
+        width: 4px !important;
+        background: var(--org-line) !important;
+        transform: translateX(-50%) !important;
+    }
+
+    .organization-page .org-flowchart > .org-department-grid {
+        position: relative;
+        padding-top: 38px !important;
+    }
+
+    .organization-page .org-flowchart > .org-department-grid::before {
+        display: block !important;
+        content: "";
+        position: absolute;
+        z-index: 1;
+        left: 8% !important;
+        right: 8% !important;
+        top: 0 !important;
+        height: 4px !important;
+        background: var(--org-line) !important;
+    }
+
+    .organization-page .org-flowchart > .org-department-grid > .org-department-card::before {
+        display: block !important;
+        content: "";
+        position: absolute;
+        z-index: 2;
+        left: 50% !important;
+        top: -40px !important;
+        width: 4px !important;
+        height: 44px !important;
+        background: var(--org-line) !important;
+        transform: translateX(-50%) !important;
+    }
+}
