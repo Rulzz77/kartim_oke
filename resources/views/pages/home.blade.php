@@ -408,9 +408,10 @@
             </p>
         </div>
 
-        <a href="{{ route('kontak') }}" class="btn btn-light">
-            Hubungi Kami
-            <i class="bi bi-arrow-right"></i>
+        <a href="https://wa.me/6289525831945?text=Halo%2C%20saya%20ingin%20bertanya%20mengenai%20informasi%20dan%20pelayanan%20Kelurahan%20Karang%20Timur.%20Mohon%20informasinya.%20Terima%20kasih." class="btn btn-light" target="_blank" rel="noopener noreferrer">
+            <i class="bi bi-whatsapp" aria-hidden="true"></i>
+            Hubungi via WhatsApp
+            <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
         </a>
 
     </div>

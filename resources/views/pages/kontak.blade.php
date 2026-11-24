@@ -4,6 +4,14 @@
 
 @section('content')
 
+@php
+    $whatsappNumber = preg_replace('/\\D+/', '', config('kelurahan.telepon'));
+    $whatsappNumber = preg_replace('/^0/', '62', $whatsappNumber);
+    $whatsappMessage = 'Halo, saya ingin bertanya mengenai informasi dan pelayanan Kelurahan Karang Timur. Mohon informasinya. Terima kasih.';
+    $whatsappUrl = 'https://wa.me/' . $whatsappNumber . '?text=' . rawurlencode($whatsappMessage);
+@endphp
+
+
 <section class="page-hero">
 
     <div class="container" data-reveal>
@@ -76,6 +84,21 @@
 
             </div>
 
+            <div class="contact-item">
+
+                <div class="contact-icon">
+                    <i class="bi bi-whatsapp"></i>
+                </div>
+
+                <div>
+                    <span>WhatsApp</span>
+                    <strong><a href="{{ $whatsappUrl }}" target="_blank" rel="noopener noreferrer">Kirim pesan ke Kelurahan</a></strong>
+                </div>
+
+            </div>
+
+
+
 
             <div class="contact-item">
 
@@ -129,6 +152,12 @@
                 <p>
                     Portal Informasi dan Pelayanan Masyarakat.
                 </p>
+
+                <a href="{{ $whatsappUrl }}" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer">
+                    <i class="bi bi-whatsapp" aria-hidden="true"></i>
+                    Kirim Pesan WhatsApp
+                    <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                </a>
 
                 <div class="contact-visual-bottom">
                     <i class="bi bi-geo-alt-fill"></i>
