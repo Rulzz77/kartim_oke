@@ -5592,3 +5592,197 @@ body > .footer {
         transform: none;
     }
 }
+
+
+/* MOBILE ORG CHART — DESKTOP-LIKE BRANCHING, RESPONSIVE VIA HORIZONTAL PAN */
+@media (max-width: 880px) {
+    .organization-page .org-chart {
+        overflow-x: auto !important;
+        overflow-y: visible !important;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
+        padding: 14px;
+    }
+    .organization-page .org-layout.org-flowchart {
+        display: grid !important;
+        grid-template-columns: minmax(500px, 1fr) 330px;
+        grid-template-rows: 190px minmax(300px, auto) 42px auto;
+        min-width: 880px !important;
+        align-items: start;
+        column-gap: 36px;
+        row-gap: 0;
+    }
+    .organization-page .org-flowchart > .org-leader-card {
+        grid-column: 1;
+        grid-row: 1;
+        width: min(100%, 500px);
+        height: auto;
+        min-height: 170px;
+        margin: 0 auto;
+    }
+    .organization-page .org-flowchart > .org-leader-stem {
+        grid-column: 1;
+        grid-row: 2;
+        width: 2px;
+        height: 100%;
+        min-height: 0;
+        flex: none;
+        justify-self: center;
+        align-self: stretch;
+        background: var(--org-line);
+    }
+    .organization-page .org-flowchart > .org-chart-middle {
+        display: grid !important;
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        grid-template-columns: 1fr;
+        min-height: 0;
+        padding: 0;
+        margin: 0;
+        align-items: start;
+    }
+    .organization-page .org-chart-middle::before {
+        display: block !important;
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 24px;
+        bottom: 0;
+        width: 2px;
+        background: var(--org-line);
+        transform: none;
+    }
+    .organization-page .org-chart-middle::after {
+        display: block !important;
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 24px;
+        width: 38px;
+        height: 2px;
+        background: var(--org-line);
+    }
+    .organization-page .org-chart-middle > .org-secretariat-branch {
+        grid-column: 1;
+        width: 100%;
+        max-width: none;
+        margin: 124px 0 0;
+        padding: 0 0 0 38px;
+    }
+    .organization-page .org-chart-middle > .org-secretariat-branch::before {
+        display: block !important;
+        content: "";
+        left: 38px;
+        top: -30px;
+        width: 2px;
+        height: 30px;
+        background: var(--org-line);
+    }
+    .organization-page .org-secretariat-connector {
+        display: block;
+        height: 28px;
+        width: 2px;
+        margin: 0 auto;
+        background: var(--org-line);
+    }
+    .organization-page .org-secretariat-staff {
+        position: relative;
+        overflow: visible;
+    }
+    .organization-page .org-secretariat-list {
+        position: relative;
+        padding-left: 24px;
+    }
+    .organization-page .org-secretariat-list::before {
+        content: "";
+        position: absolute;
+        left: 10px;
+        top: 8px;
+        bottom: 12px;
+        width: 2px;
+        background: var(--org-line);
+    }
+    .organization-page .org-secretariat-person {
+        position: relative;
+        padding: 11px 2px;
+        border-bottom: 0;
+    }
+    .organization-page .org-secretariat-person::before {
+        content: "";
+        position: absolute;
+        left: -14px;
+        top: 22px;
+        width: 14px;
+        height: 2px;
+        background: var(--org-line);
+    }
+    .organization-page .org-flowchart > .org-department-connector {
+        grid-column: 1 / -1;
+        grid-row: 3;
+        position: relative;
+        width: 100%;
+        height: 42px;
+        min-height: 42px;
+        margin: 0;
+        flex: none;
+    }
+    .organization-page .org-flowchart > .org-department-connector::before {
+        display: block !important;
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: var(--org-line);
+        transform: translateX(-50%);
+    }
+    .organization-page .org-flowchart > .org-department-caption {
+        display: none !important;
+    }
+    .organization-page .org-flowchart > .org-department-grid {
+        grid-column: 1 / -1;
+        grid-row: 4;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 14px;
+        position: relative;
+        width: 100%;
+        margin: 0;
+        padding: 34px 0 0;
+    }
+    .organization-page .org-flowchart > .org-department-grid::before {
+        display: block !important;
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 7%;
+        right: 7%;
+        height: 2px;
+        width: auto;
+        background: var(--org-line);
+    }
+    .organization-page .org-flowchart > .org-department-grid > .org-department-card::before {
+        display: block !important;
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: -34px;
+        width: 2px;
+        height: 34px;
+        background: var(--org-line);
+        transform: translateX(-50%);
+    }
+    .organization-page .org-department-card { min-width: 0; width: 100%; }
+    .organization-page .org-card-body-with-photo { padding: 12px; gap: 10px; }
+    .organization-page .org-person-photo { flex-basis: 68px; width: 68px; height: 98px; }
+    .organization-page .org-leader-photo { flex-basis: 82px; width: 82px; height: 116px; }
+    .organization-page .org-person-copy h4 { font-size: 13px; }
+    .organization-page .org-person-label, .organization-page .org-nip { font-size: 10px; }
+    .organization-page .org-card-header { padding: 12px 10px; }
+    .organization-page .org-card-header h3 { font-size: 12px; }
+}
+@media (max-width: 380px) {
+    .organization-page .org-chart { padding: 10px; }
+    .organization-page .org-layout.org-flowchart { min-width: 850px !important; grid-template-columns: minmax(490px, 1fr) 320px; column-gap: 30px; }
+}
