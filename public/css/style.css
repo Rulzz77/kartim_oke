@@ -5915,3 +5915,350 @@ body > .footer {
     .organization-page .org-card-body-with-photo { gap: 9px; padding: 10px; }
     .organization-page .org-person-photo { flex-basis: 54px; width: 54px; height: 76px; }
 }
+
+
+/* MOBILE ORGANIZATION CHART — WIDE LAPTOP-STYLE TREE WITH SIDEWAYS PAN */
+@media (max-width: 880px) {
+    .organization-page .org-chart {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
+        scrollbar-width: thin;
+        scrollbar-color: #8eae99 #eaf1ec;
+        padding: 16px;
+    }
+
+    .organization-page .org-chart::-webkit-scrollbar {
+        height: 9px;
+    }
+
+    .organization-page .org-chart::-webkit-scrollbar-track {
+        background: #eaf1ec;
+        border-radius: 20px;
+    }
+
+    .organization-page .org-chart::-webkit-scrollbar-thumb {
+        background: #8eae99;
+        border-radius: 20px;
+    }
+
+    .organization-page .org-layout.org-flowchart {
+        display: grid !important;
+        grid-template-columns: 680px 360px;
+        grid-template-rows: 190px minmax(360px, auto) 44px auto;
+        width: 1080px;
+        min-width: 1080px !important;
+        max-width: none;
+        align-items: stretch;
+        column-gap: 40px;
+        row-gap: 0;
+        position: relative;
+    }
+
+    .organization-page .org-flowchart > .org-leader-card {
+        grid-column: 1;
+        grid-row: 1;
+        width: 500px;
+        max-width: 500px;
+        height: 174px;
+        min-height: 174px;
+        margin: 0 auto;
+        padding: 14px 20px;
+        gap: 18px;
+    }
+
+    .organization-page .org-flowchart > .org-leader-stem {
+        grid-column: 1;
+        grid-row: 2;
+        display: block;
+        justify-self: center;
+        align-self: stretch;
+        width: 3px;
+        height: 100%;
+        min-height: 0;
+        margin: 0;
+        flex: none;
+        background: var(--org-line);
+    }
+
+    .organization-page .org-flowchart > .org-chart-middle {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        display: block !important;
+        position: relative;
+        width: 360px;
+        min-width: 360px;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        align-items: stretch;
+    }
+
+    .organization-page .org-chart-middle::before {
+        display: block !important;
+        content: "";
+        position: absolute;
+        z-index: 0;
+        left: 0;
+        top: 18px;
+        bottom: 0;
+        width: 3px;
+        background: var(--org-line);
+        transform: none;
+    }
+
+    .organization-page .org-chart-middle::after {
+        display: none !important;
+        content: none !important;
+    }
+
+    .organization-page .org-chart-middle > .org-secretariat-branch {
+        display: block;
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: none;
+        margin: 112px 0 0;
+        padding: 0 0 0 40px;
+    }
+
+    .organization-page .org-chart-middle > .org-secretariat-branch::before {
+        display: block !important;
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 29px;
+        width: 40px;
+        height: 3px;
+        background: var(--org-line);
+        transform: none;
+    }
+
+    .organization-page .org-chart-middle .org-secretariat-card {
+        position: relative;
+        width: 100%;
+        margin: 0;
+    }
+
+    .organization-page .org-secretariat-card .org-card-body {
+        min-height: 0;
+    }
+
+    .organization-page .org-secretariat-connector {
+        display: block;
+        width: 3px;
+        height: 30px;
+        margin: 0 auto;
+        background: var(--org-line);
+    }
+
+    .organization-page .org-secretariat-staff {
+        position: relative;
+        width: 100%;
+        overflow: visible;
+    }
+
+    .organization-page .org-secretariat-list {
+        position: relative;
+        padding: 5px 14px 8px 28px;
+    }
+
+    .organization-page .org-secretariat-list::before {
+        display: block !important;
+        content: "";
+        position: absolute;
+        top: 8px;
+        bottom: 12px;
+        left: 11px;
+        width: 3px;
+        background: var(--org-line);
+    }
+
+    .organization-page .org-secretariat-person {
+        position: relative;
+        padding: 12px 2px;
+        border-bottom: 0;
+    }
+
+    .organization-page .org-secretariat-person::before {
+        display: block !important;
+        content: "";
+        position: absolute;
+        top: 23px;
+        left: -17px;
+        width: 17px;
+        height: 3px;
+        background: var(--org-line);
+    }
+
+    .organization-page .org-flowchart > .org-department-connector {
+        grid-column: 1 / -1;
+        grid-row: 3;
+        display: block;
+        position: relative;
+        width: 100%;
+        height: 44px;
+        min-height: 44px;
+        margin: 0;
+        flex: none;
+        background: transparent;
+    }
+
+    .organization-page .org-flowchart > .org-department-connector::before {
+        display: block !important;
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 3px;
+        background: var(--org-line);
+        transform: translateX(-50%);
+    }
+
+    .organization-page .org-flowchart > .org-department-caption {
+        grid-column: 1 / -1;
+        grid-row: 4;
+        display: flex !important;
+        justify-content: center;
+        width: 100%;
+        margin: 0;
+        padding: 4px 0 14px;
+        text-align: center;
+    }
+
+    .organization-page .org-flowchart > .org-department-grid {
+        grid-column: 1 / -1;
+        grid-row: 5;
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        align-items: start;
+        gap: 18px;
+        position: relative;
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+        padding: 36px 0 0;
+    }
+
+    .organization-page .org-flowchart > .org-department-grid::before {
+        display: block !important;
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 8%;
+        right: 8%;
+        width: auto;
+        height: 3px;
+        background: var(--org-line);
+    }
+
+    .organization-page .org-flowchart > .org-department-grid > .org-department-card {
+        display: block;
+        position: relative;
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+    }
+
+    .organization-page .org-flowchart > .org-department-grid > .org-department-card::before {
+        display: block !important;
+        content: "";
+        position: absolute;
+        top: -36px;
+        left: 50%;
+        width: 3px;
+        height: 36px;
+        background: var(--org-line);
+        transform: translateX(-50%);
+    }
+
+    .organization-page .org-department-card .org-card-header {
+        min-height: 58px;
+        padding: 12px;
+    }
+
+    .organization-page .org-department-card .org-card-header h3 {
+        font-size: 13px;
+        line-height: 1.4;
+    }
+
+    .organization-page .org-department-card .org-card-body-with-photo {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 12px;
+        min-height: 0;
+        padding: 13px;
+        text-align: left;
+    }
+
+    .organization-page .org-department-card .org-person-photo {
+        flex: 0 0 68px;
+        width: 68px;
+        height: 96px;
+        margin: 0;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    .organization-page .org-department-card .org-person-photo img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: contain;
+        object-position: center;
+    }
+
+    .organization-page .org-department-card .org-person-copy {
+        flex: 1 1 auto;
+        min-width: 0;
+        text-align: left;
+    }
+
+    .organization-page .org-department-card .org-person-copy h4 {
+        margin-top: 6px;
+        font-size: 13px;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+    }
+
+    .organization-page .org-department-card .org-person-label,
+    .organization-page .org-department-card .org-nip {
+        font-size: 10px;
+        line-height: 1.45;
+        overflow-wrap: anywhere;
+    }
+
+    .organization-page .org-staff-subtree {
+        margin: 0 12px 12px;
+        padding: 12px 10px;
+    }
+
+    .organization-page .org-staff-name {
+        font-size: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    .organization-page .org-chart-caption {
+        width: 1080px;
+        max-width: none;
+        margin: 22px 0 0;
+        padding: 12px 15px;
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 380px) {
+    .organization-page .org-chart {
+        padding: 12px;
+    }
+
+    .organization-page .org-flowchart > .org-leader-card {
+        padding: 12px 16px;
+    }
+}
