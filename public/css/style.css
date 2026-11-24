@@ -7511,3 +7511,52 @@ body > .footer {
         display: none !important;
     }
 }
+
+
+/* LAPTOP / DESKTOP ORGANIZATION CHART — STRONGER CONNECTOR LINES ONLY */
+@media (min-width: 881px) {
+    .organization-page .org-chart {
+        --org-line: #789985;
+    }
+
+    .organization-page .org-flowchart > .org-leader-stem {
+        width: 3px !important;
+        min-width: 3px !important;
+        background: var(--org-line) !important;
+    }
+
+    .organization-page .org-flowchart > .org-chart-middle::before {
+        width: 3px !important;
+        background: var(--org-line) !important;
+    }
+
+    .organization-page .org-flowchart > .org-chart-middle::after {
+        height: 3px !important;
+        background: var(--org-line) !important;
+    }
+
+    .organization-page .org-chart-middle > .org-secretariat-branch::before {
+        width: 3px !important;
+        background: var(--org-line) !important;
+    }
+
+    .organization-page .org-flowchart > .org-department-connector::before {
+        width: 3px !important;
+        background: var(--org-line) !important;
+    }
+
+    .organization-page .org-flowchart > .org-department-grid::before {
+        height: 3px !important;
+        background: var(--org-line) !important;
+    }
+
+    .organization-page .org-flowchart > .org-department-grid > .org-department-card::before {
+        width: 3px !important;
+        background: var(--org-line) !important;
+    }
+
+    .organization-page .org-department-card .org-staff-subtree::before {
+        border-left-width: 3px !important;
+        border-left-color: var(--org-line) !important;
+    }
+}
