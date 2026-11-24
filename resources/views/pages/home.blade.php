@@ -368,6 +368,14 @@
             </div>
 
             <div class="infographic-home-item" data-reveal>
+                <i class="bi bi-house-heart-fill"></i>
+                <div>
+                    <span>KEPALA KELUARGA</span>
+                    <strong>{{ number_format((int) config('kelurahan.statistik.jumlah_keluarga'), 0, ',', '.') }} keluarga</strong>
+                </div>
+            </div>
+
+            <div class="infographic-home-item" data-reveal>
                 <i class="bi bi-houses-fill"></i>
                 <div>
                     <span>WILAYAH</span>

@@ -32,11 +32,11 @@ return [
 
     // Statistik publik dengan sumber dan periode data yang dicantumkan secara terbuka.
     'statistik' => [
-        // Data tahun 2026 sesuai materi infografis resmi dari Kelurahan Karang Timur.
-        'jumlah_penduduk' => 17817,
-        'laki_laki' => 8807,
-        'perempuan' => 9010,
-        'jumlah_keluarga' => 4941,
+        // Data kependudukan tahun 2026 sesuai infografis terbaru yang diberikan.
+        'jumlah_penduduk' => 19672,
+        'laki_laki' => 9849,
+        'perempuan' => 9823,
+        'jumlah_keluarga' => 6463,
         'luas_wilayah' => '152.620',
         'jumlah_rw' => 14,
         'jumlah_rt' => 44,
@@ -45,7 +45,7 @@ return [
         'jarak_pusat_kota' => '21 Km',
         'jarak_kota_kabupaten' => '21 Km',
         'jarak_ibukota_provinsi' => '70 Km',
-        'sumber' => 'Infografis resmi Kelurahan Karang Timur Tahun 2026 (materi dari kantor kelurahan)',
+        'sumber' => 'Infografis data kependudukan Kelurahan Karang Timur Tahun 2026',
         'catatan' => 'Jumlah RT dan RW pada materi tahun 2026 adalah 44 RT dan 14 RW.',
     ],
 

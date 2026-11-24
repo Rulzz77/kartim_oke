@@ -9,6 +9,7 @@
     $total = (int) ($data['jumlah_penduduk'] ?? 0);
     $male = (int) ($data['laki_laki'] ?? 0);
     $female = (int) ($data['perempuan'] ?? 0);
+    $families = (int) ($data['jumlah_keluarga'] ?? 0);
     $rt = (int) ($data['jumlah_rt'] ?? 0);
     $rw = (int) ($data['jumlah_rw'] ?? 0);
     $year = (int) ($data['tahun_data'] ?? 2026);
@@ -61,7 +62,7 @@
                 </div>
 
                 <div class="infographic-card-footer">
-                    <span>Jumlah penduduk</span>
+                    <span>{{ number_format($families, 0, ',', '.') }} kepala keluarga</span>
                     <strong>Data {{ $year }}</strong>
                 </div>
             </article>
