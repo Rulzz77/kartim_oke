@@ -5364,3 +5364,133 @@ body > .footer {
         box-shadow: none;
     }
 }
+
+
+/* MOBILE EXPERIENCE REFRESH — MOBILE ONLY, DESKTOP STYLES ARE UNCHANGED */
+@media (max-width: 768px) {
+    :root { --radius: 16px; }
+    body { font-size: 15px; line-height: 1.65; }
+    .container { width: min(100% - 32px, 560px); }
+    .section { padding: 58px 0; }
+    .top-bar { font-size: 10px; }
+    .top-bar-content { padding: 8px 0; gap: 8px; flex-direction: column; align-items: flex-start; }
+    .top-bar-content span { gap: 7px; }
+    .nav-content { min-height: 68px; gap: 12px; }
+    .brand { gap: 9px; min-width: 0; }
+    .brand-logo { width: 42px; height: 42px; border-radius: 12px; font-size: 21px; }
+    .brand-text strong { font-size: 14px; letter-spacing: .4px; }
+    .brand-text span { font-size: 8px; letter-spacing: .55px; }
+    html.js .nav-menu { padding: 10px 16px 16px; border: 1px solid var(--border); border-top: 0; border-radius: 0 0 16px 16px; background: #fff; box-shadow: 0 16px 32px rgba(16,55,40,.12); }
+    .nav-menu > a { padding: 0 12px; border-radius: 10px; font-size: 14px; }
+    .nav-menu > a.active { background: var(--soft-green); }
+    .nav-menu .nav-contact { margin-top: 5px; justify-content: center; }
+    .page-hero { padding: 48px 0 38px; }
+    .page-hero h1 { font-size: clamp(30px, 8vw, 39px); letter-spacing: -1px; line-height: 1.2; }
+    .page-hero p { font-size: 14px; line-height: 1.6; max-width: 42ch; }
+    .breadcrumb { margin-top: 18px; gap: 8px; flex-wrap: wrap; font-size: 11px; }
+    .section-heading { align-items: flex-start; flex-direction: column; gap: 12px; margin-bottom: 26px; }
+    .center-heading { align-items: center; text-align: center; margin-bottom: 28px; }
+    .section-heading h2, .intro-label h2, .profile-content h2, .vision-card h2, .mission-card h2, .contact-information h2 { font-size: clamp(25px, 7vw, 32px); line-height: 1.28; letter-spacing: -.6px; }
+    .section-heading p { font-size: 13px; line-height: 1.7; }
+    .hero { padding-top: 48px; }
+    .hero-grid { display: flex; flex-direction: column; align-items: stretch; gap: 24px; padding-bottom: 48px; }
+    .hero-content { max-width: none; }
+    .eyebrow { margin-bottom: 16px; font-size: 9px; padding: 8px 11px; }
+    .hero h1 { font-size: clamp(34px, 9vw, 43px); letter-spacing: -1.3px; line-height: 1.16; }
+    .hero-content > p { margin-top: 16px; font-size: 14px; line-height: 1.7; }
+    .hero-actions { margin-top: 22px; gap: 10px; }
+    .hero-actions .btn { width: 100%; min-height: 48px; }
+    .hero-trust { margin-top: 24px; }
+    .hero-visual { min-height: 330px; margin: 0 auto; width: 100%; max-width: 440px; }
+    .visual-main-card { width: min(100%, 340px); padding: 16px; border-radius: 20px; }
+    .building-illustration { height: 205px; margin-top: 14px; }
+    .building-body { height: 125px; }
+    .building-door { height: 66px; }
+    .visual-card-bottom { margin-top: 14px; }
+    .visual-card-bottom strong { font-size: 13px; }
+    .visual-card-bottom span { font-size: 10px; }
+    .visual-orbit { display: none; }
+    .floating-card-one { left: -2px; top: 22px; padding: 9px; }
+    .floating-card-two { right: -2px; bottom: 20px; padding: 10px 12px; }
+    .floating-card-one strong { font-size: 10px; }
+    .floating-card-one span, .floating-card-two { font-size: 9px; }
+    .floating-icon { width: 32px; height: 32px; }
+    .hero-bottom { padding: 14px 0; }
+    .hero-bottom .container { gap: 10px; flex-wrap: wrap; font-size: 9px; letter-spacing: 1px; text-align: center; }
+    .intro-grid, .profile-layout { display: flex; flex-direction: column; gap: 24px; align-items: stretch; }
+    .intro-text p, .profile-content p { font-size: 14px; }
+    .quick-section { padding: 0 0 42px; }
+    .quick-grid, .service-grid, .info-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .quick-card { padding: 17px; gap: 12px; }
+    .quick-icon { min-width: 44px; width: 44px; height: 44px; font-size: 20px; }
+    .quick-card h3 { font-size: 14px; }
+    .quick-card p { font-size: 12px; }
+    .service-card { min-height: 0; padding: 20px; border-radius: 16px; }
+    .service-card-top { margin-bottom: 18px; }
+    .service-icon { width: 48px; height: 48px; font-size: 22px; }
+    .service-card h3 { font-size: 16px; }
+    .service-card p { font-size: 13px; line-height: 1.7; }
+    .service-card-bottom { padding-top: 14px; font-size: 12px; }
+    .feature-section { padding: 54px 0; }
+    .feature-box { padding: 28px 22px; border-radius: 20px; }
+    .feature-content h2, .contact-cta h2 { font-size: 27px; }
+    .feature-content p, .contact-cta p { font-size: 13px; }
+    .feature-decoration { display: none; }
+    .info-card { min-height: 0; padding: 22px; border-radius: 16px; }
+    .info-card-icon { margin-bottom: 17px; }
+    .info-card p { font-size: 13px; }
+    .contact-cta { padding: 52px 0; }
+    .contact-cta-content { flex-direction: column; align-items: stretch; gap: 18px; }
+    .contact-cta-content .btn { width: 100%; min-height: 48px; }
+    .profile-image { height: 280px; border-radius: 18px; padding: 14px; }
+    .profile-image-inner i { font-size: 80px; }
+    .vision-card, .mission-card, .contact-card, .contact-information { padding: 22px; }
+    .footer { padding: 36px 0 24px; }
+    .footer-content { gap: 24px; }
+    .footer-bottom { font-size: 11px; text-align: center; }
+    .btn { min-height: 46px; }
+    input, button, a { -webkit-tap-highlight-color: transparent; }
+}
+
+/* ORGANIZATION CHART: readable vertical flow on tablet and phone, no sideways scrolling */
+@media (max-width: 880px) {
+    .organization-page .org-chart { overflow: visible; padding: 16px; }
+    .organization-page .org-layout.org-flowchart { display: flex !important; flex-direction: column; align-items: stretch; width: 100%; min-width: 0 !important; gap: 0; }
+    .organization-page .org-flowchart > .org-leader-card { order: 1; width: 100%; max-width: 500px; height: auto; min-height: 0; margin: 0 auto; }
+    .organization-page .org-flowchart > .org-leader-stem { order: 2; display: block; flex: 0 0 28px; width: 2px; height: 28px; min-height: 28px; margin: 0 auto; background: var(--org-line); }
+    .organization-page .org-flowchart > .org-chart-middle { order: 3; display: block !important; width: 100%; min-height: 0; padding: 0; margin: 0; }
+    .organization-page .org-chart-middle::before, .organization-page .org-chart-middle::after { display: none !important; content: none !important; }
+    .organization-page .org-chart-middle > .org-secretariat-branch { width: 100%; max-width: 500px; margin: 0 auto; padding: 0; }
+    .organization-page .org-chart-middle > .org-secretariat-branch::before { display: none !important; content: none !important; }
+    .organization-page .org-secretariat-card { width: 100%; margin: 0; }
+    .organization-page .org-secretariat-connector { height: 24px; margin: 0 auto; }
+    .organization-page .org-secretariat-staff { width: 100%; }
+    .organization-page .org-flowchart > .org-department-connector { order: 4; flex: 0 0 28px; width: 2px; height: 28px; min-height: 28px; margin: 0 auto; background: var(--org-line); }
+    .organization-page .org-department-connector::before { display: none; }
+    .organization-page .org-flowchart > .org-department-caption { order: 5; display: block !important; width: 100%; margin: 0 0 14px; padding: 0; text-align: center; }
+    .organization-page .org-flowchart > .org-department-grid { order: 6; display: grid; grid-template-columns: minmax(0, 1fr) !important; width: 100%; max-width: 500px; gap: 14px; margin: 0 auto; padding: 0; }
+    .organization-page .org-flowchart > .org-department-grid::before, .organization-page .org-flowchart > .org-department-grid > .org-department-card::before { display: none !important; content: none !important; }
+    .organization-page .org-department-card { width: 100%; min-width: 0; }
+    .organization-page .org-card-body-with-photo { min-height: 0; padding: 15px; gap: 12px; }
+    .organization-page .org-person-photo { flex-basis: 76px; width: 76px; height: 108px; }
+    .organization-page .org-leader-photo { flex-basis: 86px; width: 86px; height: 122px; }
+    .organization-page .org-person-copy h4 { font-size: 14px; line-height: 1.45; }
+    .organization-page .org-person-label, .organization-page .org-nip { font-size: 11px; line-height: 1.5; overflow-wrap: anywhere; }
+    .organization-page .org-card-header { min-height: 0; padding: 14px 16px; }
+    .organization-page .org-card-header h3 { font-size: 14px; line-height: 1.4; }
+    .organization-page .org-staff-subtree { margin: 0 12px 12px; }
+    .organization-page .org-chart-caption { margin-top: 18px; padding: 12px; font-size: 11px; }
+}
+
+@media (max-width: 380px) {
+    .container { width: calc(100% - 26px); }
+    .brand-text strong { font-size: 12px; }
+    .brand-text span { font-size: 7px; }
+    .hero h1 { font-size: 32px; }
+    .hero-visual { min-height: 290px; }
+    .visual-main-card { width: min(100%, 300px); }
+    .floating-card-one { top: 12px; }
+    .floating-card-two { bottom: 8px; }
+    .org-leader-card { padding: 12px; gap: 10px; }
+    .org-leader-copy h3 { font-size: 15px; }
+}
