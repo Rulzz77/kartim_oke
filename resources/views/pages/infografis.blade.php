@@ -41,7 +41,7 @@
                     <span class="infographic-summary-icon"><i class="bi bi-people-fill" aria-hidden="true"></i></span>
                     <span class="infographic-summary-kicker">KEPENDUDUKAN</span>
                 </div>
-                <strong class="infographic-summary-value">{{ number_format($total, 0, ',', '.') }}</strong>
+                <strong class="infographic-summary-value infographic-counter" data-count-to="{{ $total }}">{{ number_format($total, 0, ',', '.') }}</strong>
                 <span class="infographic-summary-label">Jumlah Penduduk <small>orang</small></span>
                 <span class="infographic-summary-meta">Data tahun {{ $year }}</span>
             </article>
@@ -51,7 +51,7 @@
                     <span class="infographic-summary-icon"><i class="bi bi-house-heart-fill" aria-hidden="true"></i></span>
                     <span class="infographic-summary-kicker">KELUARGA</span>
                 </div>
-                <strong class="infographic-summary-value">{{ number_format($families, 0, ',', '.') }}</strong>
+                <strong class="infographic-summary-value infographic-counter" data-count-to="{{ $families }}">{{ number_format($families, 0, ',', '.') }}</strong>
                 <span class="infographic-summary-label">Kepala Keluarga</span>
                 <span class="infographic-summary-meta">Data tahun {{ $year }}</span>
             </article>
@@ -72,9 +72,9 @@
                     <span class="infographic-summary-kicker">ADMINISTRASI</span>
                 </div>
                 <div class="infographic-admin-values">
-                    <div><strong>{{ number_format($rt, 0, ',', '.') }}</strong><span>RT</span></div>
+                    <div><strong class="infographic-counter" data-count-to="{{ $rt }}">{{ number_format($rt, 0, ',', '.') }}</strong><span>RT</span></div>
                     <i aria-hidden="true"></i>
-                    <div><strong>{{ number_format($rw, 0, ',', '.') }}</strong><span>RW</span></div>
+                    <div><strong class="infographic-counter" data-count-to="{{ $rw }}">{{ number_format($rw, 0, ',', '.') }}</strong><span>RW</span></div>
                 </div>
                 <span class="infographic-summary-label">Pembagian Wilayah</span>
                 <span class="infographic-summary-meta">Data tahun {{ $year }}</span>
@@ -96,10 +96,11 @@
                     class="demographic-donut"
                     role="img"
                     aria-label="Komposisi penduduk: {{ number_format($male, 0, ',', '.') }} laki-laki ({{ number_format($malePercent, 2, ',', '.') }} persen) dan {{ number_format($female, 0, ',', '.') }} perempuan ({{ number_format($femalePercent, 2, ',', '.') }} persen)"
-                    style="--male-share: {{ $malePercent }}%;"
+                    data-animate-share="{{ $malePercent }}"
+                    style="--male-share: 0%;"
                 >
                     <div class="demographic-donut-center">
-                        <strong>{{ number_format($total, 0, ',', '.') }}</strong>
+                        <strong class="infographic-counter" data-count-to="{{ $total }}">{{ number_format($total, 0, ',', '.') }}</strong>
                         <span>penduduk</span>
                     </div>
                 </div>
@@ -108,7 +109,7 @@
                     <div class="infographic-demographic-item">
                         <div class="infographic-demographic-label">
                             <span><i class="demographic-dot male-dot" aria-hidden="true"></i>Laki-laki</span>
-                            <strong>{{ number_format($male, 0, ',', '.') }} <small>orang</small></strong>
+                            <strong><span class="infographic-counter" data-count-to="{{ $male }}">{{ number_format($male, 0, ',', '.') }}</span> <small>orang</small></strong>
                         </div>
                         <div class="infographic-share-track" role="img" aria-label="{{ number_format($malePercent, 2, ',', '.') }} persen">
                             <span class="male-share-bar" style="width: {{ $malePercent }}%;"></span>
@@ -119,7 +120,7 @@
                     <div class="infographic-demographic-item">
                         <div class="infographic-demographic-label">
                             <span><i class="demographic-dot female-dot" aria-hidden="true"></i>Perempuan</span>
-                            <strong>{{ number_format($female, 0, ',', '.') }} <small>orang</small></strong>
+                            <strong><span class="infographic-counter" data-count-to="{{ $female }}">{{ number_format($female, 0, ',', '.') }}</span> <small>orang</small></strong>
                         </div>
                         <div class="infographic-share-track" role="img" aria-label="{{ number_format($femalePercent, 2, ',', '.') }} persen">
                             <span class="female-share-bar" style="width: {{ $femalePercent }}%;"></span>

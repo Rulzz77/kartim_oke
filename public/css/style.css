@@ -8388,3 +8388,102 @@ a.btn-whatsapp span {
         margin-left: 0;
     }
 }
+
+
+/* INFOGRAPHIC MOTION — staggered cards, number count-up, and chart fill */
+html.js .infographic-summary-card[data-reveal] {
+    transition-delay: var(--reveal-delay, 0ms);
+}
+
+html.js .infographic-summary-card[data-reveal].revealed:hover {
+    transform: translateY(-4px);
+}
+
+html.js .infographic-summary-card.revealed .infographic-summary-icon {
+    animation: infographicIconPop .55s cubic-bezier(.2,.8,.2,1) both;
+}
+
+html.js .infographic-summary-card.revealed .infographic-summary-value,
+html.js .infographic-summary-card.revealed .infographic-admin-values strong {
+    animation: infographicValueIn .55s cubic-bezier(.2,.8,.2,1) both;
+}
+
+html.js .infographic-demographic-panel[data-reveal] {
+    transition-delay: 120ms;
+}
+
+html.js .infographic-demographic-panel .demographic-donut {
+    --male-share: 0%;
+}
+
+html.js .infographic-demographic-panel.is-animated .demographic-donut {
+    animation: infographicDonutSettle .7s ease-out both;
+}
+
+html.js .infographic-share-track > span {
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 1s cubic-bezier(.22,.7,.2,1);
+}
+
+html.js .infographic-demographic-panel.is-animated .infographic-share-track > span {
+    transform: scaleX(1);
+}
+
+html.js .infographic-demographic-panel.is-animated .female-share-bar {
+    transition-delay: .16s;
+}
+
+html.js .infographic-demographic-panel.is-animated .male-share-bar {
+    transition-delay: .04s;
+}
+
+html.js .infographic-demographic-item {
+    opacity: 0;
+    transform: translateX(14px);
+    transition: opacity .55s ease, transform .55s ease;
+}
+
+html.js .infographic-demographic-panel.is-animated .infographic-demographic-item {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+html.js .infographic-demographic-panel.is-animated .infographic-demographic-item:nth-child(2) {
+    transition-delay: .14s;
+}
+
+@keyframes infographicIconPop {
+    0% { transform: scale(.72) rotate(-8deg); opacity: .45; }
+    70% { transform: scale(1.08) rotate(2deg); opacity: 1; }
+    100% { transform: scale(1) rotate(0); }
+}
+
+@keyframes infographicValueIn {
+    from { opacity: .4; transform: translateY(7px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes infographicDonutSettle {
+    from { transform: scale(.92); }
+    to { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.js .infographic-summary-card[data-reveal],
+    html.js .infographic-demographic-panel[data-reveal],
+    html.js .infographic-demographic-item,
+    html.js .infographic-share-track > span {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+    }
+
+    html.js .infographic-summary-card .infographic-summary-icon,
+    html.js .infographic-summary-card .infographic-summary-value,
+    html.js .infographic-summary-card .infographic-admin-values strong,
+    html.js .infographic-demographic-panel .demographic-donut {
+        animation: none !important;
+    }
+}

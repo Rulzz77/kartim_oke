@@ -156,9 +156,123 @@
         updateVisibility();
     }
 
+
+    function initInfographicAnimations() {
+        const infographic = document.querySelector('.infographic-summary-grid');
+        if (!infographic) return;
+
+        const counters = Array.from(document.querySelectorAll('.infographic-counter[data-count-to]'));
+        const donut = document.querySelector('.infographic-demographic-panel [data-animate-share]');
+        const panel = document.querySelector('.infographic-demographic-panel');
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const hasObserver = 'IntersectionObserver' in window;
+        const formatter = new Intl.NumberFormat('id-ID', { maximumFractionDigits: 0 });
+
+        function setFinalValues() {
+            counters.forEach(function (element) {
+                const value = Number(element.dataset.countTo);
+                if (Number.isFinite(value)) element.textContent = formatter.format(value);
+            });
+
+            if (donut) {
+                const share = Number(donut.dataset.animateShare);
+                if (Number.isFinite(share)) donut.style.setProperty('--male-share', share + '%');
+            }
+
+            if (panel) panel.classList.add('is-animated');
+        }
+
+        function animateCounter(element) {
+            if (element.dataset.countAnimated === 'true') return;
+            const target = Number(element.dataset.countTo);
+            if (!Number.isFinite(target) || target < 0) return;
+
+            element.dataset.countAnimated = 'true';
+            const start = performance.now();
+            const duration = 950;
+
+            function tick(now) {
+                const progress = Math.min((now - start) / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                element.textContent = formatter.format(target * eased);
+
+                if (progress < 1) {
+                    window.requestAnimationFrame(tick);
+                } else {
+                    element.textContent = formatter.format(target);
+                }
+            }
+
+            element.textContent = formatter.format(0);
+            window.requestAnimationFrame(tick);
+        }
+
+        function animateDonut() {
+            if (!donut || donut.dataset.shareAnimated === 'true') return;
+            const target = Number(donut.dataset.animateShare);
+            if (!Number.isFinite(target)) return;
+
+            donut.dataset.shareAnimated = 'true';
+            const start = performance.now();
+            const duration = 1050;
+
+            function tick(now) {
+                const progress = Math.min((now - start) / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                donut.style.setProperty('--male-share', (target * eased).toFixed(3) + '%');
+
+                if (progress < 1) {
+                    window.requestAnimationFrame(tick);
+                } else {
+                    donut.style.setProperty('--male-share', target + '%');
+                }
+            }
+
+            donut.style.setProperty('--male-share', '0%');
+            window.requestAnimationFrame(tick);
+        }
+
+        if (reduceMotion || !hasObserver) {
+            setFinalValues();
+            return;
+        }
+
+        counters.forEach(function (element) {
+            element.textContent = formatter.format(0);
+        });
+        if (donut) donut.style.setProperty('--male-share', '0%');
+
+        const observer = new IntersectionObserver(function (entries, activeObserver) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+
+                const element = entry.target;
+                if (element.matches('.infographic-counter[data-count-to]')) {
+                    animateCounter(element);
+                } else if (element.matches('[data-animate-share]')) {
+                    animateDonut();
+                } else if (element.matches('.infographic-demographic-panel')) {
+                    element.classList.add('is-animated');
+                }
+
+                activeObserver.unobserve(element);
+            });
+        }, {
+            threshold: 0.2,
+            rootMargin: '0px 0px -30px 0px'
+        });
+
+        counters.forEach(function (element) {
+            observer.observe(element);
+        });
+        if (donut) observer.observe(donut);
+        if (panel) observer.observe(panel);
+    }
+
     function init() {
         initNavigation();
         initRevealAnimations();
+        initInfographicAnimations();
         initServiceSearch();
         initBackToTop();
     }
