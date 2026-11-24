@@ -728,13 +728,6 @@ img {
     border: 1px solid var(--border);
     padding: 23px;
     border-radius: 14px;
-    transition: .3s;
-}
-
-.quick-card:hover {
-    transform: translateY(-5px);
-    border-color: #b4d6bb;
-    box-shadow: var(--shadow);
 }
 
 .quick-icon {

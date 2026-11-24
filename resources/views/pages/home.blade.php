@@ -177,7 +177,7 @@
 
     <div class="container quick-grid">
 
-        <div class="quick-card" data-reveal>
+        <div class="quick-card">
             <div class="quick-icon">
                 <i class="bi bi-file-earmark-text"></i>
             </div>
@@ -188,7 +188,7 @@
             </div>
         </div>
 
-        <div class="quick-card" data-reveal>
+        <div class="quick-card">
             <div class="quick-icon">
                 <i class="bi bi-info-circle"></i>
             </div>
@@ -199,7 +199,7 @@
             </div>
         </div>
 
-        <div class="quick-card" data-reveal>
+        <div class="quick-card">
             <div class="quick-icon">
                 <i class="bi bi-bar-chart"></i>
             </div>
