@@ -34,9 +34,6 @@
 
         <div class="org-chart" aria-label="Bagan struktur organisasi Kelurahan Karang Timur">
             <div class="org-layout org-flowchart">
-                <svg class="org-flowchart-mobile-tree-lines" viewBox="0 0 1080 900" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                    <path d="M 540 190 V 829 M 540 330 H 900 V 360 M 86 829 H 994 M 174.67 829 V 867 M 540 829 V 867 M 905.33 829 V 867" />
-                </svg>
                 <article class="org-leader-card" data-reveal>
                     <div class="org-leader-photo">
                         @if(!empty($lurah['foto']) && is_file(public_path($lurah['foto'])) && filesize(public_path($lurah['foto'])) > 0)
