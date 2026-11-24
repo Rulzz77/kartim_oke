@@ -408,7 +408,13 @@
             </p>
         </div>
 
-        <a href="https://wa.me/6289525831945?text=Halo%2C%20saya%20ingin%20bertanya%20mengenai%20informasi%20dan%20pelayanan%20Kelurahan%20Karang%20Timur.%20Mohon%20informasinya.%20Terima%20kasih." class="btn btn-light" target="_blank" rel="noopener noreferrer">
+        @php
+            $whatsappNumber = preg_replace('/\\D+/', '', config('kelurahan.telepon'));
+            $whatsappNumber = preg_replace('/^0/', '62', $whatsappNumber);
+            $whatsappMessage = 'Halo, saya ingin bertanya mengenai informasi dan pelayanan Kelurahan Karang Timur. Mohon informasinya. Terima kasih.';
+            $whatsappUrl = 'https://wa.me/' . $whatsappNumber . '?text=' . rawurlencode($whatsappMessage);
+        @endphp
+        <a href="{{ $whatsappUrl }}" class="btn btn-light" target="_blank" rel="noopener noreferrer">
             <i class="bi bi-whatsapp" aria-hidden="true"></i>
             Hubungi via WhatsApp
             <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
