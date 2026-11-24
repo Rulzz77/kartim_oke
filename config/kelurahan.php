@@ -10,6 +10,21 @@ return [
 
     'alamat' => 'RT.002/RW.014, Karang Timur, Kec. Karang Tengah, Kota Tangerang, Banten 15157',
 
+    'kecamatan' => 'Karang Tengah',
+    'kota' => 'Kota Tangerang',
+    'provinsi' => 'Banten',
+    'kode_pos' => '15157',
+
+    // Batas administrasi resmi berdasarkan Perwal Kota Tangerang Nomor 110 Tahun 2022.
+    'batas_wilayah' => [
+        'utara' => ['Kelurahan Karang Mulya'],
+        'timur' => ['Provinsi DKI Jakarta', 'Kelurahan Larangan Utara'],
+        'selatan' => ['Kelurahan Sudimara Timur', 'Kelurahan Sudimara Jaya'],
+        'barat' => ['Kelurahan Karang Tengah'],
+    ],
+    'sumber_batas_wilayah' => 'Peraturan Wali Kota Tangerang Nomor 110 Tahun 2022 tentang Peta Batas Kelurahan',
+    'sumber_batas_wilayah_url' => 'https://jdih.tangerangkota.go.id/assets/files/produk/Perwal_No__110_Tahun_2022_%281%29.pdf',
+
     'telepon' => '089525831945',
 
     'email' => 'Karangtimur.oke@gmail.com',

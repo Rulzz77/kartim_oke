@@ -138,25 +138,121 @@
             </div>
         </div>
 
-        <div class="area-card" data-reveal>
+        @php
+            $areaDirectionIcons = [
+                'utara' => 'bi-arrow-up',
+                'timur' => 'bi-arrow-right',
+                'selatan' => 'bi-arrow-down',
+                'barat' => 'bi-arrow-left',
+            ];
+        @endphp
 
-            <div class="area-card-icon">
-                <i class="bi bi-geo-alt"></i>
-            </div>
+        <div class="area-overview-grid">
+            <article class="area-location-card" data-reveal>
+                <div class="area-card-heading">
+                    <div class="area-card-icon">
+                        <i class="bi bi-geo-alt"></i>
+                    </div>
+                    <div>
+                        <span class="area-card-eyebrow">ALAMAT RESMI</span>
+                        <h3>Lokasi Kelurahan</h3>
+                    </div>
+                </div>
 
-            <div>
-                <h3>Lokasi Kelurahan</h3>
+                <p class="area-official-address">{{ config('kelurahan.alamat') }}</p>
 
-                <p>
-                    {{ config('kelurahan.alamat') }}
-                </p>
+                <div class="area-admin-grid">
+                    <div class="area-admin-item">
+                        <span>Kecamatan</span>
+                        <strong>{{ config('kelurahan.kecamatan') }}</strong>
+                    </div>
+                    <div class="area-admin-item">
+                        <span>Kota / Kabupaten</span>
+                        <strong>{{ config('kelurahan.kota') }}</strong>
+                    </div>
+                    <div class="area-admin-item">
+                        <span>Provinsi</span>
+                        <strong>{{ config('kelurahan.provinsi') }}</strong>
+                    </div>
+                    <div class="area-admin-item">
+                        <span>Kode Pos</span>
+                        <strong>{{ config('kelurahan.kode_pos') }}</strong>
+                    </div>
+                </div>
+            </article>
 
-                <small>
-                    Lengkapi dengan informasi kecamatan,
-                    kota/kabupaten, provinsi, dan batas wilayah resmi.
-                </small>
-            </div>
+            <aside class="area-statistics-card" data-reveal>
+                <div class="area-statistics-icon">
+                    <i class="bi bi-map"></i>
+                </div>
+                <span class="area-card-eyebrow">LUAS WILAYAH</span>
+                <div class="area-land-size">
+                    <strong>{{ config('kelurahan.statistik.luas_wilayah') }}</strong>
+                    <span>Ha</span>
+                </div>
+                <p>Kelurahan Karang Timur</p>
+                <div class="area-rt-rw">
+                    <div>
+                        <strong>{{ number_format((int) config('kelurahan.statistik.jumlah_rt'), 0, ',', '.') }}</strong>
+                        <span>RT</span>
+                    </div>
+                    <div>
+                        <strong>{{ number_format((int) config('kelurahan.statistik.jumlah_rw'), 0, ',', '.') }}</strong>
+                        <span>RW</span>
+                    </div>
+                </div>
+                <small>Data wilayah tahun {{ config('kelurahan.statistik.tahun_data') }}</small>
+            </aside>
+        </div>
 
+        <div class="area-boundary-layout">
+            <article class="area-map-card" data-reveal>
+                <div class="area-map-heading">
+                    <span class="area-card-eyebrow">PETA WILAYAH</span>
+                    <h3>Kelurahan Karang Timur</h3>
+                </div>
+                <a href="{{ asset('images/peta-batas-kelurahan-karang-timur.jpg') }}" target="_blank" rel="noopener noreferrer" aria-label="Buka peta wilayah Kelurahan Karang Timur dalam ukuran penuh">
+                    <img
+                        src="{{ asset('images/peta-batas-kelurahan-karang-timur.jpg') }}"
+                        alt="Peta wilayah Kelurahan Karang Timur, Kecamatan Karang Tengah, Kota Tangerang"
+                        loading="lazy"
+                        decoding="async"
+                    >
+                </a>
+                <small>Peta wilayah dari infografis luas wilayah tahun 2026.</small>
+            </article>
+
+            <article class="area-boundaries-card" data-reveal>
+                <div class="area-map-heading">
+                    <span class="area-card-eyebrow">BATAS ADMINISTRASI RESMI</span>
+                    <h3>Batas Wilayah Kelurahan</h3>
+                    <p>Wilayah yang berbatasan langsung dengan Kelurahan Karang Timur.</p>
+                </div>
+
+                <div class="area-boundaries-grid">
+                    @foreach(config('kelurahan.batas_wilayah', []) as $direction => $regions)
+                        <div class="area-boundary-item">
+                            <div class="area-boundary-icon">
+                                <i class="bi {{ $areaDirectionIcons[$direction] ?? 'bi-compass' }}" aria-hidden="true"></i>
+                            </div>
+                            <div>
+                                <span>{{ ucfirst($direction) }}</span>
+                                <ul>
+                                    @foreach($regions as $region)
+                                        <li>{{ $region }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+
+                <a class="area-source-link" href="{{ config('kelurahan.sumber_batas_wilayah_url') }}" target="_blank" rel="noopener noreferrer">
+                    <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>
+                    {{ config('kelurahan.sumber_batas_wilayah') }}
+                    <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                </a>
+            </article>
         </div>
 
     </div>
