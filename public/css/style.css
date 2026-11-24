@@ -5641,6 +5641,12 @@ body > .footer {
         margin: 0;
         align-items: start;
     }
+    /* The secretary-side horizontal elbow is drawn from the branch itself below. */
+    .organization-page .org-chart-middle::after {
+        display: none !important;
+        content: none !important;
+    }
+
     .organization-page .org-chart-middle::before {
         display: block !important;
         content: "";
