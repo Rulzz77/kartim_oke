@@ -61,6 +61,12 @@
                 <div class="org-leader-stem" aria-hidden="true"></div>
 
                 <div class="org-chart-middle">
+                    <svg class="org-middle-main-line" viewBox="0 0 1080 565" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                        <path d="M 540 0 V 565" />
+                    </svg>
+                    <svg class="org-middle-secretary-elbow" viewBox="0 0 360 30" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                        <path d="M 0 0 H 360 V 30" />
+                    </svg>
                     <aside class="org-secretariat-branch" data-reveal>
                         <article class="org-secretariat-card">
                             <div class="org-card-header org-secretariat-header">
@@ -114,9 +120,16 @@
                     </aside>
                 </div>
 
-                <div class="org-department-connector" aria-hidden="true"></div>
+                <div class="org-department-connector" aria-hidden="true">
+                    <svg class="org-department-stem-line" viewBox="0 0 1080 38" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                        <path d="M 540 0 V 38" />
+                    </svg>
+                </div>
 
                 <div class="org-department-grid">
+                    <svg class="org-department-branch-lines" viewBox="0 0 1080 46" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                        <path d="M 86 2 H 994 M 174.67 2 V 46 M 540 2 V 46 M 905.33 2 V 46" />
+                    </svg>
                     @foreach($bidang as $index => $unit)
                         <article class="org-department-card" data-reveal style="transition-delay: {{ $index * 110 }}ms;">
                             <div class="org-card-header">
