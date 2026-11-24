@@ -8480,3 +8480,34 @@ html.js .infographic-demographic-panel.is-animated .infographic-demographic-item
         animation: none !important;
     }
 }
+
+
+/* HOMEPAGE QUICK INFO — SUBTLE AMBIENT ICON MOTION (NOT A CLICK CUE) */
+.quick-card .quick-icon {
+    animation: quickInfoIconFloat 4.8s ease-in-out infinite;
+    will-change: transform;
+}
+
+.quick-grid > .quick-card:nth-child(2) .quick-icon {
+    animation-delay: -1.6s;
+}
+
+.quick-grid > .quick-card:nth-child(3) .quick-icon {
+    animation-delay: -3.2s;
+}
+
+@keyframes quickInfoIconFloat {
+    0%, 100% {
+        transform: translate3d(0, 0, 0);
+    }
+    50% {
+        transform: translate3d(0, -3px, 0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .quick-card .quick-icon {
+        animation: none !important;
+        will-change: auto;
+    }
+}
