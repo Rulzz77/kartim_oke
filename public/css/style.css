@@ -7930,3 +7930,38 @@ body > .footer {
         grid-template-columns: minmax(0, 1fr);
     }
 }
+
+
+/* FIX: KEEP ACTIVE CONTACT NAV BUTTON TEXT AND ICON WHITE ON GREEN */
+.nav-menu > a.nav-contact.active,
+.nav-menu > a.nav-contact.active:hover,
+.nav-menu > a.nav-contact.active:focus,
+.nav-menu > a.nav-contact.active:visited {
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+    background: var(--primary) !important;
+    opacity: 1 !important;
+}
+
+.nav-menu > a.nav-contact.active i,
+.nav-menu > a.nav-contact.active span {
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+}
+
+a.btn-whatsapp,
+a.btn-whatsapp:link,
+a.btn-whatsapp:visited,
+a.btn-whatsapp:hover,
+a.btn-whatsapp:focus,
+a.btn-whatsapp:active {
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+    text-decoration: none !important;
+}
+
+a.btn-whatsapp i,
+a.btn-whatsapp span {
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+}
