@@ -6262,3 +6262,15 @@ body > .footer {
         padding: 12px 16px;
     }
 }
+
+
+/* MOBILE FLOWCHART: CONNECT THE MAIN STEM DIRECTLY TO THE DEPARTMENT BRANCH */
+@media (max-width: 880px) {
+    .organization-page .org-flowchart > .org-department-caption {
+        display: none !important;
+    }
+
+    .organization-page .org-flowchart > .org-department-grid {
+        grid-row: 4;
+    }
+}
