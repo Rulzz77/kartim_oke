@@ -7130,3 +7130,73 @@ body > .footer {
         padding: 12px !important;
     }
 }
+
+
+/* MOBILE TREE CONNECTORS — SINGLE SVG PATH NETWORK TO PREVENT CSS JOINT GAPS */
+.org-flowchart-mobile-tree-lines {
+    display: none;
+}
+
+@media (max-width: 880px) {
+    .organization-page .org-layout.org-flowchart {
+        position: relative !important;
+        isolation: isolate;
+    }
+
+    .organization-page .org-flowchart-mobile-tree-lines {
+        display: block !important;
+        position: absolute !important;
+        z-index: 0 !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 1080px !important;
+        height: 900px !important;
+        overflow: visible;
+        pointer-events: none;
+    }
+
+    .organization-page .org-flowchart-mobile-tree-lines path {
+        fill: none;
+        stroke: #6f927c;
+        stroke-width: 4;
+        stroke-linecap: square;
+        stroke-linejoin: round;
+        vector-effect: non-scaling-stroke;
+    }
+
+    /* The SVG is the only owner of the main organization-tree connectors. */
+    .organization-page .org-flowchart > .org-leader-stem {
+        position: relative !important;
+        z-index: 1 !important;
+        background: transparent !important;
+    }
+
+    .organization-page .org-flowchart > .org-chart-middle {
+        position: relative !important;
+        z-index: 1 !important;
+    }
+
+    .organization-page .org-chart-middle::before,
+    .organization-page .org-chart-middle::after,
+    .organization-page .org-chart-middle > .org-secretariat-branch::before,
+    .organization-page .org-flowchart > .org-department-connector::before,
+    .organization-page .org-flowchart > .org-department-grid::before,
+    .organization-page .org-flowchart > .org-department-grid > .org-department-card::before {
+        display: none !important;
+        content: none !important;
+    }
+
+    .organization-page .org-flowchart > .org-department-connector {
+        background: transparent !important;
+    }
+
+    .organization-page .org-flowchart > .org-department-grid {
+        position: relative !important;
+        z-index: 2 !important;
+    }
+
+    .organization-page .org-chart-middle > .org-secretariat-branch {
+        position: relative !important;
+        z-index: 2 !important;
+    }
+}
