@@ -6610,3 +6610,91 @@ body > .footer {
         padding: 12px;
     }
 }
+
+
+/* MOBILE ORG CHART — BOLD, CONTINUOUS LAPTOP-STYLE REPORTING LINES */
+@media (max-width: 880px) {
+    .organization-page .org-chart {
+        --org-line: #789985;
+    }
+
+    /* Lurah stem must meet the centre of the main reporting spine. */
+    .organization-page .org-flowchart > .org-leader-stem {
+        width: 4px !important;
+        min-width: 4px;
+        background: var(--org-line) !important;
+    }
+
+    /* Main vertical trunk continues from Lurah toward the three departments. */
+    .organization-page .org-chart-middle::before {
+        left: 50% !important;
+        width: 4px !important;
+        background: var(--org-line) !important;
+        transform: translateX(-50%) !important;
+    }
+
+    /* Turn right from the Lurah trunk to the centre of the secretary card. */
+    .organization-page .org-chart-middle::after {
+        display: block !important;
+        left: 50% !important;
+        top: 100px !important;
+        width: calc(50% - 180px) !important;
+        height: 4px !important;
+        background: var(--org-line) !important;
+    }
+
+    /* Short vertical drop at the end of the right-hand branch into Secretary. */
+    .organization-page .org-chart-middle > .org-secretariat-branch::before {
+        display: block !important;
+        left: 50% !important;
+        top: -30px !important;
+        width: 4px !important;
+        height: 30px !important;
+        background: var(--org-line) !important;
+        transform: translateX(-50%) !important;
+    }
+
+    /* Secretary's own staff list also keeps visible connector lines. */
+    .organization-page .org-secretariat-connector {
+        width: 4px !important;
+        background: var(--org-line) !important;
+    }
+
+    .organization-page .org-secretariat-list::before {
+        left: 10px !important;
+        width: 3px !important;
+        background: var(--org-line) !important;
+    }
+
+    .organization-page .org-secretariat-person::before {
+        left: -14px !important;
+        width: 14px !important;
+        height: 3px !important;
+        background: var(--org-line) !important;
+    }
+
+    /* Keep the Lurah trunk visibly continuous to the department branch bar. */
+    .organization-page .org-flowchart > .org-department-connector::before {
+        left: 50% !important;
+        width: 4px !important;
+        background: var(--org-line) !important;
+        transform: translateX(-50%) !important;
+    }
+
+    /* One horizontal bar joins all three departments to the same main trunk. */
+    .organization-page .org-flowchart > .org-department-grid::before {
+        left: 8% !important;
+        right: 8% !important;
+        height: 4px !important;
+        background: var(--org-line) !important;
+    }
+
+    .organization-page .org-flowchart > .org-department-grid > .org-department-card::before {
+        left: 50% !important;
+        top: -36px !important;
+        width: 4px !important;
+        height: 36px !important;
+        background: var(--org-line) !important;
+        transform: translateX(-50%) !important;
+    }
+}
