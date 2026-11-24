@@ -6851,6 +6851,7 @@ body > .footer {
    This final block intentionally overrides legacy mobile chart rules above it. */
 @media (max-width: 880px) {
     .organization-page .org-chart {
+        --org-line: #6f927c;
         display: block !important;
         width: 100% !important;
         max-width: 100% !important;
@@ -7099,7 +7100,7 @@ body > .footer {
         transform: translateX(-50%) !important;
     }
 
-    .organization-page .org-flowchart > .org-department-card .org-staff-subtree::before {
+    .organization-page .org-flowchart > .org-department-grid > .org-department-card .org-staff-subtree::before {
         border-left: 3px solid var(--org-line) !important;
     }
 
