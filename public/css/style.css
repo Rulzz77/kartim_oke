@@ -5494,3 +5494,101 @@ body > .footer {
     .org-leader-card { padding: 12px; gap: 10px; }
     .org-leader-copy h3 { font-size: 15px; }
 }
+
+
+/* MOBILE ORG CHART CONNECTORS — CLEAR REPORTING LINES */
+@media (max-width: 880px) {
+    .organization-page .org-secretariat-connector {
+        position: relative;
+        width: 2px;
+        height: 30px;
+        margin: 0 auto;
+        background: var(--org-line);
+    }
+    .organization-page .org-secretariat-staff {
+        position: relative;
+        overflow: visible;
+    }
+    .organization-page .org-secretariat-list {
+        position: relative;
+        padding-left: 24px;
+    }
+    .organization-page .org-secretariat-list::before {
+        content: "";
+        position: absolute;
+        top: 8px;
+        bottom: 12px;
+        left: 10px;
+        width: 2px;
+        background: var(--org-line);
+    }
+    .organization-page .org-secretariat-person {
+        position: relative;
+        padding: 12px 2px;
+        border-bottom: 0;
+    }
+    .organization-page .org-secretariat-person::before {
+        content: "";
+        position: absolute;
+        left: -14px;
+        top: 23px;
+        width: 14px;
+        height: 2px;
+        background: var(--org-line);
+    }
+    .organization-page .org-department-connector {
+        position: relative;
+        width: 2px;
+        height: 30px;
+        min-height: 30px;
+        margin: 0 0 0 10px;
+        background: var(--org-line);
+    }
+    .organization-page .org-department-caption {
+        position: relative;
+        justify-content: flex-start;
+        margin: 0 0 12px;
+        padding: 8px 0 8px 24px;
+        text-align: left;
+    }
+    .organization-page .org-department-caption::before {
+        content: "";
+        position: absolute;
+        left: 10px;
+        top: -8px;
+        bottom: -8px;
+        width: 2px;
+        background: var(--org-line);
+    }
+    .organization-page .org-department-caption-line {
+        display: none;
+    }
+    .organization-page .org-department-grid {
+        position: relative;
+        gap: 14px;
+        padding: 0 0 0 24px;
+    }
+    .organization-page .org-department-grid::before {
+        display: block !important;
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 12px;
+        left: 10px;
+        right: auto;
+        width: 2px;
+        height: auto;
+        background: var(--org-line);
+    }
+    .organization-page .org-department-card::before {
+        display: block !important;
+        content: "";
+        position: absolute;
+        top: 27px;
+        left: -14px;
+        width: 14px;
+        height: 2px;
+        background: var(--org-line);
+        transform: none;
+    }
+}
