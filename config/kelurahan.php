@@ -25,7 +25,7 @@ return [
     'sumber_batas_wilayah' => 'Peraturan Wali Kota Tangerang Nomor 110 Tahun 2022 tentang Peta Batas Kelurahan',
     'sumber_batas_wilayah_url' => 'https://jdih.tangerangkota.go.id/assets/files/produk/Perwal_No__110_Tahun_2022_%281%29.pdf',
 
-    'telepon' => '089525831945',
+    'telepon' => '08992458033',
 
     'email' => 'Karangtimur.oke@gmail.com',
 
