@@ -7965,3 +7965,426 @@ a.btn-whatsapp span {
     color: #fff !important;
     -webkit-text-fill-color: #fff !important;
 }
+
+
+/* INFOGRAPHIC REDESIGN — FOUR KEY FIGURES + DEMOGRAPHIC BREAKDOWN */
+.infographic-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    align-items: stretch;
+}
+
+.infographic-summary-card {
+    min-width: 0;
+    min-height: 205px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(20, 55, 35, .045);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.infographic-summary-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+}
+
+.infographic-summary-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 17px;
+}
+
+.infographic-summary-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: #e8f2ea;
+    color: var(--primary);
+    font-size: 18px;
+}
+
+.infographic-summary-kicker {
+    color: #57906a;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.05px;
+}
+
+.infographic-summary-value {
+    display: block;
+    color: var(--primary-dark);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(25px, 2.4vw, 34px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -1px;
+    overflow-wrap: anywhere;
+}
+
+.infographic-summary-value small {
+    font-size: .55em;
+    letter-spacing: 0;
+}
+
+.infographic-summary-label {
+    display: block;
+    margin-top: 7px;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.infographic-summary-label small {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.infographic-summary-meta {
+    display: block;
+    margin-top: auto;
+    padding-top: 12px;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.45;
+}
+
+.summary-area {
+    background: linear-gradient(150deg, #fff8ed 0%, #fff 74%);
+    border-color: #f0e3d0;
+}
+
+.summary-area .infographic-summary-icon {
+    background: #fff0dc;
+    color: #c4771f;
+}
+
+.summary-area .infographic-summary-value {
+    color: #a96216;
+}
+
+.summary-admin {
+    background: linear-gradient(150deg, #f0f6f2 0%, #fff 76%);
+}
+
+.infographic-admin-values {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 39px;
+}
+
+.infographic-admin-values > div {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+}
+
+.infographic-admin-values strong {
+    color: var(--primary-dark);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.infographic-admin-values span {
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.infographic-admin-values > i {
+    width: 1px;
+    height: 25px;
+    background: #d7e3da;
+}
+
+.infographic-demographic-panel {
+    margin-top: 22px;
+    padding: 30px 34px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 8px 25px rgba(20, 55, 35, .04);
+}
+
+.infographic-demographic-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.infographic-demographic-heading h2 {
+    margin-top: 5px;
+    color: var(--primary-dark);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 23px;
+    line-height: 1.3;
+}
+
+.infographic-demographic-heading p {
+    max-width: 560px;
+    margin-top: 7px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.infographic-year-chip {
+    flex: 0 0 auto;
+    padding: 7px 11px;
+    border-radius: 30px;
+    background: #edf5ef;
+    color: var(--primary);
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: .7px;
+}
+
+.infographic-demographic-content {
+    display: grid;
+    grid-template-columns: minmax(170px, .55fr) minmax(0, 1.45fr);
+    align-items: center;
+    gap: 42px;
+    max-width: 850px;
+    margin: 22px auto 0;
+}
+
+.infographic-demographic-content .demographic-donut {
+    width: 174px;
+    height: 174px;
+    flex-basis: 174px;
+    justify-self: center;
+}
+
+.infographic-demographic-content .demographic-donut::before {
+    inset: 24px;
+}
+
+.infographic-demographic-content .demographic-donut-center strong {
+    font-size: 22px;
+}
+
+.infographic-demographic-legend {
+    display: grid;
+    gap: 22px;
+}
+
+.infographic-demographic-item {
+    display: grid;
+    gap: 8px;
+}
+
+.infographic-demographic-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.infographic-demographic-label > span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.infographic-demographic-label > strong {
+    color: var(--primary-dark);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 18px;
+    white-space: nowrap;
+}
+
+.infographic-demographic-label > strong small {
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.infographic-share-track {
+    height: 11px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #edf2ee;
+}
+
+.infographic-share-track > span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+}
+
+.male-share-bar {
+    background: linear-gradient(90deg, #174b39, #5c9871);
+}
+
+.female-share-bar {
+    background: linear-gradient(90deg, #91b99a, #c4d9c7);
+}
+
+.infographic-share-percent {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.infographic-profile-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 20px;
+    padding: 17px 20px;
+    border: 1px solid #e1ece4;
+    border-radius: 15px;
+    background: #f7faf8;
+}
+
+.infographic-profile-link-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: #e5f0e8;
+    color: var(--primary);
+    font-size: 19px;
+}
+
+.infographic-profile-link > div:nth-child(2) {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.infographic-profile-link > div:nth-child(2) strong {
+    color: var(--primary-dark);
+    font-size: 12px;
+}
+
+.infographic-profile-link > div:nth-child(2) span {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.infographic-profile-link > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    flex: 0 0 auto;
+    margin-left: auto;
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+@media (max-width: 1050px) {
+    .infographic-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .infographic-summary-grid {
+        gap: 12px;
+    }
+
+    .infographic-summary-card {
+        min-height: 178px;
+        padding: 17px;
+    }
+
+    .infographic-summary-top {
+        gap: 8px;
+        margin-bottom: 14px;
+    }
+
+    .infographic-summary-icon {
+        flex-basis: 36px;
+        width: 36px;
+        height: 36px;
+        font-size: 16px;
+    }
+
+    .infographic-summary-kicker {
+        font-size: 8px;
+        letter-spacing: .7px;
+    }
+
+    .infographic-summary-value {
+        font-size: clamp(23px, 6vw, 30px);
+    }
+
+    .infographic-admin-values {
+        gap: 8px;
+    }
+
+    .infographic-admin-values strong {
+        font-size: 27px;
+    }
+
+    .infographic-demographic-panel {
+        padding: 22px 18px;
+    }
+
+    .infographic-demographic-heading h2 {
+        font-size: 20px;
+    }
+
+    .infographic-demographic-content {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .infographic-demographic-content .demographic-donut {
+        width: 150px;
+        height: 150px;
+        flex-basis: 150px;
+    }
+
+    .infographic-profile-link {
+        flex-wrap: wrap;
+        align-items: flex-start;
+        padding: 15px;
+    }
+
+    .infographic-profile-link > a {
+        margin-left: 56px;
+    }
+}
+
+@media (max-width: 380px) {
+    .infographic-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .infographic-summary-card {
+        min-height: 155px;
+    }
+
+    .infographic-demographic-heading {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .infographic-profile-link > a {
+        margin-left: 0;
+    }
+}
