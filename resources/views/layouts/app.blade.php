@@ -13,7 +13,7 @@
         } elseif (request()->routeIs('organisasi')) {
             $seoDescription = 'Struktur organisasi Kelurahan Karang Timur, Kota Tangerang, beserta susunan pejabat, sekretariat, dan bidang pelayanan kelurahan.';
         } elseif (request()->routeIs('layanan.detail') && isset($service)) {
-            $seoDescription = \\Illuminate\\Support\\Str::limit($service['deskripsi'] . ' Persyaratan dokumen layanan ' . $service['judul'] . ' di Kelurahan Karang Timur.', 155);
+            $seoDescription = \Illuminate\Support\Str::limit($service['deskripsi'] . ' Persyaratan dokumen layanan ' . $service['judul'] . ' di Kelurahan Karang Timur.', 155);
         } elseif (request()->routeIs('layanan')) {
             $seoDescription = 'Daftar layanan administrasi Kelurahan Karang Timur beserta informasi persyaratan dokumen untuk kebutuhan masyarakat.';
         } elseif (request()->routeIs('infografis')) {
