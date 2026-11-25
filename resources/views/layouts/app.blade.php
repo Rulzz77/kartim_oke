@@ -1,10 +1,51 @@
 <!doctype html>
+@php
+    $seoTitle = trim($__env->yieldContent('title'));
+    $seoTitle = $seoTitle !== '' ? $seoTitle : config('kelurahan.nama') . ' | Portal Informasi';
+
+    $seoDescription = trim($__env->yieldContent('meta_description'));
+
+    if ($seoDescription === '') {
+        if (request()->routeIs('home')) {
+            $seoDescription = 'Website resmi Kelurahan Karang Timur, Kota Tangerang. Informasi profil, layanan administrasi, struktur organisasi, data kependudukan, dan kontak pelayanan.';
+        } elseif (request()->routeIs('profil')) {
+            $seoDescription = 'Profil Kelurahan Karang Timur, Kecamatan Karang Tengah, Kota Tangerang. Informasi alamat kantor, wilayah, visi, misi, dan batas administrasi.';
+        } elseif (request()->routeIs('organisasi')) {
+            $seoDescription = 'Struktur organisasi Kelurahan Karang Timur, Kota Tangerang, beserta susunan pejabat, sekretariat, dan bidang pelayanan kelurahan.';
+        } elseif (request()->routeIs('layanan.detail') && isset($service)) {
+            $seoDescription = \\Illuminate\\Support\\Str::limit($service['deskripsi'] . ' Persyaratan dokumen layanan ' . $service['judul'] . ' di Kelurahan Karang Timur.', 155);
+        } elseif (request()->routeIs('layanan')) {
+            $seoDescription = 'Daftar layanan administrasi Kelurahan Karang Timur beserta informasi persyaratan dokumen untuk kebutuhan masyarakat.';
+        } elseif (request()->routeIs('infografis')) {
+            $seoDescription = 'Infografis Kelurahan Karang Timur Tahun 2026: data penduduk, laki-laki dan perempuan, kepala keluarga, luas wilayah, RT, dan RW.';
+        } elseif (request()->routeIs('kontak')) {
+            $seoDescription = 'Alamat kantor, nomor telepon, WhatsApp, email, dan jam pelayanan Kelurahan Karang Timur, Kota Tangerang.';
+        } else {
+            $seoDescription = config('kelurahan.deskripsi');
+        }
+    }
+@endphp
+
+
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#174b39">
-    <meta name="description" content="@yield('meta_description', config('kelurahan.deskripsi'))">
+    <meta name="description" content="{{ $seoDescription }}">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="{{ url()->current() }}">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ config('kelurahan.nama') }}">
+    <meta property="og:title" content="{{ $seoTitle }}">
+    <meta property="og:description" content="{{ $seoDescription }}">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:image" content="{{ asset('images/logo-karang-timur-full.webp') }}">
+    <meta property="og:image:alt" content="Logo Kelurahan Karang Timur">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="{{ $seoTitle }}">
+    <meta name="twitter:description" content="{{ $seoDescription }}">
     <meta name="robots" content="index, follow">
     <link rel="icon" type="image/jpeg" href="{{ asset('images/logo-karang-timur-box.jpg') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,7 +53,7 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="{{ asset('css/style.css') . '?v=20261124-home-quick-icons-float-v1' }}">
-    <title>@yield('title', config('kelurahan.nama') . ' | Portal Informasi')</title>
+    <title>{{ $seoTitle }}</title>
     @stack('styles')
 </head>
 <body>
