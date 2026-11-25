@@ -29,6 +29,7 @@
 
 <html lang="id">
 <head>
+    <meta name="google-site-verification" content="dU1qzEbVmRIemyi3zNUntintS-6nYrClhopIjMuyX5w" />
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#174b39">
