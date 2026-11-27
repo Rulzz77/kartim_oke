@@ -1,8 +1,48 @@
 @extends('layouts.app')
 
-@section('title', 'Beranda | Kelurahan Karang Timur')
+@section('title', 'Kelurahan Karang Timur | Portal Informasi dan Layanan Kota Tangerang')
+
+@section('meta_description', 'Portal informasi Kelurahan Karang Timur, Kecamatan Karang Tengah, Kota Tangerang, Banten. Temukan profil wilayah, persyaratan layanan administrasi, struktur organisasi, data kependudukan 2026, alamat, dan kontak kantor.')
 
 @section('content')
+
+@php
+    $organizationPhone = preg_replace('/\\D+/', '', (string) config('kelurahan.telepon'));
+    if (str_starts_with($organizationPhone, '0')) {
+        $organizationPhone = '62' . substr($organizationPhone, 1);
+    }
+
+    $organizationSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'GovernmentOrganization',
+        '@id' => route('home') . '#organization',
+        'name' => config('kelurahan.nama'),
+        'url' => route('home'),
+        'description' => 'Portal informasi Kelurahan Karang Timur, Kecamatan Karang Tengah, Kota Tangerang, Provinsi Banten.',
+        'logo' => asset('images/logo-karang-timur-box.jpg'),
+        'telephone' => '+' . $organizationPhone,
+        'email' => config('kelurahan.email'),
+        'address' => [
+            '@type' => 'PostalAddress',
+            'streetAddress' => config('kelurahan.alamat'),
+            'addressLocality' => config('kelurahan.kota'),
+            'addressRegion' => config('kelurahan.provinsi'),
+            'postalCode' => config('kelurahan.kode_pos'),
+            'addressCountry' => 'ID',
+        ],
+        'areaServed' => 'Kelurahan Karang Timur, Kecamatan Karang Tengah, Kota Tangerang, Banten',
+        'contactPoint' => [
+            '@type' => 'ContactPoint',
+            'telephone' => '+' . $organizationPhone,
+            'email' => config('kelurahan.email'),
+            'contactType' => 'Informasi pelayanan masyarakat',
+            'availableLanguage' => 'Indonesian',
+        ],
+    ];
+@endphp
+
+<script type="application/ld+json">{!! json_encode($organizationSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) !!}</script>
+
 
 <!-- HERO SECTION -->
 <section class="hero">
@@ -157,7 +197,9 @@
         <div class="intro-text" data-reveal>
 
             <p>
-                {{ config('kelurahan.deskripsi') }}
+                Kelurahan Karang Timur berada di Kecamatan Karang Tengah, Kota Tangerang, Provinsi Banten.
+                Portal informasi ini membantu masyarakat menemukan profil wilayah, susunan organisasi,
+                persyaratan layanan administrasi, data kependudukan, dan informasi kontak kantor kelurahan.
             </p>
 
             <a href="{{ route('profil') }}" class="text-link">
@@ -212,6 +254,55 @@
 
     </div>
 
+</section>
+
+
+<!-- LOCAL IDENTITY AND OFFICE INFORMATION -->
+<section class="section home-local-info" aria-labelledby="home-local-info-title">
+    <div class="container home-local-info-grid">
+        <div class="home-local-copy" data-reveal>
+            <span class="section-kicker">WILAYAH DAN INFORMASI KANTOR</span>
+            <h2 id="home-local-info-title">
+                Mengenal Kelurahan <span>Karang Timur</span>
+            </h2>
+            <p>
+                Kelurahan Karang Timur merupakan bagian dari Kecamatan Karang Tengah,
+                Kota Tangerang, Provinsi Banten. Melalui portal ini, masyarakat dapat
+                mengakses informasi administrasi kelurahan, mengenal struktur organisasi,
+                serta melihat data kependudukan dan wilayah yang dipublikasikan.
+            </p>
+            <div class="home-local-links">
+                <a href="{{ route('profil') }}" class="text-link">
+                    Baca profil kelurahan <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                </a>
+                <a href="{{ route('organisasi') }}" class="text-link">
+                    Lihat struktur organisasi <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="home-local-facts" data-reveal>
+            <div class="home-local-fact">
+                <span><i class="bi bi-geo-alt" aria-hidden="true"></i> Alamat kantor</span>
+                <strong>{{ config('kelurahan.alamat') }}</strong>
+            </div>
+            <div class="home-local-fact">
+                <span><i class="bi bi-clock" aria-hidden="true"></i> Jam pelayanan</span>
+                <strong>{{ config('kelurahan.jam_pelayanan') }}</strong>
+            </div>
+            <div class="home-local-fact">
+                <span><i class="bi bi-telephone" aria-hidden="true"></i> Telepon kantor</span>
+                <strong><a href="tel:{{ preg_replace('/\\D+/', '', config('kelurahan.telepon')) }}">{{ config('kelurahan.telepon') }}</a></strong>
+            </div>
+            <div class="home-local-fact">
+                <span><i class="bi bi-envelope" aria-hidden="true"></i> Email</span>
+                <strong><a href="mailto:{{ config('kelurahan.email') }}">{{ config('kelurahan.email') }}</a></strong>
+            </div>
+            <a href="{{ route('kontak') }}" class="btn btn-outline home-local-contact-link">
+                Informasi kontak lengkap <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
+        </div>
+    </div>
 </section>
 
 
@@ -384,6 +475,79 @@
             </div>
         </div>
 
+    </div>
+</section>
+
+
+<!-- FREQUENTLY ASKED QUESTIONS -->
+<section class="section home-faq-section" aria-labelledby="home-faq-title">
+    <div class="container">
+        <div class="section-heading" data-reveal>
+            <div>
+                <span class="section-kicker">BANTUAN INFORMASI</span>
+                <h2 id="home-faq-title">Pertanyaan <span>yang Sering Diajukan</span></h2>
+                <p>Jawaban singkat untuk membantu masyarakat menemukan informasi Kelurahan Karang Timur.</p>
+            </div>
+            <a href="{{ route('kontak') }}" class="text-link">
+                Hubungi kelurahan <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+            </a>
+        </div>
+
+        <div class="home-faq-grid">
+            <article class="home-faq-card home-faq-services" data-reveal>
+                <span class="home-faq-number">01</span>
+                <h3>Apa saja layanan administrasi yang informasinya tersedia?</h3>
+                <p>Berikut daftar layanan yang memiliki halaman informasi persyaratan di portal Kelurahan Karang Timur:</p>
+                <ul class="home-faq-service-list">
+                    @foreach((array) config('kelurahan.services', []) as $slug => $service)
+                        <li>
+                            <a href="{{ route('layanan.detail', $slug) }}">{{ $service['judul'] }}</a>
+                            <span>{{ $service['kategori'] }}</span>
+                        </li>
+                    @endforeach
+                </ul>
+                <a href="{{ route('layanan') }}" class="home-faq-more">
+                    Lihat seluruh informasi layanan <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </a>
+            </article>
+
+            <article class="home-faq-card" data-reveal>
+                <span class="home-faq-number">02</span>
+                <h3>Bagaimana cara mengetahui persyaratan dokumen?</h3>
+                <p>Buka halaman Layanan, pilih jenis layanan yang dibutuhkan, lalu baca daftar dokumen pada halaman detail layanan tersebut.</p>
+                <a href="{{ route('layanan') }}" class="home-faq-more">
+                    Buka daftar layanan <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </a>
+            </article>
+
+            <article class="home-faq-card" data-reveal>
+                <span class="home-faq-number">03</span>
+                <h3>Di mana alamat kantor dan kapan jam pelayanannya?</h3>
+                <p><strong>Alamat:</strong> {{ config('kelurahan.alamat') }}</p>
+                <p><strong>Jam pelayanan:</strong> {{ config('kelurahan.jam_pelayanan') }}</p>
+                <a href="{{ route('kontak') }}" class="home-faq-more">
+                    Lihat informasi kontak <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </a>
+            </article>
+
+            <article class="home-faq-card" data-reveal>
+                <span class="home-faq-number">04</span>
+                <h3>Di mana masyarakat dapat melihat data kependudukan?</h3>
+                <p>Halaman Infografis memuat data penduduk, komposisi laki-laki dan perempuan, jumlah keluarga, serta informasi wilayah Kelurahan Karang Timur Tahun {{ config('kelurahan.statistik.tahun_data') }}.</p>
+                <a href="{{ route('infografis') }}" class="home-faq-more">
+                    Buka infografis kelurahan <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </a>
+            </article>
+
+            <article class="home-faq-card" data-reveal>
+                <span class="home-faq-number">05</span>
+                <h3>Bagaimana cara menghubungi Kelurahan Karang Timur?</h3>
+                <p>Gunakan nomor telepon {{ config('kelurahan.telepon') }} atau email {{ config('kelurahan.email') }}. Tautan WhatsApp dan informasi kontak lainnya tersedia pada halaman Kontak.</p>
+                <a href="{{ route('kontak') }}" class="home-faq-more">
+                    Buka halaman kontak <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </a>
+            </article>
+        </div>
     </div>
 </section>
 
