@@ -53,11 +53,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="{{ asset('css/style.css') . '?v=20261203-uiux-refresh-v1' }}">
+    <link rel="stylesheet" href="{{ asset('css/style.css') . '?v=20261204-redesign-v2' }}">
+    <link rel="stylesheet" href="{{ asset('css/redesign.css') . '?v=20261204-redesign-v2' }}">
     <title>{{ $seoTitle }}</title>
     @stack('styles')
 </head>
 <body>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"><span></span></div>
     <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
 
     <div class="top-bar" role="region" aria-label="Informasi kantor kelurahan">
@@ -137,7 +139,7 @@
         <i class="bi bi-arrow-up" aria-hidden="true"></i>
     </button>
 
-    <script src="{{ asset('js/app.js') . '?v=20261203-uiux-refresh-v1' }}"></script>
+    <script src="{{ asset('js/app.js') . '?v=20261204-redesign-v2' }}"></script>
     @stack('scripts')
 </body>
 </html>

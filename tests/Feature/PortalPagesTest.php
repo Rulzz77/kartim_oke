@@ -106,9 +106,13 @@ class PortalPagesTest extends TestCase
     {
         $response = $this->get('/')->assertOk();
 
-        $response->assertSee('20261203-uiux-refresh-v1', false);
+        $response->assertSee('20261204-redesign-v2', false)
+            ->assertSee('css/redesign.css', false)
+            ->assertSee('id="scrollProgress"', false);
         $this->assertFileExists(public_path('css/style.css'));
+        $this->assertFileExists(public_path('css/redesign.css'));
         $this->assertFileExists(public_path('js/app.js'));
+        $this->assertStringContainsString('prefers-reduced-motion', file_get_contents(public_path('css/redesign.css')));
     }
 
     public function test_api_user_endpoint_rejects_unauthenticated_requests(): void

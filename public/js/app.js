@@ -70,6 +70,77 @@
         }
     }
 
+
+    function prepareRevealElements() {
+        const selectors = [
+            '.quick-card',
+            '.service-card',
+            '.home-local-fact',
+            '.home-faq-card',
+            '.infographic-home-item',
+            '.infographic-summary-card',
+            '.contact-item',
+            '.vision-card',
+            '.mission-card',
+            '.area-location-card',
+            '.area-statistics-card',
+            '.area-map-card',
+            '.area-boundaries-card',
+            '.org-leader-card',
+            '.org-secretariat-card',
+            '.org-department-card',
+            '.profile-image',
+            '.profile-content',
+            '.contact-visual',
+            '.detail-main',
+            '.sidebar-card',
+            '.section-heading',
+            '.intro-label',
+            '.intro-text',
+            '.home-local-copy',
+            '.home-local-facts',
+            '.contact-information'
+        ];
+
+        document.querySelectorAll(selectors.join(',')).forEach(function (element) {
+            if (!element.hasAttribute('data-reveal')) {
+                element.setAttribute('data-reveal', '');
+            }
+        });
+    }
+
+    function initScrollEffects() {
+        const navbar = document.querySelector('.navbar');
+        const progress = document.querySelector('#scrollProgress span');
+        let ticking = false;
+
+        function updateScrollState() {
+            const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+            const scrollableHeight = Math.max(
+                1,
+                document.documentElement.scrollHeight - window.innerHeight
+            );
+
+            if (navbar) navbar.classList.toggle('is-scrolled', scrollTop > 12);
+            if (progress) {
+                const progressRatio = Math.min(1, Math.max(0, scrollTop / scrollableHeight));
+                progress.style.transform = 'scaleX(' + progressRatio + ')';
+            }
+
+            ticking = false;
+        }
+
+        function requestUpdate() {
+            if (ticking) return;
+            ticking = true;
+            window.requestAnimationFrame(updateScrollState);
+        }
+
+        window.addEventListener('scroll', requestUpdate, { passive: true });
+        window.addEventListener('resize', requestUpdate, { passive: true });
+        updateScrollState();
+    }
+
     function initRevealAnimations() {
         const elements = Array.from(document.querySelectorAll('[data-reveal]'));
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -301,6 +372,8 @@
 
     function init() {
         initNavigation();
+        initScrollEffects();
+        prepareRevealElements();
         initRevealAnimations();
         initInfographicAnimations();
         initServiceSearch();
