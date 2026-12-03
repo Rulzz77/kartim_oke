@@ -1,6 +1,7 @@
 <!doctype html>
 @php
     $seoTitle = trim($__env->yieldContent('title'));
+    $seoCanonical = request()->routeIs('home') ? url('/') : url()->current();
     $seoTitle = $seoTitle !== '' ? $seoTitle : config('kelurahan.nama') . ' | Portal Informasi';
 
     $seoDescription = trim($__env->yieldContent('meta_description'));
@@ -35,13 +36,13 @@
     <meta name="theme-color" content="#174b39">
     <meta name="description" content="{{ $seoDescription }}">
     <meta name="robots" content="index, follow, max-image-preview:large">
-    <link rel="canonical" href="{{ url()->current() }}">
+    <link rel="canonical" href="{{ $seoCanonical }}">
     <meta property="og:locale" content="id_ID">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="{{ config('kelurahan.nama') }}">
     <meta property="og:title" content="{{ $seoTitle }}">
     <meta property="og:description" content="{{ $seoDescription }}">
-    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:url" content="{{ $seoCanonical }}">
     <meta property="og:image" content="{{ asset('images/logo-karang-timur-full.webp') }}">
     <meta property="og:image:alt" content="Logo Kelurahan Karang Timur">
     <meta name="twitter:card" content="summary">

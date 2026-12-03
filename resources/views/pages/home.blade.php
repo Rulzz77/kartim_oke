@@ -7,6 +7,7 @@
 @section('content')
 
 @php
+    $organizationUrl = url('/');
     $organizationPhone = preg_replace('/\\D+/', '', (string) config('kelurahan.telepon'));
     if (str_starts_with($organizationPhone, '0')) {
         $organizationPhone = '62' . substr($organizationPhone, 1);
@@ -15,9 +16,9 @@
     $organizationSchema = [
         '@context' => 'https://schema.org',
         '@type' => 'GovernmentOrganization',
-        '@id' => route('home') . '#organization',
+        '@id' => $organizationUrl . '#organization',
         'name' => config('kelurahan.nama'),
-        'url' => route('home'),
+        'url' => $organizationUrl,
         'description' => 'Portal informasi Kelurahan Karang Timur, Kecamatan Karang Tengah, Kota Tangerang, Provinsi Banten.',
         'logo' => asset('images/logo-karang-timur-box.jpg'),
         'telephone' => '+' . $organizationPhone,
