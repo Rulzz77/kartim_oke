@@ -48,13 +48,12 @@
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="{{ $seoTitle }}">
     <meta name="twitter:description" content="{{ $seoDescription }}">
-    <meta name="robots" content="index, follow">
-    <link rel="icon" type="image/jpeg" href="{{ asset('images/logo-karang-timur-box.jpg') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="{{ asset('css/style.css') . '?v=20261128-home-seo-content-v1' }}">
+    <link rel="stylesheet" href="{{ asset('css/style.css') . '?v=20261203-a11y-seo-v1' }}">
     <title>{{ $seoTitle }}</title>
     @stack('styles')
 </head>

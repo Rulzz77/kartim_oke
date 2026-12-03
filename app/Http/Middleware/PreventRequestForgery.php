@@ -2,9 +2,9 @@
 
 namespace App\Http\Middleware;
 
-use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken as Middleware;
+use Illuminate\Foundation\Http\Middleware\PreventRequestForgery as BasePreventRequestForgery;
 
-class VerifyCsrfToken extends Middleware
+class PreventRequestForgery extends BasePreventRequestForgery
 {
     /**
      * The URIs that should be excluded from CSRF verification.
