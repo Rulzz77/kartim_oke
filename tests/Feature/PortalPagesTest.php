@@ -55,9 +55,9 @@ class PortalPagesTest extends TestCase
         $statistics = (array) config('kelurahan.statistik', []);
 
         $this->assertSame(2026, $statistics['tahun_data']);
-        $this->assertSame(17817, $statistics['jumlah_penduduk']);
-        $this->assertSame(8807, $statistics['laki_laki']);
-        $this->assertSame(9010, $statistics['perempuan']);
+$this->assertSame(19672, $statistics['jumlah_penduduk']);
+$this->assertSame(9849, $statistics['laki_laki']);
+$this->assertSame(9823, $statistics['perempuan']);
         $this->assertSame(
             $statistics['jumlah_penduduk'],
             $statistics['laki_laki'] + $statistics['perempuan']
