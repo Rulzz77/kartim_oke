@@ -79,6 +79,38 @@ class PortalPagesTest extends TestCase
         $this->assertGreaterThan(0, filesize(public_path('favicon.svg')));
     }
 
+    public function test_layout_provides_keyboard_navigation_and_back_to_top_control(): void
+    {
+        $response = $this->get('/')->assertOk();
+
+        $response->assertSee('Lewati ke konten utama', false)
+            ->assertSee('href="#main-content"', false)
+            ->assertSee('id="main-content"', false)
+            ->assertSee('id="backToTop"', false)
+            ->assertSee('aria-label="Kembali ke atas"', false);
+    }
+
+    public function test_service_search_has_accessible_live_status_and_clear_action(): void
+    {
+        $response = $this->get('/layanan')->assertOk();
+
+        $response->assertSee('id="serviceSearch"', false)
+            ->assertSee('type="search"', false)
+            ->assertSee('id="serviceSearchStatus"', false)
+            ->assertSee('aria-live="polite"', false)
+            ->assertSee('id="clearServiceSearch"', false)
+            ->assertSee('Bersihkan pencarian', false);
+    }
+
+    public function test_public_styles_and_scripts_use_the_current_cache_version(): void
+    {
+        $response = $this->get('/')->assertOk();
+
+        $response->assertSee('20261203-uiux-refresh-v1', false);
+        $this->assertFileExists(public_path('css/style.css'));
+        $this->assertFileExists(public_path('js/app.js'));
+    }
+
     public function test_api_user_endpoint_rejects_unauthenticated_requests(): void
     {
         $this->getJson('/api/user')->assertUnauthorized();

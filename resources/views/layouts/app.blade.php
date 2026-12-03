@@ -53,11 +53,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="{{ asset('css/style.css') . '?v=20261203-a11y-seo-v1' }}">
+    <link rel="stylesheet" href="{{ asset('css/style.css') . '?v=20261203-uiux-refresh-v1' }}">
     <title>{{ $seoTitle }}</title>
     @stack('styles')
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
     <div class="top-bar" role="region" aria-label="Informasi kantor kelurahan">
         <div class="container top-bar-content">
             <span><i class="bi bi-geo-alt" aria-hidden="true"></i>{{ config('kelurahan.nama') }}</span>
@@ -131,7 +133,11 @@
         </div>
     </footer>
 
-    <script src="{{ asset('js/app.js') . '?v=20261124-infographic-motion-v1' }}"></script>
+    <button class="back-to-top" id="backToTop" type="button" aria-label="Kembali ke atas" title="Kembali ke atas" aria-hidden="true">
+        <i class="bi bi-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <script src="{{ asset('js/app.js') . '?v=20261203-uiux-refresh-v1' }}"></script>
     @stack('scripts')
 </body>
 </html>

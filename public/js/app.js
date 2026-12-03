@@ -109,23 +109,51 @@
         const searchInput = document.getElementById('serviceSearch');
         const cards = Array.from(document.querySelectorAll('[data-service-name]'));
         const emptyState = document.getElementById('emptySearch');
+        const status = document.getElementById('serviceSearchStatus');
+        const clearButton = document.getElementById('clearServiceSearch');
 
         if (!searchInput || cards.length === 0) return;
 
-        searchInput.addEventListener('input', function () {
+        function updateResults() {
             const keyword = searchInput.value.trim().toLocaleLowerCase('id');
             let visibleCount = 0;
 
             cards.forEach(function (card) {
-                const serviceName = (card.dataset.serviceName || '').toLocaleLowerCase('id');
-                const matches = serviceName.includes(keyword);
+                const searchableText = (card.dataset.serviceName || '').toLocaleLowerCase('id');
+                const matches = searchableText.includes(keyword);
 
                 card.hidden = !matches;
                 if (matches) visibleCount += 1;
             });
 
             if (emptyState) emptyState.hidden = visibleCount !== 0;
+            if (clearButton) clearButton.hidden = keyword.length === 0;
+
+            if (status) {
+                status.textContent = keyword
+                    ? visibleCount + ' dari ' + cards.length + ' layanan cocok dengan pencarian.'
+                    : cards.length + ' layanan tersedia. Pilih salah satu untuk melihat persyaratannya.';
+            }
+        }
+
+        searchInput.addEventListener('input', updateResults);
+
+        searchInput.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && searchInput.value !== '') {
+                searchInput.value = '';
+                updateResults();
+            }
         });
+
+        if (clearButton) {
+            clearButton.addEventListener('click', function () {
+                searchInput.value = '';
+                updateResults();
+                searchInput.focus();
+            });
+        }
+
+        updateResults();
     }
 
     function initBackToTop() {
@@ -136,7 +164,9 @@
         let ticking = false;
 
         function updateVisibility() {
-            button.classList.toggle('visible', window.scrollY > 420);
+            const isVisible = window.scrollY > 420;
+            button.classList.toggle('visible', isVisible);
+            button.setAttribute('aria-hidden', isVisible ? 'false' : 'true');
             ticking = false;
         }
 

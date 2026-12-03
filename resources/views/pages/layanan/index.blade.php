@@ -58,17 +58,25 @@
         </div>
 
 
-        <div class="service-search" data-reveal>
-
-            <i class="bi bi-search"></i>
-
-            <input
-                type="text"
-                id="serviceSearch"
-                placeholder="Cari layanan yang Anda butuhkan..."
-                aria-label="Cari layanan kelurahan"
-            >
-
+        <div class="service-search-wrap" data-reveal>
+            <div class="service-search">
+                <i class="bi bi-search" aria-hidden="true"></i>
+                <input
+                    type="search"
+                    id="serviceSearch"
+                    placeholder="Contoh: KTP, Kartu Keluarga, surat pindah..."
+                    aria-label="Cari layanan berdasarkan nama atau kategori"
+                    aria-describedby="serviceSearchStatus"
+                    autocomplete="off"
+                    spellcheck="false"
+                >
+                <button class="service-search-clear" id="clearServiceSearch" type="button" aria-label="Bersihkan pencarian" title="Bersihkan pencarian" hidden>
+                    <i class="bi bi-x-circle" aria-hidden="true"></i>
+                </button>
+            </div>
+            <p class="service-search-status" id="serviceSearchStatus" role="status" aria-live="polite">
+                {{ count((array) config('kelurahan.services', [])) }} layanan tersedia. Pilih salah satu untuk melihat persyaratannya.
+            </p>
         </div>
 
 
