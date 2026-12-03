@@ -1,7 +1,7 @@
 <!doctype html>
 @php
     $seoTitle = trim($__env->yieldContent('title'));
-    $seoCanonical = request()->routeIs('home') ? url('/') : url()->current();
+    $seoCanonical = request()->routeIs('home') ? rtrim(url('/'), '/') . '/' : url()->current();
     $seoTitle = $seoTitle !== '' ? $seoTitle : config('kelurahan.nama') . ' | Portal Informasi';
 
     $seoDescription = trim($__env->yieldContent('meta_description'));
