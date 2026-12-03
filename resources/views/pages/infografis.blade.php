@@ -3,9 +3,8 @@
 @section('title', 'Infografis | Kelurahan Karang Timur')
 
 @section('content')
-
 @php
-    $data = config('kelurahan.statistik', []);
+    $data = (array) config('kelurahan.statistik', []);
     $total = (int) ($data['jumlah_penduduk'] ?? 0);
     $male = (int) ($data['laki_laki'] ?? 0);
     $female = (int) ($data['perempuan'] ?? 0);
@@ -14,133 +13,85 @@
     $rt = (int) ($data['jumlah_rt'] ?? 0);
     $rw = (int) ($data['jumlah_rw'] ?? 0);
     $year = (int) ($data['tahun_data'] ?? 2026);
-
     $malePercent = $total > 0 ? round(($male / $total) * 100, 2) : 0;
     $femalePercent = $total > 0 ? round(($female / $total) * 100, 2) : 0;
 @endphp
 
-<section class="page-hero infographic-hero">
-    <div class="container" data-reveal>
-        <span class="section-kicker">DATA DAN INFORMASI • TAHUN {{ $year }}</span>
-        <h1>Infografis <span>Kelurahan</span></h1>
-        <p>Ringkasan data kependudukan dan wilayah Kelurahan Karang Timur Tahun {{ $year }}.</p>
-        <div class="breadcrumb">
-            <a href="{{ route('home') }}">Beranda</a>
-            <i class="bi bi-chevron-right" aria-hidden="true"></i>
-            <span>Infografis</span>
+<section class="kt-page-intro kt-page-intro-ink">
+    <div class="kt-container">
+        <div class="kt-breadcrumb kt-breadcrumb-light"><a href="{{ route('home') }}">Beranda</a><i class="bi bi-chevron-right" aria-hidden="true"></i><span>Data Wilayah</span></div>
+        <div class="kt-page-heading-row">
+            <div><span class="kt-overline kt-overline-light">ANGKA DAN FAKTA / {{ $year }}</span><h1>Karang Timur<br><em>dalam angka.</em></h1></div>
+            <p>Ringkasan informasi penduduk dan wilayah yang dipublikasikan untuk membantu masyarakat mengenal lingkungan tempat tinggalnya.</p>
         </div>
     </div>
 </section>
 
-<section class="section infographic-statistics-section">
-    <div class="container">
-
-        <div class="infographic-summary-grid">
-            <article class="infographic-summary-card summary-population" data-reveal>
-                <div class="infographic-summary-top">
-                    <span class="infographic-summary-icon"><i class="bi bi-people-fill" aria-hidden="true"></i></span>
-                    <span class="infographic-summary-kicker">KEPENDUDUKAN</span>
-                </div>
-                <strong class="infographic-summary-value infographic-counter" data-count-to="{{ $total }}">{{ number_format($total, 0, ',', '.') }}</strong>
-                <span class="infographic-summary-label">Jumlah Penduduk <small>orang</small></span>
-                <span class="infographic-summary-meta">Data tahun {{ $year }}</span>
+<section class="kt-statistics-section">
+    <div class="kt-container">
+        <div class="kt-statistics-heading" data-reveal><span class="kt-overline">RINGKASAN DATA / TAHUN {{ $year }}</span><h2>Potret wilayah<br><em>secara ringkas.</em></h2></div>
+        <div class="kt-statistics-grid">
+            <article class="kt-stat-card kt-stat-population" data-reveal>
+                <span class="kt-stat-label">JUMLAH PENDUDUK</span>
+                <i class="bi bi-people" aria-hidden="true"></i>
+                <strong data-count="{{ $total }}">{{ number_format($total, 0, ',', '.') }}</strong>
+                <small>orang</small>
             </article>
-
-            <article class="infographic-summary-card summary-family" data-reveal>
-                <div class="infographic-summary-top">
-                    <span class="infographic-summary-icon"><i class="bi bi-house-heart-fill" aria-hidden="true"></i></span>
-                    <span class="infographic-summary-kicker">KELUARGA</span>
-                </div>
-                <strong class="infographic-summary-value infographic-counter" data-count-to="{{ $families }}">{{ number_format($families, 0, ',', '.') }}</strong>
-                <span class="infographic-summary-label">Kepala Keluarga</span>
-                <span class="infographic-summary-meta">Data tahun {{ $year }}</span>
+            <article class="kt-stat-card" data-reveal>
+                <span class="kt-stat-label">KEPALA KELUARGA</span>
+                <i class="bi bi-house-heart" aria-hidden="true"></i>
+                <strong data-count="{{ $families }}">{{ number_format($families, 0, ',', '.') }}</strong>
+                <small>keluarga</small>
             </article>
-
-            <article class="infographic-summary-card summary-area" data-reveal>
-                <div class="infographic-summary-top">
-                    <span class="infographic-summary-icon"><i class="bi bi-map-fill" aria-hidden="true"></i></span>
-                    <span class="infographic-summary-kicker">WILAYAH</span>
-                </div>
-                <strong class="infographic-summary-value">{{ $area }} <small>Ha</small></strong>
-                <span class="infographic-summary-label">Luas Wilayah</span>
-                <span class="infographic-summary-meta">Luas administratif kelurahan</span>
+            <article class="kt-stat-card" data-reveal>
+                <span class="kt-stat-label">LUAS WILAYAH</span>
+                <i class="bi bi-map" aria-hidden="true"></i>
+                <strong>{{ $area }}</strong>
+                <small>hektare</small>
             </article>
-
-            <article class="infographic-summary-card summary-admin" data-reveal>
-                <div class="infographic-summary-top">
-                    <span class="infographic-summary-icon"><i class="bi bi-buildings-fill" aria-hidden="true"></i></span>
-                    <span class="infographic-summary-kicker">ADMINISTRASI</span>
-                </div>
-                <div class="infographic-admin-values">
-                    <div><strong class="infographic-counter" data-count-to="{{ $rt }}">{{ number_format($rt, 0, ',', '.') }}</strong><span>RT</span></div>
-                    <i aria-hidden="true"></i>
-                    <div><strong class="infographic-counter" data-count-to="{{ $rw }}">{{ number_format($rw, 0, ',', '.') }}</strong><span>RW</span></div>
-                </div>
-                <span class="infographic-summary-label">Pembagian Wilayah</span>
-                <span class="infographic-summary-meta">Data tahun {{ $year }}</span>
+            <article class="kt-stat-card" data-reveal>
+                <span class="kt-stat-label">PEMBAGIAN LINGKUNGAN</span>
+                <i class="bi bi-signpost-split" aria-hidden="true"></i>
+                <strong>{{ number_format($rt, 0, ',', '.') }} <small>RT</small> / {{ number_format($rw, 0, ',', '.') }} <small>RW</small></strong>
+                <small>unit lingkungan</small>
             </article>
         </div>
 
-        <article class="infographic-demographic-panel" data-reveal>
-            <div class="infographic-demographic-heading">
-                <div>
-                    <span class="infographic-summary-kicker">DATA DEMOGRAFI</span>
-                    <h2>Komposisi Penduduk</h2>
-                    <p>Perbandingan jumlah penduduk laki-laki dan perempuan di Kelurahan Karang Timur.</p>
-                </div>
-                <span class="infographic-year-chip">TAHUN {{ $year }}</span>
+        <article class="kt-demographic-panel" data-reveal>
+            <div class="kt-demographic-heading">
+                <div><span class="kt-overline">KOMPOSISI PENDUDUK</span><h2>Demografi {{ $year }}</h2><p>Perbandingan jumlah penduduk laki-laki dan perempuan.</p></div>
+                <span class="kt-data-period">DATA {{ $year }}</span>
             </div>
-
-            <div class="infographic-demographic-content">
-                <div
-                    class="demographic-donut"
-                    role="img"
-                    aria-label="Komposisi penduduk: {{ number_format($male, 0, ',', '.') }} laki-laki ({{ number_format($malePercent, 2, ',', '.') }} persen) dan {{ number_format($female, 0, ',', '.') }} perempuan ({{ number_format($femalePercent, 2, ',', '.') }} persen)"
-                    data-animate-share="{{ $malePercent }}"
-                    style="--male-share: 0%;"
-                >
-                    <div class="demographic-donut-center">
-                        <strong class="infographic-counter" data-count-to="{{ $total }}">{{ number_format($total, 0, ',', '.') }}</strong>
-                        <span>penduduk</span>
+            <div class="kt-demographic-body">
+                <div class="kt-donut-wrap">
+                    <div class="kt-donut" style="--male-share: {{ $malePercent }}%;" role="img" aria-label="Komposisi penduduk: {{ number_format($male, 0, ',', '.') }} laki-laki ({{ number_format($malePercent, 2, ',', '.') }} persen) dan {{ number_format($female, 0, ',', '.') }} perempuan ({{ number_format($femalePercent, 2, ',', '.') }} persen)">
+                        <div><strong>{{ number_format($total, 0, ',', '.') }}</strong><span>penduduk</span></div>
                     </div>
                 </div>
-
-                <div class="infographic-demographic-legend">
-                    <div class="infographic-demographic-item">
-                        <div class="infographic-demographic-label">
-                            <span><i class="demographic-dot male-dot" aria-hidden="true"></i>Laki-laki</span>
-                            <strong><span class="infographic-counter" data-count-to="{{ $male }}">{{ number_format($male, 0, ',', '.') }}</span> <small>orang</small></strong>
-                        </div>
-                        <div class="infographic-share-track" role="img" aria-label="{{ number_format($malePercent, 2, ',', '.') }} persen">
-                            <span class="male-share-bar" style="width: {{ $malePercent }}%;"></span>
-                        </div>
-                        <small class="infographic-share-percent">{{ number_format($malePercent, 2, ',', '.') }}% dari jumlah penduduk</small>
+                <div class="kt-demographic-legend">
+                    <div class="kt-legend-item">
+                        <div><span><i class="kt-legend-dot kt-dot-male" aria-hidden="true"></i> Laki-laki</span><strong>{{ number_format($male, 0, ',', '.') }} orang</strong></div>
+                        <div class="kt-legend-track"><span style="width: {{ $malePercent }}%;"></span></div>
+                        <small>{{ number_format($malePercent, 2, ',', '.') }}% dari jumlah penduduk</small>
                     </div>
-
-                    <div class="infographic-demographic-item">
-                        <div class="infographic-demographic-label">
-                            <span><i class="demographic-dot female-dot" aria-hidden="true"></i>Perempuan</span>
-                            <strong><span class="infographic-counter" data-count-to="{{ $female }}">{{ number_format($female, 0, ',', '.') }}</span> <small>orang</small></strong>
-                        </div>
-                        <div class="infographic-share-track" role="img" aria-label="{{ number_format($femalePercent, 2, ',', '.') }} persen">
-                            <span class="female-share-bar" style="width: {{ $femalePercent }}%;"></span>
-                        </div>
-                        <small class="infographic-share-percent">{{ number_format($femalePercent, 2, ',', '.') }}% dari jumlah penduduk</small>
+                    <div class="kt-legend-item">
+                        <div><span><i class="kt-legend-dot kt-dot-female" aria-hidden="true"></i> Perempuan</span><strong>{{ number_format($female, 0, ',', '.') }} orang</strong></div>
+                        <div class="kt-legend-track"><span style="width: {{ $femalePercent }}%;"></span></div>
+                        <small>{{ number_format($femalePercent, 2, ',', '.') }}% dari jumlah penduduk</small>
                     </div>
                 </div>
             </div>
         </article>
 
-        <div class="infographic-profile-link" data-reveal>
-            <div class="infographic-profile-link-icon"><i class="bi bi-map" aria-hidden="true"></i></div>
-            <div>
-                <strong>Ingin melihat peta dan batas wilayah?</strong>
-                <span>Informasi administrasi wilayah tersedia di halaman Profil Kelurahan.</span>
-            </div>
-            <a href="{{ route('profil') }}">Lihat Profil <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+        <div class="kt-data-note" data-reveal>
+            <i class="bi bi-info-circle" aria-hidden="true"></i>
+            <div><strong>Sumber dan catatan data</strong><p>{{ $data['sumber'] ?? 'Data statistik Kelurahan Karang Timur.' }} {{ $data['catatan'] ?? '' }}</p></div>
         </div>
 
+        <div class="kt-statistics-footer" data-reveal>
+            <div><span class="kt-overline">JELAJAHI LEBIH LANJUT</span><h3>Lihat peta dan batas wilayah.</h3></div>
+            <a href="{{ route('profil') }}" class="kt-button kt-button-dark">Buka profil wilayah <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+        </div>
     </div>
 </section>
-
 @endsection

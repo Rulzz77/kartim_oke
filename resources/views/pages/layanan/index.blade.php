@@ -3,133 +3,58 @@
 @section('title', 'Layanan | Kelurahan Karang Timur')
 
 @section('content')
+@php
+    $services = (array) config('kelurahan.services', []);
+    $categories = collect($services)->pluck('kategori')->filter()->unique()->values();
+@endphp
 
-<section class="page-hero">
-
-    <div class="container" data-reveal>
-
-        <span class="section-kicker">PELAYANAN MASYARAKAT</span>
-
-        <h1>
-            Informasi <span>Layanan</span>
-        </h1>
-
-        <p>
-            Temukan informasi dan persyaratan administrasi
-            Kelurahan Karang Timur.
-        </p>
-
-        <div class="breadcrumb">
-            <a href="{{ route('home') }}">Beranda</a>
-            <i class="bi bi-chevron-right"></i>
-            <span>Layanan</span>
+<section class="kt-page-intro kt-page-intro-green">
+    <div class="kt-container">
+        <div class="kt-breadcrumb"><a href="{{ route('home') }}">Beranda</a><i class="bi bi-chevron-right" aria-hidden="true"></i><span>Layanan</span></div>
+        <div class="kt-page-heading-row">
+            <div><span class="kt-overline kt-overline-light">PUSAT INFORMASI PELAYANAN / 02</span><h1>Temukan layanan<br><em>yang Anda butuhkan.</em></h1></div>
+            <p>Telusuri jenis layanan dan periksa dokumen yang perlu disiapkan sebelum mengunjungi kantor kelurahan.</p>
         </div>
-
     </div>
-
 </section>
 
-
-<section class="section services-page">
-
-    <div class="container">
-
-        <div class="service-intro" data-reveal>
-
-            <div>
-                <span class="section-kicker">DAFTAR PELAYANAN</span>
-
-                <h2>
-                    Pilih Layanan yang
-                    <span>Anda Butuhkan</span>
-                </h2>
-
-                <p>
-                    Klik salah satu layanan untuk melihat
-                    daftar dokumen persyaratan yang diperlukan.
-                </p>
-            </div>
-
-            <div class="service-total">
-                <strong>{{ count((array) config('kelurahan.services', [])) }}</strong>
-                <span>Jenis Layanan</span>
-            </div>
-
-        </div>
-
-
-        <div class="service-search-wrap" data-reveal>
-            <div class="service-search">
+<section class="kt-service-directory">
+    <div class="kt-container">
+        <div class="kt-directory-toolbar" data-reveal>
+            <div class="kt-directory-count"><strong>{{ count($services) }}</strong><span>jenis informasi layanan</span></div>
+            <div class="kt-search-box">
                 <i class="bi bi-search" aria-hidden="true"></i>
-                <input
-                    type="search"
-                    id="serviceSearch"
-                    placeholder="Contoh: KTP, Kartu Keluarga, surat pindah..."
-                    aria-label="Cari layanan berdasarkan nama atau kategori"
-                    aria-describedby="serviceSearchStatus"
-                    autocomplete="off"
-                    spellcheck="false"
-                >
-                <button class="service-search-clear" id="clearServiceSearch" type="button" aria-label="Bersihkan pencarian" title="Bersihkan pencarian" hidden>
-                    <i class="bi bi-x-circle" aria-hidden="true"></i>
-                </button>
+                <input type="search" id="serviceSearch" placeholder="Cari KTP, KK, surat pindah..." aria-label="Cari layanan berdasarkan nama atau kategori" aria-describedby="serviceSearchStatus" autocomplete="off" spellcheck="false">
+                <button id="clearServiceSearch" type="button" aria-label="Bersihkan pencarian" title="Bersihkan pencarian" hidden><i class="bi bi-x-lg" aria-hidden="true"></i></button>
             </div>
-            <p class="service-search-status" id="serviceSearchStatus" role="status" aria-live="polite">
-                {{ count((array) config('kelurahan.services', [])) }} layanan tersedia. Pilih salah satu untuk melihat persyaratannya.
-            </p>
         </div>
+        <p class="kt-search-status" id="serviceSearchStatus" role="status" aria-live="polite">{{ count($services) }} layanan tersedia. Pilih layanan untuk melihat persyaratannya.</p>
 
-
-        <div class="service-grid service-grid-full" id="serviceGrid">
-
-            @foreach((array) config('kelurahan.services', []) as $slug => $service)
-
-                <a href="{{ route('layanan.detail', $slug) }}"
-                   class="service-card"
-                   data-service-name="{{ strtolower($service['judul'] . ' ' . $service['kategori']) }}"
-                   data-reveal>
-
-                    <div class="service-card-top">
-
-                        <div class="service-icon">
-                            <i class="bi {{ $service['icon'] }}"></i>
-                        </div>
-
-                        <span class="service-arrow">
-                            <i class="bi bi-arrow-up-right"></i>
-                        </span>
-
-                    </div>
-
-                    <span class="service-category">
-                        {{ $service['kategori'] }}
-                    </span>
-
-                    <h3>{{ $service['judul'] }}</h3>
-
-                    <p>
-                        {{ $service['deskripsi'] }}
-                    </p>
-
-                    <div class="service-card-bottom">
-                        Lihat Persyaratan
-                        <i class="bi bi-arrow-right"></i>
-                    </div>
-
-                </a>
-
+        <div class="kt-filter-row" role="group" aria-label="Filter kategori layanan" data-reveal>
+            <button type="button" class="kt-filter-chip is-selected" data-category-filter="all" aria-pressed="true">Semua layanan</button>
+            @foreach($categories as $category)
+                <button type="button" class="kt-filter-chip" data-category-filter="{{ \Illuminate\Support\Str::slug($category) }}" aria-pressed="false">{{ $category }}</button>
             @endforeach
-
         </div>
 
-        <div id="emptySearch" class="empty-search" role="status" aria-live="polite" hidden>
-            <i class="bi bi-search"></i>
-            <h3>Layanan tidak ditemukan</h3>
-            <p>Coba gunakan kata kunci lainnya.</p>
+        <div class="kt-service-directory-grid" id="serviceGrid">
+            @foreach($services as $slug => $service)
+                <a href="{{ route('layanan.detail', $slug) }}" class="kt-directory-card" data-service-card data-service-name="{{ \Illuminate\Support\Str::lower($service['judul'] . ' ' . $service['kategori'] . ' ' . $service['deskripsi']) }}" data-category="{{ \Illuminate\Support\Str::slug($service['kategori']) }}" data-reveal>
+                    <span class="kt-directory-card-top"><i class="bi {{ $service['icon'] }}" aria-hidden="true"></i><small>{{ sprintf('%02d', $loop->iteration) }}</small></span>
+                    <span class="kt-directory-category">{{ $service['kategori'] }}</span>
+                    <strong>{{ $service['judul'] }}</strong>
+                    <p>{{ $service['deskripsi'] }}</p>
+                    <span class="kt-directory-card-bottom">Lihat persyaratan <i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
+                </a>
+            @endforeach
         </div>
 
+        <div class="kt-empty-state" id="emptySearch" role="status" aria-live="polite" hidden>
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <h2>Layanan belum ditemukan</h2>
+            <p>Coba kata kunci lain atau pilih kategori yang berbeda.</p>
+            <button type="button" class="kt-button kt-button-dark" id="resetServiceFilters">Tampilkan semua layanan</button>
+        </div>
     </div>
-
 </section>
-
 @endsection

@@ -3,196 +3,59 @@
 @section('title', $service['judul'] . ' | Kelurahan Karang Timur')
 
 @section('content')
+@php
+    $whatsappNumber = preg_replace('/\D+/', '', (string) config('kelurahan.telepon'));
+    $whatsappNumber = preg_replace('/^0/', '62', $whatsappNumber);
+    $message = 'Halo, saya ingin bertanya mengenai layanan ' . $service['judul'] . ' di Kelurahan Karang Timur. Mohon informasinya. Terima kasih.';
+    $whatsappUrl = 'https://wa.me/' . $whatsappNumber . '?text=' . rawurlencode($message);
+@endphp
 
-<!-- PAGE HEADER -->
-<section class="page-hero">
-
-    <div class="container" data-reveal>
-
-        <span class="section-kicker">
-            INFORMASI PERSYARATAN
-        </span>
-
-        <h1>
-            Detail <span>Layanan</span>
-        </h1>
-
-        <p>
-            Informasi dokumen untuk {{ $service['judul'] }}.
-        </p>
-
-        <div class="breadcrumb">
-
-            <a href="{{ route('home') }}">
-                Beranda
-            </a>
-
-            <i class="bi bi-chevron-right"></i>
-
-            <a href="{{ route('layanan') }}">
-                Layanan
-            </a>
-
-            <i class="bi bi-chevron-right"></i>
-
-            <span>
-                {{ $service['judul'] }}
-            </span>
-
+<section class="kt-page-intro kt-page-intro-green kt-page-intro-compact">
+    <div class="kt-container">
+        <div class="kt-breadcrumb"><a href="{{ route('home') }}">Beranda</a><i class="bi bi-chevron-right" aria-hidden="true"></i><a href="{{ route('layanan') }}">Layanan</a><i class="bi bi-chevron-right" aria-hidden="true"></i><span>{{ $service['judul'] }}</span></div>
+        <div class="kt-page-heading-row">
+            <div><span class="kt-overline kt-overline-light">PANDUAN PERSYARATAN</span><h1>{{ $service['judul'] }}</h1></div>
+            <p>{{ $service['deskripsi'] }}</p>
         </div>
-
     </div>
-
 </section>
 
-
-<!-- DETAIL LAYANAN -->
-<section class="section detail-section">
-
-    <div class="container detail-layout">
-
-
-        <!-- KONTEN UTAMA -->
-        <div class="detail-main" data-reveal>
-
-            <!-- ICON -->
-            <div class="detail-icon">
-                <i class="bi {{ $service['icon'] }}"></i>
+<section class="kt-service-detail-section">
+    <div class="kt-container kt-service-detail-layout">
+        <article class="kt-document-panel" data-reveal>
+            <div class="kt-document-heading">
+                <span class="kt-document-icon"><i class="bi {{ $service['icon'] }}" aria-hidden="true"></i></span>
+                <div><span class="kt-directory-category">{{ $service['kategori'] }}</span><h2>Dokumen yang Perlu Dibawa</h2><p>Gunakan daftar ini untuk mempersiapkan dokumen sebelum datang ke kantor kelurahan.</p></div>
             </div>
+            <div class="kt-document-total"><strong>{{ count($service['persyaratan']) }}</strong><span>dokumen / persyaratan</span></div>
+            <ol class="kt-document-list">
+                @foreach($service['persyaratan'] as $index => $requirement)
+                    <li><span>{{ sprintf('%02d', $index + 1) }}</span><p>{{ $requirement }}</p></li>
+                @endforeach
+            </ol>
+            <div class="kt-document-footnote"><i class="bi bi-info-circle" aria-hidden="true"></i><p>Daftar ini merupakan informasi persyaratan yang dipublikasikan pada portal. Untuk memastikan ketentuan terbaru atau menanyakan kondisi khusus, silakan hubungi kantor kelurahan.</p></div>
+            <a href="{{ route('layanan') }}" class="kt-back-link"><i class="bi bi-arrow-left" aria-hidden="true"></i> Kembali ke daftar layanan</a>
+        </article>
 
-            <!-- KATEGORI -->
-            <span class="section-kicker">
-                {{ $service['kategori'] }}
-            </span>
-
-            <!-- JUDUL LAYANAN -->
-            <h2>
-                {{ $service['judul'] }}
-            </h2>
-
-            <!-- DESKRIPSI -->
-            <p class="detail-description">
-                {{ $service['deskripsi'] }}
-            </p>
-
-
-            <!-- PERSYARATAN -->
-            <div class="requirements-box">
-
-                <div class="requirements-heading">
-
-                    <div>
-
-                        <h3>
-                            Dokumen yang Perlu Dibawa
-                        </h3>
-
-                        <p>
-                            Siapkan dokumen berikut saat mengajukan layanan ini.
-                        </p>
-
-                    </div>
-
-                    <div class="requirements-count">
-
-                        {{ count($service['persyaratan']) }} Dokumen
-
-                    </div>
-
-                </div>
-
-
-                <!-- DAFTAR INFORMASI DOKUMEN -->
-                <ol class="requirement-list">
-                    @foreach($service['persyaratan'] as $index => $requirement)
-                        <li class="requirement-item">
-                            <span class="requirement-number" aria-hidden="true">{{ sprintf('%02d', $index + 1) }}</span>
-                            <span class="requirement-text">{{ $requirement }}</span>
-                        </li>
-                    @endforeach
-                </ol>
+        <aside class="kt-service-aside" data-reveal>
+            <div class="kt-aside-card kt-aside-help">
+                <span class="kt-aside-kicker">BUTUH BANTUAN?</span>
+                <h3>Masih ada yang ingin ditanyakan?</h3>
+                <p>Hubungi petugas untuk memperoleh informasi lebih lanjut mengenai layanan ini.</p>
+                <a href="{{ $whatsappUrl }}" target="_blank" rel="noopener noreferrer" class="kt-button kt-button-whatsapp"><i class="bi bi-whatsapp" aria-hidden="true"></i> Tanya via WhatsApp</a>
             </div>
-
-
-            <!-- TOMBOL KEMBALI -->
-            <div class="requirement-actions">
-
-                <a href="{{ route('layanan') }}"
-                   class="btn btn-outline">
-
-                    <i class="bi bi-arrow-left"></i>
-
-                    Kembali
-
-                </a>
-
+            <div class="kt-aside-card">
+                <span class="kt-aside-icon"><i class="bi bi-geo-alt" aria-hidden="true"></i></span>
+                <span class="kt-aside-kicker">LOKASI PELAYANAN</span>
+                <p>{{ config('kelurahan.alamat') }}</p>
+                <a href="{{ route('kontak') }}" class="kt-text-link">Lihat kontak kantor <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
             </div>
-
-        </div>
-
-
-        <!-- SIDEBAR INFORMASI -->
-        <aside class="detail-sidebar" data-reveal>
-
-
-            <!-- INFORMASI PENTING -->
-            <div class="sidebar-card">
-
-                <div class="sidebar-icon">
-                    <i class="bi bi-info-circle"></i>
-                </div>
-
-                <h3>
-                    Informasi Penting
-                </h3>
-
-                <p>
-                    Daftar ini berisi dokumen yang perlu dibawa untuk mengajukan layanan. Siapkan dokumen sesuai keterangan sebelum datang ke kantor kelurahan.
-                </p>
-
+            <div class="kt-aside-card">
+                <span class="kt-aside-icon"><i class="bi bi-clock" aria-hidden="true"></i></span>
+                <span class="kt-aside-kicker">JAM PELAYANAN</span>
+                <p>{{ config('kelurahan.jam_pelayanan') }}</p>
             </div>
-
-
-            <!-- LOKASI PELAYANAN -->
-            <div class="sidebar-card sidebar-green">
-
-                <div class="sidebar-icon">
-                    <i class="bi bi-geo-alt"></i>
-                </div>
-
-                <h3>
-                    Lokasi Pelayanan
-                </h3>
-
-                <p>
-                    {{ config('kelurahan.alamat') }}
-                </p>
-
-            </div>
-
-
-            <!-- JAM PELAYANAN -->
-            <div class="sidebar-card">
-
-                <div class="sidebar-icon">
-                    <i class="bi bi-clock"></i>
-                </div>
-
-                <h3>
-                    Jam Pelayanan
-                </h3>
-
-                <p>
-                    {{ config('kelurahan.jam_pelayanan') }}
-                </p>
-
-            </div>
-
         </aside>
-
-
-    </div>  
-
+    </div>
 </section>
-
 @endsection
