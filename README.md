@@ -4,8 +4,8 @@ Portal informasi publik Kelurahan Karang Timur, Kecamatan Karang Tengah, Kota Ta
 
 ## Teknologi
 
-- Laravel 10
-- PHP 8.1 atau lebih baru
+- Laravel 13
+- PHP 8.3 atau lebih baru
 - Blade untuk halaman publik
 - CSS dan JavaScript ringan pada folder `public/`
 - Bootstrap Icons melalui CDN
@@ -29,7 +29,9 @@ Portal ini merupakan situs informasi publik. Tidak ada halaman administrator yan
 
 2. Salin konfigurasi lingkungan:
 
-   `cp .env.example .env`
+   PowerShell: `Copy-Item .env.example .env`
+
+   macOS/Linux: `cp .env.example .env`
 
 3. Buat application key:
 
@@ -39,15 +41,21 @@ Portal ini merupakan situs informasi publik. Tidak ada halaman administrator yan
 
    `php artisan serve`
 
-Tidak diperlukan database untuk menampilkan halaman informasi yang ada saat ini. Konfigurasi layanan dan data kelurahan disimpan dalam `config/kelurahan.php`.
+Tidak diperlukan database untuk menampilkan halaman informasi publik saat ini. Konfigurasi layanan dan data kelurahan disimpan dalam `config/kelurahan.php`. Endpoint API `/api/user` tetap dilindungi oleh autentikasi Sanctum.
 
-## Pengujian
+## Pengujian dan kualitas
 
-Jalankan:
+Jalankan pemeriksaan berikut sebelum membuat Pull Request:
 
-`php artisan test`
+```bash
+composer validate --strict
+composer check-platform-reqs
+vendor/bin/pint --test
+php artisan test
+composer audit
+```
 
-Pengujian fitur mencakup respons halaman publik, halaman detail layanan, validasi slug, checklist dokumen, dan konsistensi angka statistik.
+GitHub Actions menjalankan pemeriksaan Composer, platform, Pint, PHPUnit, dan Composer Audit pada push serta Pull Request ke `main`.
 
 ## Aset tampilan
 
@@ -55,10 +63,19 @@ Aset yang dipakai secara langsung oleh halaman:
 
 - `public/css/style.css`
 - `public/js/app.js`
+- `public/favicon.svg`
 - `public/images/infografis-dashboard.svg`
 - `public/images/infografis-dashboard-mobile.svg`
 
 Vite masih tersedia sebagai konfigurasi bawaan proyek, tetapi halaman publik saat ini memuat aset CSS dan JavaScript langsung dari folder `public/`.
+
+## Keamanan dan konfigurasi lintas origin
+
+- `APP_URL` harus berisi origin publik yang benar, termasuk skema HTTPS saat produksi.
+- `TrustHosts` hanya mempercayai hostname yang berasal dari `APP_URL`; localhost dan loopback juga diizinkan pada lingkungan local/testing.
+- `CORS_ALLOWED_ORIGINS` menerima daftar origin yang dipisahkan koma. Secara default nilainya mengikuti `APP_URL`.
+- CORS saat ini tidak mengizinkan credential lintas origin. Jika kelak frontend SPA dipisah dari domain portal, tinjau ulang Sanctum stateful domains, CORS credentials, dan CSRF sebelum mengaktifkannya.
+- TrustProxies menggunakan wildcard karena EthioDeploy mendokumentasikan pola tersebut untuk reverse proxy dengan alamat IP yang tidak tetap. Jika pindah ke penyedia hosting lain, ikuti daftar trusted proxy dari penyedia baru dan jangan menyalin konfigurasi ini tanpa pemeriksaan.
 
 ## Memperbarui data
 
@@ -66,4 +83,17 @@ Perbarui informasi kelurahan, daftar layanan, atau statistik melalui `config/kel
 
 ## Deployment
 
-Situs ditujukan untuk hosting yang mendukung Laravel 10. Atur variabel produksi di panel hosting, termasuk `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL`, dan `APP_KEY`. Jangan pernah memasukkan file `.env` produksi atau rahasia ke Git.
+Gunakan konfigurasi produksi berikut di panel hosting:
+
+- `APP_ENV=production`
+- `APP_DEBUG=false`
+- `APP_URL=https://domain-publik-anda`
+- `APP_KEY` yang dibuat secara aman
+- `SESSION_SECURE_COOKIE=true` saat situs dilayani melalui HTTPS
+- `CORS_ALLOWED_ORIGINS` berisi origin frontend yang memang diizinkan
+
+Document root web server harus mengarah ke folder `public/`, bukan root repository. Jangan pernah memasukkan file `.env` produksi atau rahasia ke Git.
+
+Session sekarang menggunakan serialisasi JSON. Saat konfigurasi ini diterapkan pada deployment, session lama tidak kompatibel dan pengguna yang memiliki session aktif mungkin harus login kembali.
+
+File `public/robots.txt` dan `public/sitemap.xml` saat ini menunjuk ke hostname EthioDeploy `kartim-oke.ethiodeploy.app`. Perbarui keduanya jika domain publik berubah.

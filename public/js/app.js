@@ -70,6 +70,77 @@
         }
     }
 
+
+    function prepareRevealElements() {
+        const selectors = [
+            '.quick-card',
+            '.service-card',
+            '.home-local-fact',
+            '.home-faq-card',
+            '.infographic-home-item',
+            '.infographic-summary-card',
+            '.contact-item',
+            '.vision-card',
+            '.mission-card',
+            '.area-location-card',
+            '.area-statistics-card',
+            '.area-map-card',
+            '.area-boundaries-card',
+            '.org-leader-card',
+            '.org-secretariat-card',
+            '.org-department-card',
+            '.profile-image',
+            '.profile-content',
+            '.contact-visual',
+            '.detail-main',
+            '.sidebar-card',
+            '.section-heading',
+            '.intro-label',
+            '.intro-text',
+            '.home-local-copy',
+            '.home-local-facts',
+            '.contact-information'
+        ];
+
+        document.querySelectorAll(selectors.join(',')).forEach(function (element) {
+            if (!element.hasAttribute('data-reveal')) {
+                element.setAttribute('data-reveal', '');
+            }
+        });
+    }
+
+    function initScrollEffects() {
+        const navbar = document.querySelector('.navbar');
+        const progress = document.querySelector('#scrollProgress span');
+        let ticking = false;
+
+        function updateScrollState() {
+            const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+            const scrollableHeight = Math.max(
+                1,
+                document.documentElement.scrollHeight - window.innerHeight
+            );
+
+            if (navbar) navbar.classList.toggle('is-scrolled', scrollTop > 12);
+            if (progress) {
+                const progressRatio = Math.min(1, Math.max(0, scrollTop / scrollableHeight));
+                progress.style.transform = 'scaleX(' + progressRatio + ')';
+            }
+
+            ticking = false;
+        }
+
+        function requestUpdate() {
+            if (ticking) return;
+            ticking = true;
+            window.requestAnimationFrame(updateScrollState);
+        }
+
+        window.addEventListener('scroll', requestUpdate, { passive: true });
+        window.addEventListener('resize', requestUpdate, { passive: true });
+        updateScrollState();
+    }
+
     function initRevealAnimations() {
         const elements = Array.from(document.querySelectorAll('[data-reveal]'));
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -109,23 +180,51 @@
         const searchInput = document.getElementById('serviceSearch');
         const cards = Array.from(document.querySelectorAll('[data-service-name]'));
         const emptyState = document.getElementById('emptySearch');
+        const status = document.getElementById('serviceSearchStatus');
+        const clearButton = document.getElementById('clearServiceSearch');
 
         if (!searchInput || cards.length === 0) return;
 
-        searchInput.addEventListener('input', function () {
+        function updateResults() {
             const keyword = searchInput.value.trim().toLocaleLowerCase('id');
             let visibleCount = 0;
 
             cards.forEach(function (card) {
-                const serviceName = (card.dataset.serviceName || '').toLocaleLowerCase('id');
-                const matches = serviceName.includes(keyword);
+                const searchableText = (card.dataset.serviceName || '').toLocaleLowerCase('id');
+                const matches = searchableText.includes(keyword);
 
                 card.hidden = !matches;
                 if (matches) visibleCount += 1;
             });
 
             if (emptyState) emptyState.hidden = visibleCount !== 0;
+            if (clearButton) clearButton.hidden = keyword.length === 0;
+
+            if (status) {
+                status.textContent = keyword
+                    ? visibleCount + ' dari ' + cards.length + ' layanan cocok dengan pencarian.'
+                    : cards.length + ' layanan tersedia. Pilih salah satu untuk melihat persyaratannya.';
+            }
+        }
+
+        searchInput.addEventListener('input', updateResults);
+
+        searchInput.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && searchInput.value !== '') {
+                searchInput.value = '';
+                updateResults();
+            }
         });
+
+        if (clearButton) {
+            clearButton.addEventListener('click', function () {
+                searchInput.value = '';
+                updateResults();
+                searchInput.focus();
+            });
+        }
+
+        updateResults();
     }
 
     function initBackToTop() {
@@ -136,7 +235,9 @@
         let ticking = false;
 
         function updateVisibility() {
-            button.classList.toggle('visible', window.scrollY > 420);
+            const isVisible = window.scrollY > 420;
+            button.classList.toggle('visible', isVisible);
+            button.setAttribute('aria-hidden', isVisible ? 'false' : 'true');
             ticking = false;
         }
 
@@ -271,6 +372,8 @@
 
     function init() {
         initNavigation();
+        initScrollEffects();
+        prepareRevealElements();
         initRevealAnimations();
         initInfographicAnimations();
         initServiceSearch();

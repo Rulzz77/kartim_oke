@@ -7,14 +7,25 @@ use Illuminate\Http\Middleware\TrustHosts as Middleware;
 class TrustHosts extends Middleware
 {
     /**
-     * Get the host patterns that should be trusted.
+     * Get the exact hostnames trusted by this application.
      *
-     * @return array<int, string|null>
+     * The production host is derived from APP_URL. Local development also
+     * supports Laravel's common localhost and loopback addresses.
+     *
+     * @return array<int, string>
      */
     public function hosts(): array
     {
-        return [
-            $this->allSubdomainsOfApplicationUrl(),
-        ];
+        $host = parse_url((string) config('app.url'), PHP_URL_HOST);
+
+        $hosts = $host ? ['^'.preg_quote($host, '/').'$'] : [];
+
+        if (app()->environment('local') || app()->environment('testing')) {
+            $hosts[] = '^localhost$';
+            $hosts[] = '^127\.0\.0\.1$';
+            $hosts[] = '^\[?::1\]?$';
+        }
+
+        return array_values(array_unique($hosts));
     }
 }
