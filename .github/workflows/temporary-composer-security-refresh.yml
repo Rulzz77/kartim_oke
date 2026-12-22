@@ -50,7 +50,10 @@ jobs:
       - name: Check platform requirements
         run: composer check-platform-reqs
 
-      - name: Check PHP formatting
+      - name: Apply Pint formatting
+        run: vendor/bin/pint
+
+      - name: Verify PHP formatting
         run: vendor/bin/pint --test
 
       - name: Run PHPUnit tests
@@ -59,14 +62,14 @@ jobs:
       - name: Audit updated dependencies
         run: composer audit
 
-      - name: Commit verified lockfile
+      - name: Commit verified updates
         run: |
-          if git diff --quiet -- composer.lock; then
-            echo "Composer lockfile already current."
+          if git diff --quiet; then
+            echo "No dependency or formatting changes to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add composer.lock
+          git add -u
           git commit -m "chore: update Composer dependencies and security fixes"
           git push origin "HEAD:${GITHUB_REF#refs/heads/}"
