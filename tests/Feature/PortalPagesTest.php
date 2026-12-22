@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Http\Middleware\TrustHosts;
 use Tests\TestCase;
 
 class PortalPagesTest extends TestCase
@@ -144,7 +145,7 @@ class PortalPagesTest extends TestCase
 
     public function test_trusted_hosts_exclude_arbitrary_external_hosts(): void
     {
-        $trustedHosts = app(\App\Http\Middleware\TrustHosts::class)->hosts();
+        $trustedHosts = app(TrustHosts::class)->hosts();
 
         $this->assertContains('^localhost$', $trustedHosts);
         $this->assertNotContains('^untrusted.example$', $trustedHosts);
