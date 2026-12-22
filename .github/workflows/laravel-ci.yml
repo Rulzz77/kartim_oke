@@ -1,14 +1,15 @@
-
 name: Laravel CI
 
 on:
   push:
     branches:
       - main
+      - development
       - chore/upgrade-laravel-13
   pull_request:
     branches:
       - main
+      - development
 
 permissions:
   contents: read
